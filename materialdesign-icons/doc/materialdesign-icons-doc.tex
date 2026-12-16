@@ -1,0 +1,284 @@
+% !TeX TXS-program:compile = txs:///arara
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+
+\documentclass{article}
+\usepackage[margin=0.625in]{geometry}
+\usepackage{kpfonts}
+\usepackage{inconsolata}
+\usepackage[T1]{fontenc}
+\usepackage[scale=0.875]{cabin}
+\usepackage{materialdesign-icons}
+\usepackage{xcolor}
+\pagecolor{yellow!5}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{fancyvrb}
+\usepackage{shortvrb}
+\MakeShortVerb{\|}
+\setlength{\parindent}{0pt}
+
+\newenvironment{materialdesigncase}
+{%
+  \scriptsize%
+  \begin{longtable}{*{5}{c}@{\hspace{2em}}lr}%5 icons + name + page
+    \cmidrule[\heavyrulewidth]{1-7}% \toprule
+    \bfseries Filled & \bfseries Outlined & \bfseries Round & \bfseries Sharp & \bfseries Two-Tone & \bfseries Name & \bfseries PDF page \\
+    \cmidrule{1-7}
+    \endhead
+}%
+{%
+    \cmidrule[\heavyrulewidth]{1-7}
+  \end{longtable}%
+}
+
+%name (may contain underscores: protected with \detokenize) + page
+\NewDocumentCommand{\showcasematerialdesign}{mm}{%
+  \textcolor{violet}{\Large\materialdesignicon[style=filled]{#1}} &
+  \textcolor{violet}{\Large\materialdesignicon[style=outlined]{#1}} &
+  \textcolor{violet}{\Large\materialdesignicon[style=round]{#1}} &
+  \textcolor{violet}{\Large\materialdesignicon[style=sharp]{#1}} &
+  \textcolor{violet}{\Large\materialdesignicon[style=twotone]{#1}} &
+  \itshape\detokenize{#1} & \ttfamily #2 \\
+}
+
+\newenvironment{materialdesignselection}
+{\scriptsize\begin{longtable}{*{5}{c}@{\hspace{2em}}lr}
+    \cmidrule[\heavyrulewidth]{1-7}
+    \bfseries Filled & \bfseries Outlined & \bfseries Round & \bfseries Sharp & \bfseries Two-Tone & \bfseries Name & \bfseries PDF page \\
+    \cmidrule{1-7}\endhead}
+{\cmidrule[\heavyrulewidth]{1-7}\end{longtable}}
+
+%compact list: filled icon + name + page, two entries per row
+\newcommand{\icoc}[1]{\textcolor{violet}{\Large\materialdesignicon[style=filled]{#1}}}
+\newcommand{\nmc}[1]{\footnotesize\ttfamily\detokenize{#1}}
+
+\begin{document}
+
+\title{The \textsf{materialdesign-icons} package (0.1.0) -- 15/12/2026}
+\author{%
+  Cédric Pierquet\\%
+  \url{https://github.com/marella/material-design-icons} (Source: \texttt{@material-design-icons/svg} 0.14.15)\\%
+  \url{https://github.com/cpierquet/latex-packages/tree/main/materialdesign-icons} (\LaTeX{} package)
+}
+\date{cpierquet -- at -- outlook . fr}\maketitle
+
+This package provides \LaTeX{} support for the Material Design icons of Google, as packaged by the Material Design Icons project:
+
+\url{https://github.com/marella/material-design-icons}.
+
+\medskip
+
+\hspace*{5mm}\fbox{\begin{minipage}{0.75\linewidth}{\emph{A set of 2122 free Apache-2.0 licensed high-quality icons, each one available in five styles: filled, outlined, round, sharp and two-tone.}}\end{minipage}}
+
+\medskip
+
+To use \textsf{materialdesign-icons} in your document, include the package with |\usepackage{materialdesign-icons}|.
+
+An icon can be accessed using the icon name. A list of all included icons with their respective \textit{page} can be found at the end of this document.
+
+\medskip
+
+The individual icons are provided as pages of five PDF files (one per style) and are ultimately loaded using the |\includegraphics| command from the |graphicx| package. They have no colour of their own: they follow the current text colour (the secondary layer of the \textit{two-tone} style keeps its transparency).
+
+\medskip
+
+\textbf{Licence.} The package is released under the \LaTeX{} Project Public License v1.3c. The icons are released by Google under the Apache License 2.0 (see the file \texttt{LICENSE-MATERIAL-ICONS}).
+
+\section{Example}
+
+\begin{Verbatim}[frame=single]
+...
+\usepackage{materialdesign-icons}
+...
+\begin{document}
+...
+Inline\materialdesignicon{home}version,
+outlined \materialdesignicon[style=outlined]{home},
+and colored\textcolor{red}{\materialdesignicon[style=twotone]{favorite}}
+...
+\end{document}
+\end{Verbatim}
+
+Result: Inline\materialdesignicon{home}version, outlined \materialdesignicon[style=outlined]{home}, and colored\textcolor{red}{\materialdesignicon[style=twotone]{favorite}}
+
+\medskip
+
+\begin{center}
+\Huge
+\begin{tabular}{@{}ccccc@{}}
+\materialdesignicon[style=filled]{settings} & \materialdesignicon[style=outlined]{settings} & \materialdesignicon[style=round]{settings} & \materialdesignicon[style=sharp]{settings} & \textcolor{blue}{\materialdesignicon[style=twotone]{settings}}\\
+\footnotesize filled & \footnotesize outlined & \footnotesize round & \footnotesize sharp & \footnotesize twotone
+\end{tabular}
+\end{center}
+
+\pagebreak
+
+\section{Usage}
+
+\subsection{Generic macro}
+
+\begin{Verbatim}[frame=single]
+\materialdesignicon%
+  [%
+    style=filled|outlined|round|sharp|twotone,%
+    height=...,(d)strut=...%
+  ]%
+  <includegraphics options>{name}
+\end{Verbatim}
+
+The key \texttt{[style=...]} chooses the version of the icon (\texttt{filled} by default). And key \texttt{[height=...]} can be:
+
+\begin{itemize}
+  \item \texttt{dauto} (by default): inline insertion with height/depth;
+  \item \texttt{auto}: inline insertion with height/nodepth;
+  \item \texttt{a length}: normal insertion with fixed height;
+  \item \texttt{manual height/depth}: normal insertion with fixed height/depth.
+\end{itemize}
+
+The keys \texttt{[(d)strut=...]} can be used to set the \textit{reference} box for dimension calculations.
+
+\medskip
+
+By default, icons are given with a small border, so the given height is the height of the \textit{full} box, not the height of the icons.
+
+\medskip
+
+Example: Inline{\setlength\fboxsep{0pt}\fbox{\materialdesignicon{home}}}version or inline {\setlength\fboxsep{0pt}\fbox{\materialdesignicon[style=outlined]{home}}} version
+
+\pagebreak
+
+\subsection{Examples}
+
+\begin{Verbatim}[frame=single]
+%normal version: inline with automatic height/depth (from qX characters)
+\materialdesignicon[height=dauto]{home} %or \materialdesignicon{home}
+\end{Verbatim}
+
+{\Huge q\materialdesignicon{home}X}
+
+\begin{Verbatim}[frame=single]
+%normal version: inline with automatic height/depth (from specified characters)
+(q\materialdesignicon[height=dauto,dstrut=(qB)]{home}B)
+\end{Verbatim}
+
+{\Huge (q\materialdesignicon[height=dauto,dstrut=(qB)]{home}B)}
+
+\begin{Verbatim}[frame=single]
+%normal version: inline with automatic height (from X character)
+\materialdesignicon[height=auto]{home}
+\end{Verbatim}
+
+{\Huge X\materialdesignicon[height=auto]{home}X}
+
+\begin{Verbatim}[frame=single]
+%normal version: inline with manual height/depth
+\materialdesignicon[height={0.8em/-0.4em}]{home}
+\end{Verbatim}
+
+{\Huge qb\materialdesignicon[height={0.8em/-0.4em}]{home}Xz}
+
+\begin{Verbatim}[frame=single]
+%fixed height
+\materialdesignicon[height=1.5in]{home}
+\end{Verbatim}
+
+\materialdesignicon[height=1.5in]{home}
+
+\subsection{Direct macros}
+
+\begin{Verbatim}[frame=single]
+\materialdesigniconfilled[<includegraphics options>]{name}
+\materialdesigniconoutlined[<includegraphics options>]{name}
+\materialdesigniconround[<includegraphics options>]{name}
+\materialdesigniconsharp[<includegraphics options>]{name}
+\materialdesignicontwotone[<includegraphics options>]{name}
+\end{Verbatim}
+
+These macros insert an icon of a given style directly, with the \textit{includegraphics} options as optional argument (by default, the height of the \textit{qX} box): \materialdesigniconfilled{star} \materialdesigniconoutlined{star} \materialdesigniconround{star} \materialdesigniconsharp{star} \materialdesignicontwotone{star}
+
+\subsection{Option \texttt{nolist}}
+
+The icons are registered in the file \texttt{materialdesign-icons-list.def}, read by the package. With the option |nolist|, this file is not read: you can register only the icons you want, with |\DefineMaterialIcon{page}{name}| (the page is the one given in the list below, the same for the five styles).
+
+\begin{verbatim}
+\usepackage[nolist]{materialdesign-icons}
+\DefineMaterialIcon{1}{10k}
+\end{verbatim}
+
+\subsection{Used packages}
+
+\texttt{graphicx} is loaded and used by the package (the key handling relies on \texttt{expl3}, which is part of the \LaTeX{} kernel since October 2020).
+
+\subsection{Bugs}
+
+For bug reports and feature requests, report on the GitHub repository \url{https://github.com/cpierquet/latex-packages/issues}.
+
+\newpage
+
+\section{List of icons}
+
+Icons are colored in \textcolor{violet}{violet}. The complete catalogue with the five versions of every icon is in the (heavy) document \texttt{materialdesign-icons-catalogue.pdf}, to compile from \texttt{materialdesign-icons-catalogue.tex}.
+
+A selection of icons is given below in the five versions (same row), then all the 2122 icons in the filled version. The \textit{same page number} is used in the five \textsf{PDF} files:
+
+\begin{itemize}
+  \item \texttt{materialdesign-icons-filled-all.pdf} (default version);
+  \item \texttt{materialdesign-icons-outlined-all.pdf};
+  \item \texttt{materialdesign-icons-round-all.pdf};
+  \item \texttt{materialdesign-icons-sharp-all.pdf};
+  \item \texttt{materialdesign-icons-twotone-all.pdf}.
+\end{itemize}
+
+An icon is accessed with |\materialdesignicon{name}| (filled version), and the other versions are chosen with the key \texttt{style}, for example |\materialdesignicon[style=outlined]{name}|.
+
+\begin{materialdesignselection}
+\showcasematerialdesign{home}{933}
+\showcasematerialdesign{favorite}{710}
+\showcasematerialdesign{settings}{1646}
+\showcasematerialdesign{star}{1788}
+\showcasematerialdesign{search}{1620}
+\showcasematerialdesign{delete}{516}
+\showcasematerialdesign{email}{651}
+\showcasematerialdesign{person}{1366}
+\showcasematerialdesign{lock}{1105}
+\showcasematerialdesign{visibility}{2037}
+\showcasematerialdesign{check_circle}{385}
+\showcasematerialdesign{cloud}{408}
+\showcasematerialdesign{schedule}{1599}
+\showcasematerialdesign{calendar_month}{325}
+\showcasematerialdesign{menu}{1164}
+\showcasematerialdesign{info}{972}
+\showcasematerialdesign{warning}{2055}
+\showcasematerialdesign{help}{914}
+\showcasematerialdesign{shopping_cart}{1677}
+\showcasematerialdesign{bookmark}{271}
+\showcasematerialdesign{thumb_up}{1908}
+\showcasematerialdesign{phone}{1387}
+\showcasematerialdesign{camera_alt}{340}
+\showcasematerialdesign{notifications}{1295}
+\showcasematerialdesign{folder}{790}
+\showcasematerialdesign{edit}{628}
+\showcasematerialdesign{share}{1668}
+\showcasematerialdesign{mic}{1170}
+\showcasematerialdesign{music_note}{1228}
+\showcasematerialdesign{lightbulb}{1054}
+\showcasematerialdesign{map}{1141}
+\showcasematerialdesign{school}{1602}
+\showcasematerialdesign{build}{313}
+\showcasematerialdesign{download}{603}
+\showcasematerialdesign{upload}{1985}
+\showcasematerialdesign{print}{1466}
+\showcasematerialdesign{code}{418}
+\showcasematerialdesign{language}{1033}
+\showcasematerialdesign{flight}{776}
+\showcasematerialdesign{sports_soccer}{1778}
+\showcasematerialdesign{pets}{1385}
+\end{materialdesignselection}
+
+\subsection*{All the icons (filled version)}
+
+\input{materialdesignbindings}
+
+\end{document}

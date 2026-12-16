@@ -1,0 +1,171 @@
+% Author        : C. Pierquet
+% licence       : Released under the LaTeX Project Public License v1.3c or later, see http://www.latex-project.org/lppl.txt
+% licence icons : Apache License 2.0 (Material Design icons, Google), see LICENSE-MATERIAL-ICONS
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{materialdesign-icons}[2026/12/15 v0.1.0 materialdesign-icons (source @material-design-icons/svg 0.14.15)]
+
+%====history
+% 0.1.0 : initial version (5 styles: filled, outlined, round, sharp, twotone)
+
+%====packages
+%only graphicx is loaded (expl3 is part of the LaTeX kernel)
+\RequirePackage{graphicx}
+
+%====lengths
+\newlength{\materialdesigniconsDefaultTotalHeight}
+\newlength{\materialdesigniconsDefaultHeight}
+\newlength{\materialdesigniconsNormalHeight}
+\newlength{\materialdesigniconsDefaultDepth}
+\AtBeginDocument{%
+  \setlength{\materialdesigniconsDefaultHeight}{\fontcharht\font`X}%
+  \setlength{\materialdesigniconsNormalHeight}{\fontcharht\font`X}%
+  \setlength{\materialdesigniconsDefaultDepth}{\fontchardp\font`q}%
+  \setlength{\materialdesigniconsDefaultTotalHeight}{\dimexpr\fontcharht\font`X+\fontchardp\font`q\relax}%
+  }
+
+%====suppress warnings
+\begingroup\expandafter\expandafter\expandafter\endgroup
+\expandafter\ifx\csname pdfsuppresswarningpagegroup\endcsname\relax
+\else
+  \pdfsuppresswarningpagegroup=1\relax
+\fi
+
+\ExplSyntaxOn
+
+%====variables
+\tl_new:N   \l__mdicons_name_tl
+\tl_new:N   \l__mdicons_page_tl
+\tl_new:N   \l__mdicons_style_tl
+\tl_new:N   \l__mdicons_height_tl
+\tl_new:N   \l__mdicons_strut_tl
+\tl_new:N   \l__mdicons_dstrut_tl
+\dim_new:N  \l__mdicons_height_dim
+\dim_new:N  \l__mdicons_depth_dim
+\box_new:N  \l__mdicons_box
+\seq_new:N  \l__mdicons_seq
+\bool_new:N \l__mdicons_nolist_bool
+
+%====keys
+\keys_define:nn { materialdesignicon }
+  {
+    style  .choices:nn = { filled , outlined , round , sharp , twotone }
+                         { \tl_set_eq:NN \l__mdicons_style_tl \l_keys_choice_tl } ,
+    style  .initial:n  = filled ,
+    height .tl_set:N  = \l__mdicons_height_tl ,
+    height .initial:n = dauto ,
+    strut  .tl_set:N  = \l__mdicons_strut_tl ,
+    strut  .initial:n = X ,
+    dstrut .tl_set:N  = \l__mdicons_dstrut_tl ,
+    dstrut .initial:n = qX ,
+  }
+
+%====package option : [nolist]
+\DeclareOption { nolist } { \bool_set_true:N \l__mdicons_nolist_bool }
+\ProcessOptions\relax
+
+%====message
+\msg_new:nnn { materialdesign-icons } { unknown-icon }
+  { Unknown~icon~'#1'~in~this~collection. }
+
+%====registration of the icons : \DefineMaterialIcon{page}{name}
+% (the page is the same in the PDF files of the five styles)
+\NewDocumentCommand \DefineMaterialIcon { m m }
+  { \cs_gset_nopar:cpn { __mdicons_page_ #2 } {#1} }
+
+%====inclusion of an icon (#1 = style, #2 = includegraphics keys)
+\cs_new_protected:Npn \__mdicons_include:nn #1#2
+  {
+    \cs_if_exist:cTF { __mdicons_page_ \l__mdicons_name_tl }
+      {
+        \tl_set_eq:Nc \l__mdicons_page_tl { __mdicons_page_ \l__mdicons_name_tl }
+        \includegraphics [ page = \l__mdicons_page_tl , #2 ] { materialdesign-icons- #1 -all.pdf }
+      }
+      { \msg_error:nnV { materialdesign-icons } { unknown-icon } \l__mdicons_name_tl }
+  }
+
+\cs_new_protected:Npn \__mdicons_include_hk:nn #1#2
+  { \__mdicons_include:nn { \l__mdicons_style_tl } { height = #1 , #2 } }
+
+%====height / depth (#1 = extra includegraphics keys)
+\cs_new_protected:Npn \__mdicons_typeset:n #1
+  {
+    \str_if_eq:VnTF \l__mdicons_height_tl { auto }
+      {
+        % height of the strut
+        \hbox_set:Nn \l__mdicons_box { \l__mdicons_strut_tl }
+        \dim_set:Nn \l__mdicons_height_dim { \box_ht:N \l__mdicons_box }
+        \__mdicons_include_hk:nn { \l__mdicons_height_dim } {#1}
+      }
+      {
+        \str_if_eq:VnTF \l__mdicons_height_tl { dauto }
+          {
+            % total height and depth of the dstrut
+            \hbox_set:Nn \l__mdicons_box { \l__mdicons_dstrut_tl }
+            \dim_set:Nn \l__mdicons_depth_dim { \box_dp:N \l__mdicons_box }
+            \dim_set:Nn \l__mdicons_height_dim { \box_ht:N \l__mdicons_box + \box_dp:N \l__mdicons_box }
+            \raisebox { - \l__mdicons_depth_dim }
+              { \__mdicons_include_hk:nn { \l__mdicons_height_dim } {#1} }
+          }
+          {
+            \seq_set_split:NnV \l__mdicons_seq { / } \l__mdicons_height_tl
+            \int_compare:nNnTF { \seq_count:N \l__mdicons_seq } > { 1 }
+              {
+                % height/depth given manually
+                \dim_set:Nn \l__mdicons_height_dim { \seq_item:Nn \l__mdicons_seq { 1 } }
+                \dim_set:Nn \l__mdicons_depth_dim  { \seq_item:Nn \l__mdicons_seq { 2 } }
+                \raisebox { \l__mdicons_depth_dim }
+                  { \__mdicons_include_hk:nn { \l__mdicons_height_dim } {#1} }
+              }
+              {
+                \dim_set:Nn \l__mdicons_height_dim { \l__mdicons_height_tl }
+                \__mdicons_include_hk:nn { \l__mdicons_height_dim } {#1}
+              }
+          }
+      }
+  }
+
+%====direct macros (\materialdesigniconfilled[includegraphics keys]{name}, ...)
+\cs_new_protected:Npn \__mdicons_direct:nnn #1#2#3
+  {
+    \group_begin:
+      \tl_set:Nn \l__mdicons_name_tl {#3}
+      \__mdicons_include:nn {#1} {#2}
+    \group_end:
+  }
+\NewDocumentCommand \materialdesigniconfilled { O{height=\materialdesigniconsDefaultTotalHeight} m }
+  { \__mdicons_direct:nnn { filled } {#1} {#2} }
+\NewDocumentCommand \materialdesigniconoutlined { O{height=\materialdesigniconsDefaultTotalHeight} m }
+  { \__mdicons_direct:nnn { outlined } {#1} {#2} }
+\NewDocumentCommand \materialdesigniconround { O{height=\materialdesigniconsDefaultTotalHeight} m }
+  { \__mdicons_direct:nnn { round } {#1} {#2} }
+\NewDocumentCommand \materialdesigniconsharp { O{height=\materialdesigniconsDefaultTotalHeight} m }
+  { \__mdicons_direct:nnn { sharp } {#1} {#2} }
+\NewDocumentCommand \materialdesignicontwotone { O{height=\materialdesigniconsDefaultTotalHeight} m }
+  { \__mdicons_direct:nnn { twotone } {#1} {#2} }
+
+%====main macro : \materialdesignicon[keys]<includegraphics keys>{name}
+\NewDocumentCommand \materialdesignicon { O{} D<>{} m }
+  {
+    \group_begin:
+      \keys_set:nn { materialdesignicon } {#1}
+      \tl_set:Nn \l__mdicons_name_tl {#3}
+      \__mdicons_typeset:n {#2}
+    \group_end:
+  }
+
+%====loading of the list of the icons
+\cs_new_protected:Npn \__mdicons_load_list:
+  {
+    \bool_if:NF \l__mdicons_nolist_bool
+      {
+        \ExplSyntaxOff
+        \input { materialdesign-icons-list.def }
+        \ExplSyntaxOn
+      }
+  }
+\__mdicons_load_list:
+
+\ExplSyntaxOff
+
+\endinput

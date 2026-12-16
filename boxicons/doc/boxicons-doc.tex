@@ -1,0 +1,220 @@
+% !TeX TXS-program:compile = txs:///arara
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{bera}
+\usepackage{inconsolata}
+\usepackage[T1]{fontenc}
+\usepackage[scale=0.875]{cabin}
+\usepackage{boxicons}
+\usepackage{xcolor}
+\definecolor{fondpage}{HTML}{E8EEF4}
+\pagecolor{fondpage}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{fancyvrb}
+\usepackage{shortvrb}
+\MakeShortVerb{\|}
+\setlength{\parindent}{0pt}
+
+\newenvironment{boxiconcase}
+{%
+  \footnotesize
+  \begin{longtable}{ccllr}%basic + filled + name + macro + page
+    \cmidrule[\heavyrulewidth]{1-5}% \toprule
+    \bfseries Basic & \bfseries Filled & \bfseries Name & \bfseries Command (name) & \bfseries PDF page \\
+    \cmidrule{1-5}
+    \endhead
+}%
+{%
+    \cmidrule[\heavyrulewidth]{1-5}
+  \end{longtable}%
+}
+
+\newenvironment{boxiconbrandcase}
+{%
+  \footnotesize
+  \begin{longtable}{cllr}%icon + name + macro + page
+    \cmidrule[\heavyrulewidth]{1-4}% \toprule
+    \bfseries Icon & \bfseries Name & \bfseries Command & \bfseries PDF page \\
+    \cmidrule{1-4}
+    \endhead
+}%
+{%
+    \cmidrule[\heavyrulewidth]{1-4}
+  \end{longtable}%
+}
+
+\NewDocumentCommand{\showcaseboxicons}{mm}{%name + page
+  \textcolor{violet}{\Large\boxicon{#1}} & \textcolor{violet}{\Large\boxicon[filled]{#1}} & \itshape #1 & \ttfamily \textbackslash boxicon\{#1\} & \sffamily #2 \\
+}
+\NewDocumentCommand{\showcaseboxiconbrands}{mm}{%name + page
+  \textcolor{violet}{\Large\boxicon[brands]{#1}} & \itshape #1 & \ttfamily \textbackslash boxicon[brands]\{#1\} & \sffamily #2 \\
+}
+
+\begin{document}
+
+\title{The \textsf{boxicons} package (0.1.0) -- 15/12/2026}
+\author{%
+  Cédric Pierquet\\%
+  \url{https://boxicons.com} (Source: \texttt{@boxicons/core} 3.0.0)\\%
+  \url{https://github.com/cpierquet/latex-packages/tree/main/boxicons} (\LaTeX{} package)
+}
+\date{cpierquet -- at -- outlook . fr}\maketitle
+
+This package provides \LaTeX{} support for the free icons of the \textsf{Boxicons} project (\url{https://boxicons.com}): the \emph{Basic} pack (1884 icons), the \emph{Filled} pack (the same 1884 icons, filled) and the \emph{Brands} pack (295 logos), in the Regular style.
+
+\medskip
+
+\hspace*{5mm}\fbox{\begin{minipage}{0.75\linewidth}{\emph{A set of 4063 free high-quality SVG/PDF icons, drawn on a 24\,px grid.}}\end{minipage}}
+
+\medskip
+
+To use \textsf{boxicons} in your document, include the package with |\usepackage{boxicons}|.
+
+An icon can be accessed using the icon name. A list of all included icons with their respective \textit{page} can be found at the end of this document.
+
+\medskip
+
+The individual icons are provided as pages of three PDF files (|boxicons-basic-all.pdf|, |boxicons-filled-all.pdf|, |boxicons-brands-all.pdf|) and are ultimately loaded using the |\includegraphics| command from the |graphicx| package. They have no colour of their own: they follow the current text colour.
+
+\medskip
+
+\textbf{Licence.} The package is released under the \LaTeX{} Project Public License v1.3c. The icons are the \emph{free} icons of Boxicons, distributed under the Boxicons Free License (see \url{https://docs.boxicons.com/license/free}): attribution to Boxicons is required, and is provided by this documentation and the \texttt{README}. Brand logos remain the property of their respective owners. The \emph{Pro} icons (other weights, rounded/sharp styles, duotone) are not included.
+
+\section{Example}
+
+\begin{Verbatim}[frame=single]
+...
+\usepackage{boxicons}
+...
+\begin{document}
+...
+Basic \boxicon{acorn}, filled \boxicon[filled]{acorn},
+brand \boxicon[brands]{github}, and colored \textcolor{red}{\boxicon[filled]{heart}}
+...
+\end{document}
+\end{Verbatim}
+
+Result: Basic \boxicon{acorn}, filled \boxicon[filled]{acorn}, brand \boxicon[brands]{github}, and colored \textcolor{red}{\boxicon[filled]{heart}}
+
+\pagebreak
+
+\section{Usage}
+
+\subsection{Generic macro}
+
+\begin{Verbatim}[frame=single]
+\boxicon[height=...,(d)strut=...,filled,brands]<includegraphics options>{name}
+\end{Verbatim}
+
+Key \texttt{[height=...]} can be:
+
+\begin{itemize}
+  \item \texttt{dauto} (by default): inline insertion with height/depth;
+  \item \texttt{auto}: inline insertion with height/nodepth;
+  \item \texttt{a length}: normal insertion with fixed height;
+  \item \texttt{manual height/depth}: normal insertion with fixed height/depth.
+\end{itemize}
+
+The keys \texttt{[(d)strut=...]} can be used to set the \textit{reference} box for dimension calculations.
+
+\medskip
+
+The boolean keys choose the pack: |filled| for the Filled pack, |brands| for the Brands pack (Basic by default). Without value, a key is set to |true|.
+
+\medskip
+
+By default, icons are given with a small border, so the given height is the height of the \textit{full} box, not the height of the icons.
+
+\medskip
+
+Example: Inline{\setlength\fboxsep{0pt}\fbox{\boxicon{acorn}}}version or inline {\setlength\fboxsep{0pt}\fbox{\boxicon[filled]{acorn}}} version
+
+\pagebreak
+
+\subsection{Examples}
+
+\begin{Verbatim}[frame=single]
+%normal version: inline with automatic height/depth (from qX characters)
+\boxicon[height=dauto]{acorn} %or \boxicon{acorn}
+\end{Verbatim}
+
+{\Huge q\boxicon{acorn}X}
+
+\begin{Verbatim}[frame=single]
+%normal version: inline with automatic height/depth (from specified characters)
+(q\boxicon[height=dauto,dstrut=(qB)]{acorn}B)
+\end{Verbatim}
+
+{\Huge (q\boxicon[height=dauto,dstrut=(qB)]{acorn}B)}
+
+\begin{Verbatim}[frame=single]
+%normal version: inline with automatic height (from X character)
+\boxicon[height=auto]{acorn}
+\end{Verbatim}
+
+{\Huge X\boxicon[height=auto]{acorn}X}
+
+\begin{Verbatim}[frame=single]
+%normal version: inline with manual height/depth
+\boxicon[height={0.8em/-0.4em}]{acorn}
+\end{Verbatim}
+
+{\Huge qb\boxicon[height={0.8em/-0.4em}]{acorn}Xz}
+
+\begin{Verbatim}[frame=single]
+%fixed height
+\boxicon[height=1.5in]{acorn}
+\end{Verbatim}
+
+\boxicon[height=1.5in]{acorn}
+
+\subsection{Direct macros}
+
+\begin{Verbatim}[frame=single]
+\boxiconbasic[<includegraphics options>]{name}
+\boxiconfilled[<includegraphics options>]{name}
+\boxiconbrand[<includegraphics options>]{name}
+\end{Verbatim}
+
+These macros insert an icon of a given pack directly, with the \textit{includegraphics} options as optional argument (by default, the height of the \textit{qX} box): \boxiconbasic{star} \boxiconfilled{star} \boxiconbrand{github}
+
+\subsection{Option \texttt{nolist}}
+
+The icons are registered in the file \texttt{boxicons-list.def}, read by the package. With the option |nolist|, this file is not read and no icon is registered~: you can then register only the icons you want, with |\DefineBoxIcon{pack}{page}{name}| (|pack| is |basic|, |filled| or |brands|, |page| is the page of the icon in the corresponding PDF, see the lists below).
+
+\begin{verbatim}
+\usepackage[nolist]{boxicons}
+\DefineBoxIcon{basic}{1}{8-ball}
+\DefineBoxIcon{filled}{1}{8-ball}
+\end{verbatim}
+
+\subsection{Used packages}
+
+\texttt{graphicx} is loaded and used by the package (the key handling relies on \texttt{expl3}, which is part of the \LaTeX{} kernel since October 2020).
+
+\subsection{Bugs}
+
+For bug reports and feature requests, report on the GitHub repository \url{https://github.com/cpierquet/latex-packages/issues}.
+
+\newpage
+
+\section{List of icons: Basic and Filled}
+
+The \textsf{PDF} files are \texttt{boxicons-basic-all} and \texttt{boxicons-filled-all}; an icon has the same page number in both. Icons are colored in \textcolor{violet}{violet}.
+
+\input{boxiconsbindings}
+
+\newpage
+
+\section{List of icons: Brands}
+
+The \textsf{PDF} file is \texttt{boxicons-brands-all}. Brand logos remain the property of their respective owners.
+
+\input{boxiconsbrandsbindings}
+
+\end{document}

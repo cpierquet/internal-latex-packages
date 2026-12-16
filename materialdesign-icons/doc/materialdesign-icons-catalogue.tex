@@ -1,0 +1,96 @@
+% !TeX TXS-program:compile = txs:///arara
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+
+\documentclass{article}
+\usepackage[margin=0.625in]{geometry}
+\usepackage{kpfonts}
+\usepackage{inconsolata}
+\usepackage[T1]{fontenc}
+\usepackage[scale=0.875]{cabin}
+\usepackage{materialdesign-icons}
+\usepackage{xcolor}
+\pagecolor{yellow!5}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{fancyvrb}
+\usepackage{shortvrb}
+\MakeShortVerb{\|}
+\setlength{\parindent}{0pt}
+
+\newenvironment{materialdesigncase}
+{%
+  \scriptsize%
+  \begin{longtable}{*{5}{c}@{\hspace{2em}}lr}%5 icons + name + page
+    \cmidrule[\heavyrulewidth]{1-7}% \toprule
+    \bfseries Filled & \bfseries Outlined & \bfseries Round & \bfseries Sharp & \bfseries Two-Tone & \bfseries Name & \bfseries PDF page \\
+    \cmidrule{1-7}
+    \endhead
+}%
+{%
+    \cmidrule[\heavyrulewidth]{1-7}
+  \end{longtable}%
+}
+
+%name (may contain underscores: protected with \detokenize) + page
+\NewDocumentCommand{\showcasematerialdesign}{mm}{%
+  \textcolor{violet}{\Large\materialdesignicon[style=filled]{#1}} &
+  \textcolor{violet}{\Large\materialdesignicon[style=outlined]{#1}} &
+  \textcolor{violet}{\Large\materialdesignicon[style=round]{#1}} &
+  \textcolor{violet}{\Large\materialdesignicon[style=sharp]{#1}} &
+  \textcolor{violet}{\Large\materialdesignicon[style=twotone]{#1}} &
+  \itshape\detokenize{#1} & \ttfamily #2 \\
+}
+
+\begin{document}
+
+\title{Catalogue of the \textsf{materialdesign-icons} package (0.1.0) -- 15/12/2026}
+\author{%
+  Cédric Pierquet\\%
+  \url{https://github.com/marella/material-design-icons} (Source: \texttt{@material-design-icons/svg} 0.14.15)\\%
+  \url{https://github.com/cpierquet/latex-packages/tree/main/materialdesign-icons} (\LaTeX{} package)
+}
+\date{cpierquet -- at -- outlook . fr}\maketitle
+
+This package provides \LaTeX{} support for the Material Design icons of Google, as packaged by the Material Design Icons project:
+
+\url{https://github.com/marella/material-design-icons}.
+
+\medskip
+
+\hspace*{5mm}\fbox{\begin{minipage}{0.75\linewidth}{\emph{A set of 2122 free Apache-2.0 licensed high-quality icons, each one available in five styles: filled, outlined, round, sharp and two-tone.}}\end{minipage}}
+
+\medskip
+
+To use \textsf{materialdesign-icons} in your document, include the package with |\usepackage{materialdesign-icons}|.
+
+An icon can be accessed using the icon name. A list of all included icons with their respective \textit{page} can be found at the end of this document.
+
+\medskip
+
+The individual icons are provided as pages of five PDF files (one per style) and are ultimately loaded using the |\includegraphics| command from the |graphicx| package. They have no colour of their own: they follow the current text colour (the secondary layer of the \textit{two-tone} style keeps its transparency).
+
+\medskip
+
+\textbf{Licence.} The package is released under the \LaTeX{} Project Public License v1.3c. The icons are released by Google under the Apache License 2.0 (see the file \texttt{LICENSE-MATERIAL-ICONS}).
+
+\section{List of icons}
+
+This catalogue (heavy PDF, not part of the package documentation) shows the five styles of the 2122 icons. Icons are colored in \textcolor{violet}{violet}.
+
+The five versions of each icon are given in the same row, and the \textit{same page number} is used in the five \textsf{PDF} files, for the 2122 icons:
+
+\begin{itemize}
+  \item \texttt{materialdesign-icons-filled-all.pdf} (default version);
+  \item \texttt{materialdesign-icons-outlined-all.pdf};
+  \item \texttt{materialdesign-icons-round-all.pdf};
+  \item \texttt{materialdesign-icons-sharp-all.pdf};
+  \item \texttt{materialdesign-icons-twotone-all.pdf}.
+\end{itemize}
+
+An icon is accessed with |\materialdesignicon{name}| (filled version), and the other versions are chosen with the key \texttt{style}, for example |\materialdesignicon[style=outlined]{name}|.
+
+\input{materialdesigncataloguebindings}
+
+\end{document}
