@@ -1,0 +1,35 @@
+% mplus1code-otf.sty
+% C. Pierquet 2026
+% M PLUS 1 Code (LIG) typeface (https://github.com/coz-m/MPLUS_FONTS)
+% is available under the SIL Open Font License 1.1 license.
+% Modelled on intelonemono-otf.sty
+% This file is distributed under the terms of the LaTeX Project Public
+% License from CTAN archives in directory  macros/latex/base/lppl.txt.
+% Either version 1.3 or, at your option, any later version.
+
+\ProvidesPackage{mplus1code-otf}[2026/12/16 v0.3 Supports M PLUS 1 Code LIG fonts for lualatex and xelatex.]
+
+\RequirePackage{xkeyval}
+
+\newcommand*{\MPlusOneCode@scale}{MatchLowercase}
+\newcommand*{\MPlusOneCode@feat}{}
+\DeclareOptionX{scale}{\renewcommand*{\MPlusOneCode@scale}{#1}}
+% disable the contextual ligatures (calt)
+\DeclareOptionX{noligatures}{\g@addto@macro\MPlusOneCode@feat{,Contextuals=AlternateOff}}
+% standard forms of M, W and w (cv02)
+\DeclareOptionX{stdmw}{\g@addto@macro\MPlusOneCode@feat{,CharacterVariant=2}}
+\ProcessOptionsX\relax
+
+\RequirePackage{fontspec}
+\edef\MPlusOneCode@all{HyphenChar=None,Scale=\MPlusOneCode@scale\MPlusOneCode@feat}
+\expandafter\defaultfontfeatures\expandafter{\MPlusOneCode@all}
+\newfontfamily\mplusonecode{MPLUS1CodeLIG}
+\newfontfamily\mplusonecodethin{MPLUS1CodeLIG-Thin}
+\newfontfamily\mplusonecodeextralight{MPLUS1CodeLIG-ExtraLight}
+\newfontfamily\mplusonecodelight{MPLUS1CodeLIG-Light}
+\newfontfamily\mplusonecodemedium{MPLUS1CodeLIG-Medium}
+\newfontfamily\mplusonecodesemibold{MPLUS1CodeLIG-SemiBold}
+\newfontfamily\mplusonecodebold{MPLUS1CodeLIG-Bold}
+\defaultfontfeatures{}
+
+\endinput

@@ -1,0 +1,6 @@
+\defaultfontfeatures[MPLUS1CodeLIG-Bold]
+   {Extension=.otf,
+    UprightFont=MPLUS1CodeLIG-Bold,
+    BoldFont=MPLUS1CodeLIG-Bold,
+    AutoFakeSlant=0.2
+}
