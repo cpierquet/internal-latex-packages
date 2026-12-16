@@ -1,0 +1,7 @@
+\defaultfontfeatures[PaperMonoCode-Light]
+   {Extension=.otf,
+    UprightFont=PaperMono-Light,
+    BoldFont=PaperMono-SemiBold,
+    AutoFakeSlant=0.2,
+    StylisticSet=1
+}

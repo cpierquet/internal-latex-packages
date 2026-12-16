@@ -1,0 +1,7 @@
+\defaultfontfeatures[PaperMonoCode-Thin]
+   {Extension=.otf,
+    UprightFont=PaperMono-Thin,
+    BoldFont=PaperMono-Regular,
+    AutoFakeSlant=0.2,
+    StylisticSet=1
+}

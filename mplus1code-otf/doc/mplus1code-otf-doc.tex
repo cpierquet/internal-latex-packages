@@ -3,7 +3,7 @@
 
 \documentclass{article}
 \usepackage[margin=0.75in]{geometry}
-\usepackage{mplus1code-otf}
+\usepackage[nott]{mplus1code-otf}
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{needspace}
@@ -28,11 +28,11 @@
 
 \begin{document}
 
-\part*{mplus1code-otf (v74.020)}
+\part*{mplus1code-otf (v 74.020)}
 
 \section{Usages}
 
-With \code{\usepackage{fontspec}} (so with \texttt{XeTeX} or \texttt{LuaLaTeX} compilation), you can use the \texttt{M PLUS 1 Code LIG} fonts (\texttt{github.com/coz-m/MPLUS\_FONTS}), in 7 weights (OpenType \texttt{.otf}) :
+With \code{\usepackage{fontspec}} (so with \texttt{XeTeX} or \texttt{LuaLaTeX} compilation), you can use the \texttt{M PLUS 1 Code LIG} fonts (\texttt{github.com/coz-m/MPLUS\_FONTS}), in 7 weights (OpenType \texttt{.otf}). The version of the package follows the version of the fonts (\texttt{74.020}) :
 
 \begin{lstlisting}[style=doc]
 MPLUS1CodeLIG-Thin.otf      MPLUS1CodeLIG-ExtraLight.otf   MPLUS1CodeLIG-Light.otf
@@ -74,7 +74,7 @@ For the other weights, there is one file per weight (\texttt{-Thin}, \texttt{-Ex
 
 \subsection{With the package loading}
 
-With \code{\usepackage[scale=...,noligatures,stdmw]{mplus1code-otf}}, \texttt{fontspec} is loaded and these families are defined (default scale : \texttt{MatchLowercase}) :
+With \code{\usepackage[options]{mplus1code-otf}}, \texttt{fontspec} is loaded and the \textit{default monospace font} is set with \code{\setmonofont} (so \code{\texttt}, \code{\ttfamily} and \texttt{verbatim} use it). These families are also defined :
 
 \begin{lstlisting}[style=doc]
 \mplusonecode       \mplusonecodethin       \mplusonecodeextralight
@@ -84,11 +84,24 @@ With \code{\usepackage[scale=...,noligatures,stdmw]{mplus1code-otf}}, \texttt{fo
 
 \medskip
 
-\begin{tabular}{ll}
-	\code{noligatures} & adds \code{Contextuals=AlternateOff} (ligatures off) \\
-	\code{stdmw}       & adds \code{CharacterVariant=2} (standard \texttt{M}, \texttt{W}, \texttt{w}) \\
-	\code{scale=...}   & scale of the font (default \texttt{MatchLowercase}) \\
+\begin{tabular}{p{4.6cm}p{11.2cm}}
+	\code{weight=...}            & weight of the default monospace font : \texttt{Thin}, \texttt{ExtraLight}, \texttt{Light}, \texttt{Regular} (default), \texttt{Medium}, \texttt{SemiBold}, \texttt{Bold} \\
+	\code{nolig}                 & disables the ligatures (adds \code{Contextuals=AlternateOff}) ; alias : \code{noligatures} \\
+	\code{stdmw}                 & standard \texttt{M}, \texttt{W}, \texttt{w} (adds \code{CharacterVariant=2}) \\
+	\code{nott}                  & does \textit{not} set the default monospace font : only the \texttt{fontspec} files and the font families \\
+	\code{scale=...}             & scale of the font (default \texttt{MatchLowercase}) \\
+	\code{StylisticSet}, \code{CharacterVariant}, \code{RawFeature} & other \texttt{fontspec} features, added to the fonts \\
 \end{tabular}
+
+\medskip
+
+The options apply to the default monospace font \textit{and} to the families (for example, \code{nolig} disables the ligatures of \code{\mplusonecode}).
+
+\begin{lstlisting}[style=doc]
+\usepackage{mplus1code-otf}                      %mono = Regular, ligatures
+\usepackage[nolig,weight=Light]{mplus1code-otf}  %mono = Light, no ligatures
+\usepackage[nott]{mplus1code-otf}                %only fontspec + families
+\end{lstlisting}
 
 \subsection{OpenType features}
 
@@ -205,7 +218,7 @@ def Fibonacci(n) :
 \bigskip
 
 \Needspace{12\baselineskip}
-Some ligatured symbols (default \textit{vs} \texttt{noligatures}) :
+Some ligatured symbols (default \textit{vs} \texttt{nolig}) :
 
 \medskip
 
@@ -225,9 +238,8 @@ Some ligatured symbols (default \textit{vs} \texttt{noligatures}) :
 \section{History}
 
 \begin{verbatim}
-v74.020: Initial version
-         Add the LIG family (ligatures, ss01, cv01, cv02)
-         Keep only the LIG fonts (ligatures can be disabled), options noligatures and stdmw
+v74.020 Initial version (M PLUS 1 Code LIG fonts v74.020)
+  options weight, nolig, stdmw, nott, scale, StylisticSet, CharacterVariant, RawFeature
 \end{verbatim}
 
 \end{document}

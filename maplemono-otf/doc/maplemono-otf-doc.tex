@@ -1,0 +1,298 @@
+% !TeX TXS-program:compile = txs:///arara
+% arara: lualatex: {shell: no, synctex: no, interaction: batchmode}
+
+\documentclass{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[nott]{maplemono-otf}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{needspace}
+\setlength{\parindent}{0pt}
+\newfontfamily\maplemononolig{MapleMono}[Scale=MatchLowercase,Contextuals=AlternateOff]
+\newfontfamily\maplemonozero{MapleMono}[Scale=MatchLowercase,Numbers=SlashedZero]
+
+\newcommand\demotext{For \textsterling 45, almost anything can be found floating in fields.\\
+	!`THE DAZED BROWN FOX QUICKLY GAVE 12345--67890 JUMPS!\\
+	--- ?`But aren't Kafka's Schlo\ss{} and \AE sop's \OE uvres often na\"\i ve vis-\`a-vis the d\ae monic ph\oe nix's official r\^ole in fluffy souffl\'es?
+}
+\newcommand\samplettxt{oO08 iIlL1 g9qCGQ <=> -> !=}
+\newcommand\samplett[1][]{#1\samplettxt}
+\newcommand\samplettit[1][]{#1\textit{\samplettxt}}
+\newcommand\samplettbf[1][]{#1\textbf{\samplettxt}}
+
+\lstdefinestyle{doc}{language={[latex]TeX},basicstyle=\footnotesize\ttfamily,commentstyle=\itshape\color{gray},keywordstyle=\color{magenta},tabsize=4,frame=single}
+\lstdefinestyle{code}{language=python,columns=flexible,basicstyle=\footnotesize\maplemono,commentstyle=\color{gray},keywordstyle=\bfseries\color{magenta},tabsize=4,frame=single,showstringspaces=false}
+\NewDocumentCommand\code{v}{\texttt{#1}}
+
+\begin{document}
+
+\part*{maplemono-otf (v 7.900)}
+
+\section{Usages}
+
+With \code{\usepackage{fontspec}} (so with \texttt{XeTeX} or \texttt{LuaLaTeX} compilation), you can use the \texttt{Maple Mono} fonts, version 7.900, in 8 weights, each with a \textit{true italic} (OpenType \texttt{.otf}). Sources : \texttt{github.com/\allowbreak subframe7536/\allowbreak maple-font}.
+
+\begin{lstlisting}[style=doc]
+MapleMono-Thin.otf      MapleMono-ThinItalic.otf
+MapleMono-ExtraLight.otf  MapleMono-ExtraLightItalic.otf
+MapleMono-Light.otf     MapleMono-LightItalic.otf
+MapleMono-Regular.otf   MapleMono-Italic.otf
+MapleMono-Medium.otf    MapleMono-MediumItalic.otf
+MapleMono-SemiBold.otf  MapleMono-SemiBoldItalic.otf
+MapleMono-Bold.otf      MapleMono-BoldItalic.otf
+MapleMono-ExtraBold.otf MapleMono-ExtraBoldItalic.otf
+\end{lstlisting}
+
+The version of the package follows the version of the fonts (\texttt{7.900}).
+
+\smallskip
+
+\textbf{Which build ?} The Maple Mono releases come in several builds (with or without ligatures, hinted or not, with Nerd Font symbols, \dots). This package is made for the \textit{OTF build with ligatures} (the one with \texttt{config.json} : \texttt{"ligature": true}) : the ligatures are in the \texttt{calt} feature, active by default, and they are switched off with \code{Contextuals=AlternateOff}. So there is no need of a ``no ligature'' build : the same files do both.
+
+\medskip
+
+\begin{tabular}{lll}
+	\textbf{Version} & \textbf{Config files} & \textbf{Ligatures} \\ \hline
+	normal & \texttt{MapleMono}, \texttt{MapleMono-Thin}, \dots & yes \\
+	nolig  & \texttt{MapleMonoNoLIG}, \texttt{MapleMonoNoLIG-Thin}, \dots & no (\code{Contextuals=AlternateOff}) \\
+\end{tabular}
+
+\section{The default settings}
+
+The \texttt{fontspec} config for the Regular versions (bold = Bold) :
+
+\begin{lstlisting}[style=doc]
+\defaultfontfeatures[MapleMono]
+    {Extension=.otf,
+    UprightFont=MapleMono-Regular,
+    BoldFont=MapleMono-Bold,
+    ItalicFont=MapleMono-Italic,
+    BoldItalicFont=MapleMono-BoldItalic}
+\end{lstlisting}
+
+\begin{lstlisting}[style=doc]
+\defaultfontfeatures[MapleMonoNoLIG]
+    {Extension=.otf,
+    UprightFont=MapleMono-Regular,
+    BoldFont=MapleMono-Bold,
+    ItalicFont=MapleMono-Italic,
+    BoldItalicFont=MapleMono-BoldItalic,
+    Contextuals=AlternateOff}
+\end{lstlisting}
+
+For the other weights, there is one file per weight (\texttt{-Thin}, \texttt{-ExtraLight}, \texttt{-Light}, \texttt{-Medium}, \texttt{-SemiBold}, \texttt{-Bold}, \texttt{-ExtraBold}), with the bold mapped three weights further (limited to Bold) :
+
+\medskip
+
+\begin{tabular}{ll}
+	Thin $\to$ Regular & ExtraLight $\to$ Medium \\
+	Light $\to$ SemiBold & Regular, Medium, SemiBold, Bold $\to$ Bold \\
+	ExtraBold $\to$ ExtraBold & \\
+\end{tabular}
+
+\subsection{With config files}
+
+\begin{lstlisting}[style=doc]
+\usepackage{fontspec}
+\setmonofont{MapleMono}[options]               %Regular, ligatures
+\setmonofont{MapleMonoNoLIG}[options]          %Regular, no ligatures
+\setmonofont{MapleMono-Light}[options]         %other weight
+\setmonofont{MapleMonoNoLIG-Light}[options]    %other weight, no ligatures
+\end{lstlisting}
+
+\subsection{With the package loading}
+
+With \code{\usepackage[options]{maplemono-otf}}, \texttt{fontspec} is loaded and the \textit{default monospace font} is set with \code{\setmonofont} (so \code{\texttt}, \code{\ttfamily} and \texttt{verbatim} use it). These families are also defined (\texttt{<w>} = \texttt{thin}, \texttt{extralight}, \texttt{light}, \texttt{medium}, \texttt{semibold}, \texttt{bold}, \texttt{extrabold}) :
+
+\begin{lstlisting}[style=doc]
+\maplemono  \maplemono<w>         %Regular without <w>
+\end{lstlisting}
+
+\medskip
+
+\begin{tabular}{p{4.6cm}p{11.2cm}}
+	\code{weight=...}            & weight of the default monospace font : \texttt{Thin}, \texttt{ExtraLight}, \texttt{Light}, \texttt{Regular} (default), \texttt{Medium}, \texttt{SemiBold}, \texttt{Bold}, \texttt{ExtraBold} \\
+	\code{nolig} (alias \code{noligatures}) & disables the ligatures (adds \code{Contextuals=AlternateOff}) \\
+	\code{zero}                  & slashed zero (adds \code{Numbers=SlashedZero}) \\
+	\code{nott}                  & does \textit{not} set the default monospace font : only the \texttt{fontspec} files and the font families \\
+	\code{scale=...}             & scale of the font (default \texttt{MatchLowercase}) \\
+	\code{StylisticSet}, \code{CharacterVariant}, \code{RawFeature} & other \texttt{fontspec} features, added to the fonts \\
+\end{tabular}
+
+\medskip
+
+The options \code{nolig}, \code{zero}, \code{scale} and the other features apply to the default monospace font \textit{and} to the families.
+
+\begin{lstlisting}[style=doc]
+\usepackage{maplemono-otf}                        %mono = Regular, ligatures
+\usepackage[nolig,weight=Light]{maplemono-otf}    %mono = Light, no ligatures
+\usepackage[nott]{maplemono-otf}                  %only fontspec + families
+\end{lstlisting}
+
+\subsection{OpenType features}
+
+Maple Mono has many stylistic sets (\texttt{ss01}--\texttt{ss11}) that tune the ligatures, and many character variants (\texttt{cv01}--\texttt{cv11}, \texttt{cv31}--\texttt{cv44}, \texttt{cv61}--\texttt{cv66}) that change the shape of some letters and symbols : see the official documentation of the project for the list. The \texttt{zero} feature gives a slashed zero.
+
+\medskip
+
+\begin{tabular}{lll}
+	\code{StylisticSet=1} & \texttt{ss01} & Broken multiple equals ligatures \\
+	\code{StylisticSet=2} & \texttt{ss02} & Broken compare and equal ligatures \\
+	\code{StylisticSet=3} & \texttt{ss03} & Allow any case in all tags \\
+	\code{StylisticSet=4} & \texttt{ss04} & Broken multiple underscores ligatures \\
+	\code{StylisticSet=5} & \texttt{ss05} & Revert thin backslash in escape symbols \\
+	\code{StylisticSet=6} & \texttt{ss06} & Italic only : break connected strokes between italic letters \\
+	\code{StylisticSet=7} & \texttt{ss07} & Relax the conditions for multiple greaters ligatures \\
+	\code{StylisticSet=8} & \texttt{ss08} & Double headed arrows and reverse arrows ligatures \\
+	\code{StylisticSet=9} & \texttt{ss09} & Asciitilde equal as not equal to ligature \\
+	\code{StylisticSet=10} & \texttt{ss10} & Approximately equal / not equal to ligatures \\
+	\code{StylisticSet=11} & \texttt{ss11} & Equal and extra punctuation ligatures \\
+\end{tabular}
+
+\medskip
+
+\begin{tabular}{lll}
+	\code{CharacterVariant=n} & \texttt{cvnn} & shape variants (see the project documentation) \\
+	\code{Numbers=SlashedZero} & \texttt{zero} & slashed zero : {\maplemonozero 0 O} (default : {\maplemono 0 O}) \\
+	\code{Contextuals=AlternateOff} & \texttt{calt} off & no ligatures : {\maplemononolig -> != ==} (default : {\maplemono -> != ==}) \\
+\end{tabular}
+
+\section{Font Samples}
+
+\subsection{Thin (bold : Regular)}
+
+{\maplemonothin\small\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par\smallskip
+\textbf{\textit{\demotext}}\par}
+
+\subsection{ExtraLight (bold : Medium)}
+
+{\maplemonoextralight\small\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par\smallskip
+\textbf{\textit{\demotext}}\par}
+
+\subsection{Light (bold : SemiBold)}
+
+{\maplemonolight\small\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par\smallskip
+\textbf{\textit{\demotext}}\par}
+
+\subsection{Regular (bold : Bold)}
+
+{\maplemono\small\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par\smallskip
+\textbf{\textit{\demotext}}\par}
+
+\subsection{Medium (bold : Bold)}
+
+{\maplemonomedium\small\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par\smallskip
+\textbf{\textit{\demotext}}\par}
+
+\subsection{SemiBold (bold : Bold)}
+
+{\maplemonosemibold\small\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par\smallskip
+\textbf{\textit{\demotext}}\par}
+
+\subsection{Bold (bold : Bold)}
+
+{\maplemonobold\small\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par\smallskip
+\textbf{\textit{\demotext}}\par}
+
+\subsection{ExtraBold (bold : ExtraBold)}
+
+{\maplemonoextrabold\small\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par\smallskip
+\textbf{\textit{\demotext}}\par}
+
+\section{Simple code samples}
+
+\noindent{\small \begin{tabular}{llll}
+	\hline
+	Weight & Normal & Italic & Bold \\ \hline
+	Thin & \samplett[\maplemonothin] & \samplettit[\maplemonothin] & \samplettbf[\maplemonothin] \\ \hline
+	ExtraLight & \samplett[\maplemonoextralight] & \samplettit[\maplemonoextralight] & \samplettbf[\maplemonoextralight] \\ \hline
+	Light & \samplett[\maplemonolight] & \samplettit[\maplemonolight] & \samplettbf[\maplemonolight] \\ \hline
+	Regular & \samplett[\maplemono] & \samplettit[\maplemono] & \samplettbf[\maplemono] \\ \hline
+	Medium & \samplett[\maplemonomedium] & \samplettit[\maplemonomedium] & \samplettbf[\maplemonomedium] \\ \hline
+	SemiBold & \samplett[\maplemonosemibold] & \samplettit[\maplemonosemibold] & \samplettbf[\maplemonosemibold] \\ \hline
+	Bold & \samplett[\maplemonobold] & \samplettit[\maplemonobold] & \samplettbf[\maplemonobold] \\ \hline
+	ExtraBold & \samplett[\maplemonoextrabold] & \samplettit[\maplemonoextrabold] & \samplettbf[\maplemonoextrabold] \\ \hline
+\end{tabular}}
+
+\section{Algorithm samples : with and without ligatures}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\textbf{With ligatures (default)}
+
+\begin{lstlisting}[style=code,basicstyle=\footnotesize\maplemono]
+def Fibonacci(n) :
+  # Check the input
+  if n < 0 :
+    print("Incorrect input")
+  elif n == 0 or n != 1 :
+    return 0
+  elif n >= 1 and n <= 2 :
+    return 1
+  else :
+    return Fibonacci(n-1) + Fibonacci(n-2)
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{Without ligatures} (\texttt{Contextuals=AlternateOff})
+
+\begin{lstlisting}[style=code,basicstyle=\footnotesize\maplemononolig]
+def Fibonacci(n) :
+  # Check the input
+  if n < 0 :
+    print("Incorrect input")
+  elif n == 0 or n != 1 :
+    return 0
+  elif n >= 1 and n <= 2 :
+    return 1
+  else :
+    return Fibonacci(n-1) + Fibonacci(n-2)
+\end{lstlisting}
+\end{minipage}
+
+\bigskip
+
+\Needspace{14\baselineskip}
+Some ligatured symbols (\texttt{nolig} \textit{vs} default) :
+
+\medskip
+
+\begin{tabular}{lcc}
+	\hline
+	Typed & Without ligatures & With ligatures \\ \hline
+	\texttt{->} & {\maplemononolig ->} & {\maplemono ->} \\
+	\texttt{=>} & {\maplemononolig =>} & {\maplemono =>} \\
+	\texttt{==} & {\maplemononolig ==} & {\maplemono ==} \\
+	\texttt{!=} & {\maplemononolig !=} & {\maplemono !=} \\
+	\texttt{<=} & {\maplemononolig <=} & {\maplemono <=} \\
+	\texttt{>=} & {\maplemononolig >=} & {\maplemono >=} \\
+	\texttt{<->} & {\maplemononolig <->} & {\maplemono <->} \\
+	\texttt{|>} & {\maplemononolig |>} & {\maplemono |>} \\
+	\texttt{::} & {\maplemononolig ::} & {\maplemono ::} \\
+	\texttt{<|>} & {\maplemononolig <|>} & {\maplemono <|>} \\
+\hline
+\end{tabular}
+
+\section{History}
+
+\begin{verbatim}
+v7.900 Initial version (Maple Mono fonts v7.900, OTF build with ligatures)
+  options weight, nolig, zero, nott, scale, StylisticSet, CharacterVariant, RawFeature
+\end{verbatim}
+
+\end{document}

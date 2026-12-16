@@ -1,0 +1,7 @@
+\defaultfontfeatures[PaperMonoCode-ExtraBold]
+   {Extension=.otf,
+    UprightFont=PaperMono-ExtraBold,
+    BoldFont=PaperMono-ExtraBold,
+    AutoFakeSlant=0.2,
+    StylisticSet=1
+}

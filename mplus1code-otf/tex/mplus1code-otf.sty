@@ -2,27 +2,65 @@
 % C. Pierquet 2026
 % M PLUS 1 Code (LIG) typeface (https://github.com/coz-m/MPLUS_FONTS)
 % is available under the SIL Open Font License 1.1 license.
-% Modelled on intelonemono-otf.sty
+% Modelled on monaspace-otf.sty
 % This file is distributed under the terms of the LaTeX Project Public
 % License from CTAN archives in directory  macros/latex/base/lppl.txt.
 % Either version 1.3 or, at your option, any later version.
 
-\ProvidesPackage{mplus1code-otf}[2026/12/16 v0.3 Supports M PLUS 1 Code LIG fonts for lualatex and xelatex.]
+\ProvidesPackage{mplus1code-otf}[2026/12/16 v74.020 Supports M PLUS 1 Code LIG fonts for lualatex and xelatex (v74.020)]
 
-\RequirePackage{xkeyval}
-
-\newcommand*{\MPlusOneCode@scale}{MatchLowercase}
-\newcommand*{\MPlusOneCode@feat}{}
-\DeclareOptionX{scale}{\renewcommand*{\MPlusOneCode@scale}{#1}}
-% disable the contextual ligatures (calt)
-\DeclareOptionX{noligatures}{\g@addto@macro\MPlusOneCode@feat{,Contextuals=AlternateOff}}
-% standard forms of M, W and w (cv02)
-\DeclareOptionX{stdmw}{\g@addto@macro\MPlusOneCode@feat{,CharacterVariant=2}}
-\ProcessOptionsX\relax
-
+\RequirePackage{iftex}
+\RequireTUTeX
 \RequirePackage{fontspec}
-\edef\MPlusOneCode@all{HyphenChar=None,Scale=\MPlusOneCode@scale\MPlusOneCode@feat}
-\expandafter\defaultfontfeatures\expandafter{\MPlusOneCode@all}
+
+\makeatletter
+\def\MPLUSC@weight{Regular}
+\def\MPLUSC@scale{MatchLowercase}
+\def\MPLUSC@feat{}
+\newif\ifMPLUSC@nott
+\newif\ifMPLUSC@nolig
+\newif\ifMPLUSC@stdmw
+
+\newcommand*{\MPLUSC@addfeat}[2]{\g@addto@macro\MPLUSC@feat{,#1={#2}}}
+
+\DeclareKeys
+{
+  weight.code           = \def\MPLUSC@weight{#1}            ,% Thin, ExtraLight, Light, Regular, Medium, SemiBold, Bold
+  scale.code            = \def\MPLUSC@scale{#1}             ,%
+  nott.if               = MPLUSC@nott                       ,% only fontspec + fontfamilies, no default monofont
+  nolig.if              = MPLUSC@nolig                      ,% disable the ligatures (calt)
+  noligatures.if        = MPLUSC@nolig                      ,% alias of nolig
+  stdmw.if              = MPLUSC@stdmw                      ,% standard M, W, w (cv02)
+  StylisticSet.code     = \MPLUSC@addfeat{StylisticSet}{#1}     ,%
+  CharacterVariant.code = \MPLUSC@addfeat{CharacterVariant}{#1} ,%
+  RawFeature.code       = \MPLUSC@addfeat{RawFeature}{#1}
+}
+\ProcessKeyOptions
+
+\ifMPLUSC@nolig \g@addto@macro\MPLUSC@feat{,Contextuals=AlternateOff}\fi
+\ifMPLUSC@stdmw \g@addto@macro\MPLUSC@feat{,CharacterVariant={2}}\fi
+
+\edef\MPLUSC@all{HyphenChar=None,Scale=\MPLUSC@scale\MPLUSC@feat}
+\expandafter\defaultfontfeatures\expandafter{\MPLUSC@all}
+
+%====default monofont (weight = Regular uses MPLUS1CodeLIG.fontspec)
+\ifMPLUSC@nott
+\else
+  \def\MPLUSC@regular{Regular}
+  \ifx\MPLUSC@weight\MPLUSC@regular
+    \def\MPLUSC@name{MPLUS1CodeLIG}%
+  \else
+    \edef\MPLUSC@name{MPLUS1CodeLIG-\MPLUSC@weight}%
+  \fi
+  \edef\MPLUSC@file{MPLUS1CodeLIG-\MPLUSC@weight.otf}%
+  \expandafter\IfFontExistsTF\expandafter{\MPLUSC@file}{%
+    \expandafter\setmonofont\expandafter{\MPLUSC@name}%
+  }{%
+    \PackageWarning{mplus1code-otf}{Font file '\MPLUSC@file' not found (check the weight)}%
+  }%
+\fi
+
+%====fontfamilies (ligatures on by default, off with nolig)
 \newfontfamily\mplusonecode{MPLUS1CodeLIG}
 \newfontfamily\mplusonecodethin{MPLUS1CodeLIG-Thin}
 \newfontfamily\mplusonecodeextralight{MPLUS1CodeLIG-ExtraLight}
@@ -31,5 +69,6 @@
 \newfontfamily\mplusonecodesemibold{MPLUS1CodeLIG-SemiBold}
 \newfontfamily\mplusonecodebold{MPLUS1CodeLIG-Bold}
 \defaultfontfeatures{}
+\makeatother
 
 \endinput

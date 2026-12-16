@@ -1,0 +1,6 @@
+\defaultfontfeatures[PaperMono-Medium]
+   {Extension=.otf,
+    UprightFont=PaperMono-Medium,
+    BoldFont=PaperMono-Bold,
+    AutoFakeSlant=0.2
+}

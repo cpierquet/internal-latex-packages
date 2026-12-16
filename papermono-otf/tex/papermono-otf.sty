@@ -1,0 +1,84 @@
+% papermono-otf.sty
+% C. Pierquet 2026
+% Paper Mono typeface (https://github.com/paper-design/paper-mono)
+% is available under the SIL Open Font License 1.1 license.
+% Modelled on mplus1code-otf.sty / monaspace-otf.sty
+% This file is distributed under the terms of the LaTeX Project Public
+% License from CTAN archives in directory  macros/latex/base/lppl.txt.
+% Either version 1.3 or, at your option, any later version.
+
+\ProvidesPackage{papermono-otf}[2026/12/16 v1.000 Supports Paper Mono fonts for lualatex and xelatex (v1.000)]
+
+\RequirePackage{iftex}
+\RequireTUTeX
+\RequirePackage{fontspec}
+
+\makeatletter
+\def\PAPERMONO@weight{Regular}
+\def\PAPERMONO@scale{MatchLowercase}
+\def\PAPERMONO@feat{}
+\newif\ifPAPERMONO@nott
+\newif\ifPAPERMONO@code
+\newif\ifPAPERMONO@zero
+
+\newcommand*{\PAPERMONO@addfeat}[2]{\g@addto@macro\PAPERMONO@feat{,#1={#2}}}
+
+\DeclareKeys
+{
+  weight.code           = \def\PAPERMONO@weight{#1}            ,% Thin, ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold
+  scale.code            = \def\PAPERMONO@scale{#1}             ,%
+  nott.if               = PAPERMONO@nott                       ,% only fontspec + fontfamilies, no default monofont
+  code.if               = PAPERMONO@code                       ,% ligatures (ss01) for the default monofont
+  lig.if                = PAPERMONO@code                       ,% alias of code
+  zero.if               = PAPERMONO@zero                       ,% slashed zero
+  StylisticSet.code     = \PAPERMONO@addfeat{StylisticSet}{#1}     ,%
+  CharacterVariant.code = \PAPERMONO@addfeat{CharacterVariant}{#1} ,%
+  RawFeature.code       = \PAPERMONO@addfeat{RawFeature}{#1}
+}
+\ProcessKeyOptions
+
+\ifPAPERMONO@zero \g@addto@macro\PAPERMONO@feat{,Numbers=SlashedZero}\fi
+
+\edef\PAPERMONO@all{HyphenChar=None,Scale=\PAPERMONO@scale\PAPERMONO@feat}
+\expandafter\defaultfontfeatures\expandafter{\PAPERMONO@all}
+
+%====default monofont (weight = Regular uses PaperMono.fontspec / PaperMonoCode.fontspec)
+\ifPAPERMONO@nott
+\else
+  \def\PAPERMONO@regular{Regular}
+  \ifPAPERMONO@code \def\PAPERMONO@fam{PaperMonoCode}\else \def\PAPERMONO@fam{PaperMono}\fi
+  \ifx\PAPERMONO@weight\PAPERMONO@regular
+    \let\PAPERMONO@name\PAPERMONO@fam
+  \else
+    \edef\PAPERMONO@name{\PAPERMONO@fam-\PAPERMONO@weight}%
+  \fi
+  \edef\PAPERMONO@file{PaperMono-\PAPERMONO@weight.otf}%
+  \expandafter\IfFontExistsTF\expandafter{\PAPERMONO@file}{%
+    \expandafter\setmonofont\expandafter{\PAPERMONO@name}%
+  }{%
+    \PackageWarning{papermono-otf}{Font file '\PAPERMONO@file' not found (check the weight)}%
+  }%
+\fi
+
+%====fontfamilies (no ligatures)
+\newfontfamily\papermono{PaperMono}
+\newfontfamily\papermonothin{PaperMono-Thin}
+\newfontfamily\papermonoextralight{PaperMono-ExtraLight}
+\newfontfamily\papermonolight{PaperMono-Light}
+\newfontfamily\papermonomedium{PaperMono-Medium}
+\newfontfamily\papermonosemibold{PaperMono-SemiBold}
+\newfontfamily\papermonobold{PaperMono-Bold}
+\newfontfamily\papermonoextrabold{PaperMono-ExtraBold}
+%====fontfamilies (ligatures, ss01)
+\newfontfamily\papermonocode{PaperMonoCode}
+\newfontfamily\papermonocodethin{PaperMonoCode-Thin}
+\newfontfamily\papermonocodeextralight{PaperMonoCode-ExtraLight}
+\newfontfamily\papermonocodelight{PaperMonoCode-Light}
+\newfontfamily\papermonocodemedium{PaperMonoCode-Medium}
+\newfontfamily\papermonocodesemibold{PaperMonoCode-SemiBold}
+\newfontfamily\papermonocodebold{PaperMonoCode-Bold}
+\newfontfamily\papermonocodeextrabold{PaperMonoCode-ExtraBold}
+\defaultfontfeatures{}
+\makeatother
+
+\endinput
