@@ -1,0 +1,1499 @@
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.12.3)  3 DEC 2026 18:40
+**openmono-doc.tex
+(./openmono-doc.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-26>
+Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
+Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
+Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
+collection.
+luaotfload | conf : Root cache directory is "C:/texlive/2026/texmf-var/luatex-ca
+che/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
+olved path "c:/texlive/2026/texmf-dist/tex/luatex/luaotfload/fontloader-2023-12-
+28.lua".
+Lua-only attribute luaotfload@noligature = 1
+luaotfload | init : Context OpenType loader version 3.134
+Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
+Inserting `luaotfload.node_processor' in `hpack_filter'.
+Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
+Inserting `luaotfload.define_font' in `define_font'.
+Lua-only attribute luaotfload_color_attribute = 2
+luaotfload | conf : Root cache directory is "C:/texlive/2026/texmf-var/luatex-ca
+che/generic/names".
+Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
+Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
+Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
+Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
+Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
+Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
+Inserting `luaotfload.cleanup_files' in `wrapup_run'.
+Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
+Inserting `luaotfload.glyphinfo' in `glyph_info'.
+Lua-only attribute luaotfload.letterspace_done = 3
+Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'. (c:/texlive/2026/texmf-
+dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(c:/texlive/2026/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+luaotfload | db : Font names database loaded from C:/texlive/2026/texmf-var/luat
+ex-cache/generic/names/luaotfload-names.luc.gz)
+\c@part=\count274
+\c@section=\count275
+\c@subsection=\count276
+\c@subsubsection=\count277
+\c@paragraph=\count278
+\c@subparagraph=\count279
+\c@figure=\count280
+\c@table=\count281
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\bibindent=\dimen149
+) (c:/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/11/24 v6.3a Page Geometry
+(c:/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+) (c:/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
+(c:/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2026/11/17 v1.0h TeX engine tests
+))
+\Gm@cnth=\count282
+\Gm@cntv=\count283
+\c@Gm@tempcnt=\count284
+\Gm@bindingoffset=\dimen150
+\Gm@wd@mp=\dimen151
+\Gm@odd@mp=\dimen152
+\Gm@even@mp=\dimen153
+\Gm@layoutwidth=\dimen154
+\Gm@layoutheight=\dimen155
+\Gm@layouthoffset=\dimen156
+\Gm@layoutvoffset=\dimen157
+\Gm@dimlist=\toks18
+) (./openmono.sty
+Package: openmono 2026/12/02 v1.001 Loads the OpenMono font with weight and wid
+th options
+(c:/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.sty
+Package: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
+Lua module: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX (c:/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+Package: fontspec-luatex 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaT
+eX
+\l__fontspec_script_int=\count285
+\l__fontspec_language_int=\count286
+\l__fontspec_strnum_int=\count287
+\l__fontspec_tmp_int=\count288
+\l__fontspec_tmpa_int=\count289
+\l__fontspec_tmpb_int=\count290
+\l__fontspec_tmpc_int=\count291
+\l__fontspec_em_int=\count292
+\l__fontspec_emdef_int=\count293
+\l__fontspec_strong_int=\count294
+\l__fontspec_strongdef_int=\count295
+\l__fontspec_tmpa_dim=\dimen158
+\l__fontspec_tmpb_dim=\dimen159
+\l__fontspec_tmpc_dim=\dimen160
+(c:/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
+) (c:/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (c:/texlive/20
+26/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty (c:/texlive/2026/texmf
+-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2026-11-26 L3 programming layer (loader) 
+(c:/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def
+File: l3backend-luatex.def 2026-11-26 L3 backend support: PDF output (LuaTeX)
+\l__color_backend_stack_int=\count296
+Inserting `l3color' in `luaotfload.parse_color'.
+Lua function __pdf_backend_object_stream_generate:w = 31))
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+)
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Italic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(0)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Regular,ItalicFont=
+OpenMono-Italic,BoldFont=OpenMono-Bold,BoldItalicFont=OpenMono-BoldItalic,Hyphe
+nChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Regular.ttf]:mode=no
+de;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Bold.ttf]:mode=node;
+script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Italic.ttf]:mode=nod
+e;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BoldItalic.ttf]:mode
+=node;script=latn;language=dflt;"
+
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count297
+\lst@gtempboxa=\box53
+\lst@token=\toks19
+\lst@length=\count298
+\lst@currlwidth=\dimen161
+\lst@column=\count299
+\lst@pos=\count300
+\lst@lostspace=\dimen162
+\lst@width=\dimen163
+\lst@newlines=\count301
+\lst@lineno=\count302
+\lst@maxwidth=\dimen164
+(c:/texlive/2026/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count303
+\lst@skipnumbers=\count304
+\lst@framebox=\box54
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+(c:/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+(c:/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: luatex.def on input line 274.
+(c:/texlive/2026/texmf-dist/tex/latex/graphics-def/luatex.def
+File: luatex.def 2025/09/29 v1.2f Graphics/color driver for luatex
+) (c:/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (c:/texlive/2026/texmf-dist/tex/latex/tools/array.sty
+Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen165
+\ar@mcellbox=\box55
+\extrarowheight=\dimen166
+\NC@list=\toks20
+\extratabsurround=\skip52
+\backup@length=\skip53
+\ar@cellbox=\box56
+)
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Thin scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Thin scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ThinItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Italic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(1)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Thin,ItalicFont=Ope
+nMono-ThinItalic,BoldFont=OpenMono-Regular,BoldItalicFont=OpenMono-Italic,Hyphe
+nChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Thin.ttf]:mode=node;
+script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Regular.ttf]:mode=no
+de;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ThinItalic.ttf]:mode
+=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Italic.ttf]:mode=nod
+e;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraLight scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraLight scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Medium scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraLightItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-MediumItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(2)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-ExtraLight,ItalicFo
+nt=OpenMono-ExtraLightItalic,BoldFont=OpenMono-Medium,BoldItalicFont=OpenMono-M
+ediumItalic,HyphenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraLight.ttf]:mode
+=node;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Medium.ttf]:mode=nod
+e;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraLightItalic.ttf
+]:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-MediumItalic.ttf]:mo
+de=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Light scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Light scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-LightItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiBoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(3)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Light,ItalicFont=Op
+enMono-LightItalic,BoldFont=OpenMono-SemiBold,BoldItalicFont=OpenMono-SemiBoldI
+talic,HyphenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Light.ttf]:mode=node
+;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-SemiBold.ttf]:mode=n
+ode;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-LightItalic.ttf]:mod
+e=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-SemiBoldItalic.ttf]:
+mode=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Medium scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Medium scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-MediumItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraBoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(4)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Medium,ItalicFont=O
+penMono-MediumItalic,BoldFont=OpenMono-ExtraBold,BoldItalicFont=OpenMono-ExtraB
+oldItalic,HyphenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Medium.ttf]:mode=nod
+e;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraBold.ttf]:mode=
+node;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-MediumItalic.ttf]:mo
+de=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraBoldItalic.ttf]
+:mode=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Black scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiBoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BlackItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(5)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-SemiBold,ItalicFont
+=OpenMono-SemiBoldItalic,BoldFont=OpenMono-Black,BoldItalicFont=OpenMono-BlackI
+talic,HyphenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-SemiBold.ttf]:mode=n
+ode;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Black.ttf]:mode=node
+;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-SemiBoldItalic.ttf]:
+mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BlackItalic.ttf]:mod
+e=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Black scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BlackItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(6)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Bold,ItalicFont=Ope
+nMono-BoldItalic,BoldFont=OpenMono-Black,BoldItalicFont=OpenMono-BlackItalic,Hy
+phenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Bold.ttf]:mode=node;
+script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Black.ttf]:mode=node
+;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BoldItalic.ttf]:mode
+=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BlackItalic.ttf]:mod
+e=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Black scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraBoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BlackItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(7)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-ExtraBold,ItalicFon
+t=OpenMono-ExtraBoldItalic,BoldFont=OpenMono-Black,BoldItalicFont=OpenMono-Blac
+kItalic,HyphenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraBold.ttf]:mode=
+node;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Black.ttf]:mode=node
+;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraBoldItalic.ttf]
+:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BlackItalic.ttf]:mod
+e=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Black scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Black scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Black scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BlackItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BlackItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(8)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Black,ItalicFont=Op
+enMono-BlackItalic,BoldFont=OpenMono-Black,BoldItalicFont=OpenMono-BlackItalic,
+HyphenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Black.ttf]:mode=node
+;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Black.ttf]:mode=node
+;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BlackItalic.ttf]:mod
+e=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BlackItalic.ttf]:mod
+e=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiCondensed scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiCondensed scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiCondensedBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiCondensedItalic scale =
+(fontspec)             0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-SemiCondensedBoldItalic scale =
+(fontspec)             0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(9)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-SemiCondensed,Itali
+cFont=OpenMono-SemiCondensedItalic,BoldFont=OpenMono-SemiCondensedBold,BoldItal
+icFont=OpenMono-SemiCondensedBoldItalic,HyphenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-SemiCondensed.ttf]:m
+ode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-SemiCondensedBold.tt
+f]:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-SemiCondensedItalic.
+ttf]:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-SemiCondensedBoldIta
+lic.ttf]:mode=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Condensed scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Condensed scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-CondensedBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-CondensedItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-CondensedBoldItalic scale =
+(fontspec)             0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(10)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Condensed,ItalicFon
+t=OpenMono-CondensedItalic,BoldFont=OpenMono-CondensedBold,BoldItalicFont=OpenM
+ono-CondensedBoldItalic,HyphenChar=None,Scale=MatchLowercase].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Condensed.ttf]:mode=
+node;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-CondensedBold.ttf]:m
+ode=node;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-CondensedItalic.ttf]
+:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-CondensedBoldItalic.
+ttf]:mode=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraCondensed scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraCondensed scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraCondensedBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraCondensedItalic scale =
+(fontspec)             0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-ExtraCondensedBoldItalic scale =
+(fontspec)             0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(11)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-ExtraCondensed,Ital
+icFont=OpenMono-ExtraCondensedItalic,BoldFont=OpenMono-ExtraCondensedBold,BoldI
+talicFont=OpenMono-ExtraCondensedBoldItalic,HyphenChar=None,Scale=MatchLowercas
+e].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraCondensed.ttf]:
+mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraCondensedBold.t
+tf]:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraCondensedItalic
+.ttf]:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-ExtraCondensedBoldIt
+alic.ttf]:mode=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-UltraCondensed scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-UltraCondensed scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-UltraCondensedBold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-UltraCondensedItalic scale =
+(fontspec)             0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-UltraCondensedBoldItalic scale =
+(fontspec)             0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(12)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-UltraCondensed,Ital
+icFont=OpenMono-UltraCondensedItalic,BoldFont=OpenMono-UltraCondensedBold,BoldI
+talicFont=OpenMono-UltraCondensedBoldItalic,HyphenChar=None,Scale=MatchLowercas
+e].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-UltraCondensed.ttf]:
+mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-UltraCondensedBold.t
+tf]:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-UltraCondensedItalic
+.ttf]:mode=node;script=latn;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-UltraCondensedBoldIt
+alic.ttf]:mode=node;script=latn;language=dflt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Italic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(13)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Regular,ItalicFont=
+OpenMono-Italic,BoldFont=OpenMono-Bold,BoldItalicFont=OpenMono-BoldItalic,Hyphe
+nChar=None,Scale=MatchLowercase,Contextuals=AlternateOff].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Regular.ttf]:mode=no
+de;script=latn;language=dflt;-calt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Bold.ttf]:mode=node;
+script=latn;language=dflt;-calt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Italic.ttf]:mode=nod
+e;script=latn;language=dflt;-calt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BoldItalic.ttf]:mode
+=node;script=latn;language=dflt;-calt;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Italic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(14)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Regular,ItalicFont=
+OpenMono-Italic,BoldFont=OpenMono-Bold,BoldItalicFont=OpenMono-BoldItalic,Hyphe
+nChar=None,Scale=MatchLowercase,CharacterVariant={1}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Regular.ttf]:mode=no
+de;script=latn;language=dflt;+cv01=0;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Bold.ttf]:mode=node;
+script=latn;language=dflt;+cv01=0;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Italic.ttf]:mode=nod
+e;script=latn;language=dflt;+cv01=0;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BoldItalic.ttf]:mode
+=node;script=latn;language=dflt;+cv01=0;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Italic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(15)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Regular,ItalicFont=
+OpenMono-Italic,BoldFont=OpenMono-Bold,BoldItalicFont=OpenMono-BoldItalic,Hyphe
+nChar=None,Scale=MatchLowercase,CharacterVariant={2}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Regular.ttf]:mode=no
+de;script=latn;language=dflt;+cv02=0;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Bold.ttf]:mode=node;
+script=latn;language=dflt;+cv02=0;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Italic.ttf]:mode=nod
+e;script=latn;language=dflt;+cv02=0;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BoldItalic.ttf]:mode
+=node;script=latn;language=dflt;+cv02=0;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Italic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(16)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Regular,ItalicFont=
+OpenMono-Italic,BoldFont=OpenMono-Bold,BoldItalicFont=OpenMono-BoldItalic,Hyphe
+nChar=None,Scale=MatchLowercase,CharacterVariant={3}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Regular.ttf]:mode=no
+de;script=latn;language=dflt;+cv03=0;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Bold.ttf]:mode=node;
+script=latn;language=dflt;+cv03=0;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Italic.ttf]:mode=nod
+e;script=latn;language=dflt;+cv03=0;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BoldItalic.ttf]:mode
+=node;script=latn;language=dflt;+cv03=0;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Italic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(17)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Regular,ItalicFont=
+OpenMono-Italic,BoldFont=OpenMono-Bold,BoldItalicFont=OpenMono-BoldItalic,Hyphe
+nChar=None,Scale=MatchLowercase,CharacterVariant={4}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Regular.ttf]:mode=no
+de;script=latn;language=dflt;+cv04=0;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Bold.ttf]:mode=node;
+script=latn;language=dflt;+cv04=0;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Italic.ttf]:mode=nod
+e;script=latn;language=dflt;+cv04=0;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BoldItalic.ttf]:mode
+=node;script=latn;language=dflt;+cv04=0;"
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Regular scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Bold scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-Italic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             OpenMono-BoldItalic scale = 0.8288437386292945.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenMono(18)' created for font 'OpenMono'
+(fontspec)             with options
+(fontspec)             [Extension=.ttf,UprightFont=OpenMono-Regular,ItalicFont=
+OpenMono-Italic,BoldFont=OpenMono-Bold,BoldItalicFont=OpenMono-BoldItalic,Hyphe
+nChar=None,Scale=MatchLowercase,CharacterVariant={1,2,3,4}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Regular.ttf]:mode=no
+de;script=latn;language=dflt;+cv01=0;+cv02=0;+cv03=0;+cv04=0;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Bold.ttf]:mode=node;
+script=latn;language=dflt;+cv01=0;+cv02=0;+cv03=0;+cv04=0;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-Italic.ttf]:mode=nod
+e;script=latn;language=dflt;+cv01=0;+cv02=0;+cv03=0;+cv04=0;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.8288437386292945]"[OpenMono-BoldItalic.ttf]:mode
+=node;script=latn;language=dflt;+cv01=0;+cv02=0;+cv03=0;+cv04=0;"
+
+(./openmono-doc.aux)
+\openout1 = openmono-doc.aux
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 51.
+LaTeX Font Info:    ... okay on input line 51.
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+*geometry* verbose mode - [ preamble ] result:
+* driver: luatex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(54.2025pt, 505.89pt, 54.2025pt)
+* v-part:(T,H,B)=(54.2025pt, 686.56499pt, 54.2025pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=505.89pt
+* \textheight=686.56499pt
+* \oddsidemargin=-18.06749pt
+* \evensidemargin=-18.06749pt
+* \topmargin=-55.06749pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=65.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+Package fontspec Info: 
+(fontspec)             Adjusting the maths setup (use [no-math] to avoid
+(fontspec)             this).
+
+\symlegacymaths=\mathgroup4
+LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 51.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 51.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 51.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 51.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 51.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 51.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 51.
+LaTeX Font Info:    Redeclaring math accent \check on input line 51.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 51.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 51.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \colon on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 51.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 51.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 51.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 51.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 51.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 51.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 51.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 51.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 51.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 51.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 51.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 51.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 51.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 51.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 51.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 51.
+\c@lstlisting=\count305
+(c:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count306
+\scratchdimen=\dimen167
+\scratchbox=\box57
+\nofMPsegments=\count307
+\nofMParguments=\count308
+\everyMPshowfont=\toks21
+\MPscratchCnt=\count309
+\MPscratchDim=\dimen168
+\MPnumerator=\count310
+\makeMPintoPDFobject=\count311
+\everyMPtoPDFconversion=\toks22
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang2.sty
+File: lstlang2.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang3.sty
+File: lstlang3.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang2.sty
+File: lstlang2.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang3.sty
+File: lstlang3.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang2.sty
+File: lstlang2.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang3.sty
+File: lstlang3.sty 2025/11/14 1.11b listings language file
+) (c:/texlive/2026/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 90.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 90.
+[1
+
+{c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 159.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 159.
+LaTeX Font Info:    Font shape `TU/OpenMono(1)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 162.
+LaTeX Font Info:    Font shape `TU/OpenMono(1)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 162.
+LaTeX Font Info:    Font shape `TU/OpenMono(1)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(1)/b/n' tried instead on input line
+ 162.
+LaTeX Font Info:    Font shape `TU/OpenMono(1)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 162.
+LaTeX Font Info:    Font shape `TU/OpenMono(1)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(1)/b/it' tried instead on input lin
+e 162.
+LaTeX Font Info:    Font shape `TU/OpenMono(1)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 162.
+LaTeX Font Info:    Font shape `TU/OpenMono(2)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 163.
+LaTeX Font Info:    Font shape `TU/OpenMono(2)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 163.
+LaTeX Font Info:    Font shape `TU/OpenMono(2)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(2)/b/n' tried instead on input line
+ 163.
+LaTeX Font Info:    Font shape `TU/OpenMono(2)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 163.
+LaTeX Font Info:    Font shape `TU/OpenMono(2)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(2)/b/it' tried instead on input lin
+e 163.
+LaTeX Font Info:    Font shape `TU/OpenMono(2)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 163.
+LaTeX Font Info:    Font shape `TU/OpenMono(3)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 164.
+LaTeX Font Info:    Font shape `TU/OpenMono(3)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 164.
+LaTeX Font Info:    Font shape `TU/OpenMono(3)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(3)/b/n' tried instead on input line
+ 164.
+LaTeX Font Info:    Font shape `TU/OpenMono(3)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 164.
+LaTeX Font Info:    Font shape `TU/OpenMono(3)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(3)/b/it' tried instead on input lin
+e 164.
+LaTeX Font Info:    Font shape `TU/OpenMono(3)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 164.
+LaTeX Font Info:    Font shape `TU/OpenMono(0)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 165.
+LaTeX Font Info:    Font shape `TU/OpenMono(0)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 165.
+LaTeX Font Info:    Font shape `TU/OpenMono(0)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(0)/b/n' tried instead on input line
+ 165.
+LaTeX Font Info:    Font shape `TU/OpenMono(0)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 165.
+LaTeX Font Info:    Font shape `TU/OpenMono(0)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(0)/b/it' tried instead on input lin
+e 165.
+LaTeX Font Info:    Font shape `TU/OpenMono(0)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 165.
+LaTeX Font Info:    Font shape `TU/OpenMono(4)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 166.
+LaTeX Font Info:    Font shape `TU/OpenMono(4)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 166.
+LaTeX Font Info:    Font shape `TU/OpenMono(4)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(4)/b/n' tried instead on input line
+ 166.
+LaTeX Font Info:    Font shape `TU/OpenMono(4)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 166.
+LaTeX Font Info:    Font shape `TU/OpenMono(4)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(4)/b/it' tried instead on input lin
+e 166.
+LaTeX Font Info:    Font shape `TU/OpenMono(4)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 166.
+LaTeX Font Info:    Font shape `TU/OpenMono(5)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 167.
+LaTeX Font Info:    Font shape `TU/OpenMono(5)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 167.
+LaTeX Font Info:    Font shape `TU/OpenMono(5)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(5)/b/n' tried instead on input line
+ 167.
+LaTeX Font Info:    Font shape `TU/OpenMono(5)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 167.
+LaTeX Font Info:    Font shape `TU/OpenMono(5)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(5)/b/it' tried instead on input lin
+e 167.
+LaTeX Font Info:    Font shape `TU/OpenMono(5)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 167.
+LaTeX Font Info:    Font shape `TU/OpenMono(6)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 168.
+LaTeX Font Info:    Font shape `TU/OpenMono(6)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 168.
+LaTeX Font Info:    Font shape `TU/OpenMono(6)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(6)/b/n' tried instead on input line
+ 168.
+LaTeX Font Info:    Font shape `TU/OpenMono(6)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 168.
+LaTeX Font Info:    Font shape `TU/OpenMono(6)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(6)/b/it' tried instead on input lin
+e 168.
+LaTeX Font Info:    Font shape `TU/OpenMono(6)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 168.
+LaTeX Font Info:    Font shape `TU/OpenMono(7)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 169.
+LaTeX Font Info:    Font shape `TU/OpenMono(7)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 169.
+LaTeX Font Info:    Font shape `TU/OpenMono(7)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(7)/b/n' tried instead on input line
+ 169.
+LaTeX Font Info:    Font shape `TU/OpenMono(7)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 169.
+LaTeX Font Info:    Font shape `TU/OpenMono(7)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(7)/b/it' tried instead on input lin
+e 169.
+LaTeX Font Info:    Font shape `TU/OpenMono(7)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 169.
+LaTeX Font Info:    Font shape `TU/OpenMono(8)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 170.
+LaTeX Font Info:    Font shape `TU/OpenMono(8)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 170.
+LaTeX Font Info:    Font shape `TU/OpenMono(8)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(8)/b/n' tried instead on input line
+ 170.
+LaTeX Font Info:    Font shape `TU/OpenMono(8)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 170.
+LaTeX Font Info:    Font shape `TU/OpenMono(8)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(8)/b/it' tried instead on input lin
+e 170.
+LaTeX Font Info:    Font shape `TU/OpenMono(8)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 170.
+LaTeX Font Info:    Font shape `TU/OpenMono(9)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 179.
+LaTeX Font Info:    Font shape `TU/OpenMono(9)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 179.
+LaTeX Font Info:    Font shape `TU/OpenMono(9)/bx/n' in size <8> not available
+(Font)              Font shape `TU/OpenMono(9)/b/n' tried instead on input line
+ 179.
+LaTeX Font Info:    Font shape `TU/OpenMono(9)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 179.
+LaTeX Font Info:    Font shape `TU/OpenMono(9)/bx/it' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(9)/b/it' tried instead on input lin
+e 179.
+LaTeX Font Info:    Font shape `TU/OpenMono(9)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 179.
+LaTeX Font Info:    Font shape `TU/OpenMono(10)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 180.
+LaTeX Font Info:    Font shape `TU/OpenMono(10)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 180.
+LaTeX Font Info:    Font shape `TU/OpenMono(10)/bx/n' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(10)/b/n' tried instead on input lin
+e 180.
+LaTeX Font Info:    Font shape `TU/OpenMono(10)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 180.
+LaTeX Font Info:    Font shape `TU/OpenMono(10)/bx/it' in size <8> not availabl
+e
+(Font)              Font shape `TU/OpenMono(10)/b/it' tried instead on input li
+ne 180.
+LaTeX Font Info:    Font shape `TU/OpenMono(10)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 180.
+LaTeX Font Info:    Font shape `TU/OpenMono(11)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 181.
+LaTeX Font Info:    Font shape `TU/OpenMono(11)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 181.
+LaTeX Font Info:    Font shape `TU/OpenMono(11)/bx/n' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(11)/b/n' tried instead on input lin
+e 181.
+LaTeX Font Info:    Font shape `TU/OpenMono(11)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 181.
+LaTeX Font Info:    Font shape `TU/OpenMono(11)/bx/it' in size <8> not availabl
+e
+(Font)              Font shape `TU/OpenMono(11)/b/it' tried instead on input li
+ne 181.
+LaTeX Font Info:    Font shape `TU/OpenMono(11)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 181.
+LaTeX Font Info:    Font shape `TU/OpenMono(12)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 182.
+LaTeX Font Info:    Font shape `TU/OpenMono(12)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 182.
+LaTeX Font Info:    Font shape `TU/OpenMono(12)/bx/n' in size <8> not available
+
+(Font)              Font shape `TU/OpenMono(12)/b/n' tried instead on input lin
+e 182.
+LaTeX Font Info:    Font shape `TU/OpenMono(12)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 182.
+LaTeX Font Info:    Font shape `TU/OpenMono(12)/bx/it' in size <8> not availabl
+e
+(Font)              Font shape `TU/OpenMono(12)/b/it' tried instead on input li
+ne 182.
+LaTeX Font Info:    Font shape `TU/OpenMono(12)/b/it' will be
+(Font)              scaled to size 6.63074pt on input line 182.
+LaTeX Font Info:    Font shape `TU/OpenMono(0)/m/n' will be
+(Font)              scaled to size 8.28842pt on input line 187.
+
+Overfull \hbox (21.25362pt too wide) in paragraph at lines 187--187
+\TU/OpenMono(0)/m/n/10 󰌮󰍙󰍔 ?`But aren't Kafka's Schloß and Æsop's 
+Œuvres often naïve vis-à-vis the dæmonic phœnix's official rôle
+ []
+
+LaTeX Font Info:    Font shape `TU/OpenMono(3)/m/n' will be
+(Font)              scaled to size 8.28842pt on input line 189.
+
+Overfull \hbox (21.25362pt too wide) in paragraph at lines 189--189
+\TU/OpenMono(3)/m/n/10 󰌮󰍙󰍔 ?`But aren't Kafka's Schloß and Æsop's 
+Œuvres often naïve vis-à-vis the dæmonic phœnix's official rôle
+ []
+
+LaTeX Font Info:    Font shape `TU/OpenMono(10)/m/n' will be
+(Font)              scaled to size 8.28842pt on input line 191.
+
+Overfull \hbox (42.38957pt too wide) in paragraph at lines 191--191
+\TU/OpenMono(10)/m/n/10 󰌮󰍙󰍔 ?`But aren't Kafka's Schloß and Æsop's 
+Œuvres often naïve vis-à-vis the dæmonic phœnix's official rôle in fluffy souffl
+és? 
+ []
+
+[3]
+Overfull \hbox (66.6511pt too wide) in paragraph at lines 197--198
+\TU/OpenMono(10)/m/n/10 The 55 code ligatures of \TU/lmtt/m/n/10 OpenMono \TU/O
+penMono(10)/m/n/10 are in the \TU/lmtt/m/n/10 calt \TU/OpenMono(10)/m/n/10 featu
+re, and so active by default. They can be disabled with \TU/lmtt/m/n/10 ligature
+s=false
+ []
+
+LaTeX Font Info:    Font shape `TU/OpenMono(10)/m/n' will be
+(Font)              scaled to size 7.45958pt on input line 201.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line 201.
+LaTeX Font Info:    Font shape `TU/OpenMono(0)/m/n' will be
+(Font)              scaled to size 7.45958pt on input line 204.
+LaTeX Font Info:    Font shape `TU/OpenMono(13)/m/n' will be
+(Font)              scaled to size 7.45958pt on input line 205.
+LaTeX Font Info:    Font shape `TU/OpenMono(14)/m/n' will be
+(Font)              scaled to size 7.45958pt on input line 218.
+LaTeX Font Info:    Font shape `TU/OpenMono(15)/m/n' will be
+(Font)              scaled to size 7.45958pt on input line 219.
+LaTeX Font Info:    Font shape `TU/OpenMono(16)/m/n' will be
+(Font)              scaled to size 7.45958pt on input line 220.
+LaTeX Font Info:    Font shape `TU/OpenMono(17)/m/n' will be
+(Font)              scaled to size 7.45958pt on input line 221.
+LaTeX Font Info:    Font shape `TU/OpenMono(18)/m/n' will be
+(Font)              scaled to size 7.45958pt on input line 222.
+(c:/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+LaTeX Font Info:    Font shape `TU/OpenMono(13)/m/n' will be
+(Font)              scaled to size 6.63074pt on input line 244.
+LaTeX Font Info:    Font shape `TU/OpenMono(13)/b/n' will be
+(Font)              scaled to size 6.63074pt on input line 245.
+LaTeX Font Info:    Font shape `TU/OpenMono(13)/m/it' will be
+(Font)              scaled to size 6.63074pt on input line 246.
+[4] (./openmono-doc.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-26>
+ ***********
+)
+
+Here is how much of LuaTeX's memory you used:
+ 8044 strings out of 475446
+ 100000,1144653 words of node,token memory allocated
+ 416 words of node memory still in use:
+   3 hlist, 1 vlist, 1 rule, 2 glue, 3 kern, 1 glyph, 4 attribute, 50 glue_spec,
+ 4 attribute_list, 1 write nodes
+   avail lists: 1:1,2:1984,3:173,4:296,5:1192,6:90,7:8326,9:2890,10:10,11:139
+ 31035 multiletter control sequences out of 65536+600000
+ 162 fonts using 97568191 bytes
+ 75i,7n,125p,391b,1701s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono9-regular.otf><c:/Use
+rs/cpier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMono-UltraCondensedBoldIta
+lic.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMono-UltraC
+ondensedBold.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMo
+no-UltraCondensedItalic.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL/open
+mono/OpenMono-UltraCondensed.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL
+/openmono/OpenMono-ExtraCondensedBoldItalic.ttf><c:/Users/cpier/kDrive/latex/fon
+ts/truetype/SIL/openmono/OpenMono-ExtraCondensedBold.ttf><c:/Users/cpier/kDrive/
+latex/fonts/truetype/SIL/openmono/OpenMono-ExtraCondensedItalic.ttf><c:/Users/cp
+ier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMono-ExtraCondensed.ttf><c:/Use
+rs/cpier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMono-CondensedBoldItalic.t
+tf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMono-CondensedBo
+ld.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMono-Condens
+edItalic.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMono-C
+ondensed.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL/openmono/OpenMono-S
+emiCondensedBoldItalic.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/SIL/openm
+ono/OpenMono-SemiCondensedBold.ttf><c:/Users/cpier/kDrive/latex/fonts/truetype/S
+IL/openmono/OpenMono-SemiCondensedItalic.ttf><c:/Users/cpier/kDrive/latex/fonts/
+truetype/SIL/openmono/OpenMono-SemiCondensed.ttf><c:/Users/cpier/kDrive/latex/fo
+nts/truetype/SIL/openmono/OpenMono-BlackItalic.ttf><c:/Users/cpier/kDrive/latex/
+fonts/truetype/SIL/openmono/OpenMono-Black.ttf><c:/Users/cpier/kDrive/latex/font
+s/truetype/SIL/openmono/OpenMono-ExtraBoldItalic.ttf><c:/Users/cpier/kDrive/late
+x/fonts/truetype/SIL/openmono/OpenMono-ExtraBold.ttf><c:/Users/cpier/kDrive/late
+x/fonts/truetype/SIL/openmono/OpenMono-BoldItalic.ttf><c:/Users/cpier/kDrive/lat
+ex/fonts/truetype/SIL/openmono/OpenMono-Bold.ttf><c:/Users/cpier/kDrive/latex/fo
+nts/truetype/SIL/openmono/OpenMono-SemiBoldItalic.ttf><c:/Users/cpier/kDrive/lat
+ex/fonts/truetype/SIL/openmono/OpenMono-SemiBold.ttf><c:/Users/cpier/kDrive/late
+x/fonts/truetype/SIL/openmono/OpenMono-LightItalic.ttf><c:/Users/cpier/kDrive/la
+tex/fonts/truetype/SIL/openmono/OpenMono-Light.ttf><c:/Users/cpier/kDrive/latex/
+fonts/truetype/SIL/openmono/OpenMono-MediumItalic.ttf><c:/Users/cpier/kDrive/lat
+ex/fonts/truetype/SIL/openmono/OpenMono-Medium.ttf><c:/Users/cpier/kDrive/latex/
+fonts/truetype/SIL/openmono/OpenMono-ExtraLightItalic.ttf><c:/Users/cpier/kDrive
+/latex/fonts/truetype/SIL/openmono/OpenMono-ExtraLight.ttf><c:/Users/cpier/kDriv
+e/latex/fonts/truetype/SIL/openmono/OpenMono-Italic.ttf><c:/Users/cpier/kDrive/l
+atex/fonts/truetype/SIL/openmono/OpenMono-Regular.ttf><c:/Users/cpier/kDrive/lat
+ex/fonts/truetype/SIL/openmono/OpenMono-ThinItalic.ttf><c:/Users/cpier/kDrive/la
+tex/fonts/truetype/SIL/openmono/OpenMono-Thin.ttf><c:/texlive/2026/texmf-dist/fo
+nts/opentype/public/lm/lmroman8-regular.otf><c:/texlive/2026/texmf-dist/fonts/op
+entype/public/lm/lmmono10-italic.otf><c:/texlive/2026/texmf-dist/fonts/opentype/
+public/lm/lmroman10-italic.otf><c:/texlive/2026/texmf-dist/fonts/opentype/public
+/lm/lmmono8-regular.otf><c:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmm
+ono10-regular.otf><c:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman10
+-regular.otf><c:/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold
+.otf>
+Output written on openmono-doc.pdf (4 pages, 298180 bytes).
+
+PDF statistics: 312 PDF objects out of 1000 (max. 8388607)
+ 178 compressed objects within 2 object streams
+ 0 named destinations out of 1000 (max. 1048576)
+ 1 words of extra memory for PDF output out of 10000 (max. 100000000)
+
