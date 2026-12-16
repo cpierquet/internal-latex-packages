@@ -6,6 +6,7 @@
 \usepackage{mplus1code-otf}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{needspace}
 \setlength{\parindent}{0pt}
 \newfontfamily\mplusonecodeoff{MPLUS1CodeLIG}[Scale=MatchLowercase,Contextuals=AlternateOff]
 \newfontfamily\mplusonecodezerostd{MPLUS1CodeLIG}[Scale=MatchLowercase,StylisticSet=1]
@@ -166,15 +167,14 @@ Other features : \texttt{pnum}, \texttt{tnum}, \texttt{frac}, \texttt{sups}, \te
 	Bold & \samplett[\mplusonecodebold] & \samplettit[\mplusonecodebold] & \samplettbf[\mplusonecodebold] \\ \hline
 \end{tabular}}
 
-\pagebreak
+\section{Algorithm samples : with and without ligatures}
 
-\section{Algorithm samples}
-
-\subsection{With ligatures (default)}
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\textbf{With ligatures (default)}
 
 \begin{lstlisting}[style=code,basicstyle=\footnotesize\mplusonecode]
 def Fibonacci(n) :
-  # Check if input is 0 then it will print incorrect input
+  # Check the input
   if n < 0 :
     print("Incorrect input")
   elif n == 0 or n != 1 :
@@ -184,12 +184,13 @@ def Fibonacci(n) :
   else :
     return Fibonacci(n-1) + Fibonacci(n-2)
 \end{lstlisting}
-
-\subsection{Without ligatures (\texttt{Contextuals=AlternateOff})}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{Without ligatures} (\texttt{Contextuals=AlternateOff})
 
 \begin{lstlisting}[style=code,basicstyle=\footnotesize\mplusonecodeoff]
 def Fibonacci(n) :
-  # Check if input is 0 then it will print incorrect input
+  # Check the input
   if n < 0 :
     print("Incorrect input")
   elif n == 0 or n != 1 :
@@ -199,13 +200,34 @@ def Fibonacci(n) :
   else :
     return Fibonacci(n-1) + Fibonacci(n-2)
 \end{lstlisting}
+\end{minipage}
+
+\bigskip
+
+\Needspace{12\baselineskip}
+Some ligatured symbols (default \textit{vs} \texttt{noligatures}) :
+
+\medskip
+
+\begin{tabular}{lcc}
+	\hline
+	Typed & With ligatures & Without \\ \hline
+	\texttt{->}  & {\mplusonecode ->}  & {\mplusonecodeoff ->}  \\
+	\texttt{=>}  & {\mplusonecode =>}  & {\mplusonecodeoff =>}  \\
+	\texttt{==}  & {\mplusonecode ==}  & {\mplusonecodeoff ==}  \\
+	\texttt{!=}  & {\mplusonecode !=}  & {\mplusonecodeoff !=}  \\
+	\texttt{<=}  & {\mplusonecode <=}  & {\mplusonecodeoff <=}  \\
+	\texttt{>=}  & {\mplusonecode >=}  & {\mplusonecodeoff >=}  \\
+	\texttt{<->} & {\mplusonecode <->} & {\mplusonecodeoff <->} \\
+	\texttt{|>}  & {\mplusonecode |>}  & {\mplusonecodeoff |>}  \\ \hline
+\end{tabular}
 
 \section{History}
 
 \begin{verbatim}
-v74.020 Initial version
-        Add the LIG family (ligatures, ss01, cv01, cv02)
-        Keep only the LIG fonts (ligatures can be disabled), options noligatures and stdmw
+v74.020: Initial version
+         Add the LIG family (ligatures, ss01, cv01, cv02)
+         Keep only the LIG fonts (ligatures can be disabled), options noligatures and stdmw
 \end{verbatim}
 
 \end{document}
