@@ -1,0 +1,133 @@
+% vibe42-otf.sty
+% C. Pierquet 2026
+% Vibe42 Sans, Sans Rounded and Mono typefaces (https://github.com/vibe42-ai/vibe42-fonts)
+% are available under the SIL Open Font License 1.1 license.
+% Modelled on mplus1code-otf.sty
+% This file is distributed under the terms of the LaTeX Project Public
+% License from CTAN archives in directory  macros/latex/base/lppl.txt.
+% Either version 1.3 or, at your option, any later version.
+
+\ProvidesPackage{vibe42-otf}[2026/12/24 v1.105 Supports Vibe42 Sans, Sans Rounded and Mono fonts for lualatex and xelatex (v1.105)]
+
+\RequirePackage{iftex}
+\RequireTUTeX
+\RequirePackage{fontspec}
+
+\makeatletter
+\def\Vibe@weight{Regular}
+\def\Vibe@scale{MatchLowercase}
+\newif\ifVibe@rounded
+\newif\ifVibe@nott
+\newif\ifVibe@nosf
+
+% weight=... (case-insensitive) : Light, Regular, Text, Medium, SemiBold, Bold
+\ExplSyntaxOn
+\cs_new_protected:Npn \Vibe@set@weight #1
+  {
+    \str_case_e:nnF { \str_foldcase:n {#1} }
+      {
+        { light }    { \def\Vibe@weight{Light} }
+        { regular }  { \def\Vibe@weight{Regular} }
+        { text }     { \def\Vibe@weight{Text} }
+        { medium }   { \def\Vibe@weight{Medium} }
+        { semibold } { \def\Vibe@weight{SemiBold} }
+        { bold }     { \def\Vibe@weight{Bold} }
+      }
+      {
+        \PackageError{vibe42-otf}
+          { Unknown~weight~`#1' }
+          { Use~Light,~Regular,~Text,~Medium,~SemiBold~or~Bold. }
+      }
+  }
+\ExplSyntaxOff
+
+\DeclareKeys
+{
+  weight.code  = \Vibe@set@weight{#1} ,% Light, Regular, Text, Medium, SemiBold, Bold (sans and mono)
+  scale.code   = \def\Vibe@scale{#1}  ,%
+  rounded.if   = Vibe@rounded         ,% Sans Rounded as default sans font
+  nott.if      = Vibe@nott            ,% only fontspec + fontfamilies, no default monofont
+  nosf.if      = Vibe@nosf            ,% only fontspec + fontfamilies, no default sansfont
+}
+\ProcessKeyOptions
+
+\edef\Vibe@sfopts{Scale=\Vibe@scale}
+\edef\Vibe@ttopts{HyphenChar=None,Scale=\Vibe@scale}
+
+% \Vibe@newfam{<cmd>}{<fontspec name>}{<options macro>}
+\newcommand*{\Vibe@newfam}[3]{%
+  \begingroup
+  \edef\Vibe@tmp{\endgroup\noexpand\newfontfamily\noexpand#1{#2}[#3]}%
+  \Vibe@tmp}
+% \Vibe@setfam{<\setsansfont|\setmonofont>}{<fontspec name>}{<options macro>}
+\newcommand*{\Vibe@setfam}[3]{%
+  \begingroup
+  \edef\Vibe@tmp{\endgroup\noexpand#1{#2}[#3]}%
+  \Vibe@tmp}
+
+%====default fonts (weight=Regular uses Vibe42Sans.fontspec, Vibe42SansRounded.fontspec, Vibe42Mono.fontspec)
+\def\Vibe@regular{Regular}
+\ifx\Vibe@weight\Vibe@regular
+  \def\Vibe@suffix{}%
+\else
+  \edef\Vibe@suffix{-\Vibe@weight}%
+\fi
+
+\ifVibe@nosf
+\else
+  \ifVibe@rounded
+    \edef\Vibe@sffam{Vibe42SansRounded}%
+  \else
+    \edef\Vibe@sffam{Vibe42Sans}%
+  \fi
+  \edef\Vibe@sfname{\Vibe@sffam\Vibe@suffix}%
+  \edef\Vibe@sffile{\Vibe@sffam-\Vibe@weight.otf}%
+  \expandafter\IfFontExistsTF\expandafter{\Vibe@sffile}{%
+    \Vibe@setfam\setsansfont\Vibe@sfname\Vibe@sfopts
+  }{%
+    \PackageWarning{vibe42-otf}{Font file '\Vibe@sffile' not found (check the weight)}%
+  }%
+\fi
+
+\ifVibe@nott
+\else
+  \edef\Vibe@ttname{Vibe42Mono\Vibe@suffix}%
+  \edef\Vibe@ttfile{Vibe42Mono-\Vibe@weight.otf}%
+  \expandafter\IfFontExistsTF\expandafter{\Vibe@ttfile}{%
+    \Vibe@setfam\setmonofont\Vibe@ttname\Vibe@ttopts
+  }{%
+    \PackageWarning{vibe42-otf}{Font file '\Vibe@ttfile' not found (check the weight)}%
+  }%
+\fi
+
+%====fontfamilies (independent of the options weight, rounded, nott, nosf)
+\newcommand*{\Vibe@sf}[2]{\Vibe@newfam{#1}{#2}\Vibe@sfopts}
+\newcommand*{\Vibe@tt}[2]{\Vibe@newfam{#1}{#2}\Vibe@ttopts}
+% Sans
+\Vibe@sf\vibesans{Vibe42Sans}
+\Vibe@sf\vibesanslight{Vibe42Sans-Light}
+\Vibe@sf\vibesanstext{Vibe42Sans-Text}
+\Vibe@sf\vibesansmedium{Vibe42Sans-Medium}
+\Vibe@sf\vibesanssemibold{Vibe42Sans-SemiBold}
+\Vibe@sf\vibesansbold{Vibe42Sans-Bold}
+\Vibe@sf\vibesanssemicondensed{Vibe42SansSemiCondensed}
+\Vibe@sf\vibesanscondensed{Vibe42SansCondensed}
+% Sans Rounded
+\Vibe@sf\vibesansrounded{Vibe42SansRounded}
+\Vibe@sf\vibesansroundedlight{Vibe42SansRounded-Light}
+\Vibe@sf\vibesansroundedtext{Vibe42SansRounded-Text}
+\Vibe@sf\vibesansroundedmedium{Vibe42SansRounded-Medium}
+\Vibe@sf\vibesansroundedsemibold{Vibe42SansRounded-SemiBold}
+\Vibe@sf\vibesansroundedbold{Vibe42SansRounded-Bold}
+\Vibe@sf\vibesansroundedsemicondensed{Vibe42SansRoundedSemiCondensed}
+\Vibe@sf\vibesansroundedcondensed{Vibe42SansRoundedCondensed}
+% Mono
+\Vibe@tt\vibemono{Vibe42Mono}
+\Vibe@tt\vibemonolight{Vibe42Mono-Light}
+\Vibe@tt\vibemonotext{Vibe42Mono-Text}
+\Vibe@tt\vibemonomedium{Vibe42Mono-Medium}
+\Vibe@tt\vibemonosemibold{Vibe42Mono-SemiBold}
+\Vibe@tt\vibemonobold{Vibe42Mono-Bold}
+\makeatother
+
+\endinput

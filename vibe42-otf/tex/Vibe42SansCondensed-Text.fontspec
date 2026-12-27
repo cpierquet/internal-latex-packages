@@ -1,0 +1,7 @@
+\defaultfontfeatures[Vibe42SansCondensed-Text]
+   {Extension=.otf,
+    UprightFont=Vibe42Sans-CondensedText,
+    ItalicFont=Vibe42Sans-CondensedTextItalic,
+    BoldFont=Vibe42Sans-CondensedBold,
+    BoldItalicFont=Vibe42Sans-CondensedBoldItalic
+}

@@ -1,0 +1,7 @@
+\defaultfontfeatures[Vibe42Mono-SemiBold]
+   {Extension=.otf,
+    UprightFont=Vibe42Mono-SemiBold,
+    ItalicFont=Vibe42Mono-SemiBoldItalic,
+    BoldFont=Vibe42Mono-Bold,
+    BoldItalicFont=Vibe42Mono-BoldItalic
+}

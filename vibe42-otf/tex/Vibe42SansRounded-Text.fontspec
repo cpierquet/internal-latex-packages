@@ -1,0 +1,7 @@
+\defaultfontfeatures[Vibe42SansRounded-Text]
+   {Extension=.otf,
+    UprightFont=Vibe42SansRounded-Text,
+    ItalicFont=Vibe42SansRounded-TextItalic,
+    BoldFont=Vibe42SansRounded-Bold,
+    BoldItalicFont=Vibe42SansRounded-BoldItalic
+}
