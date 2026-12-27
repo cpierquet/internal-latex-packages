@@ -1,0 +1,7 @@
+\defaultfontfeatures[MuseoModerno-Thin]
+   {Extension=.ttf,
+    UprightFont=MuseoModerno-Thin,
+    ItalicFont=MuseoModerno-ThinItalic,
+    BoldFont=MuseoModerno-Medium,
+    BoldItalicFont=MuseoModerno-MediumItalic
+}

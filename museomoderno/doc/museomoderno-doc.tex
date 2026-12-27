@@ -1,0 +1,249 @@
+% !TeX TXS-program:compile = txs:///retex
+
+\documentclass{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[nosf]{kpfonts-otf}
+\usepackage{museomoderno}
+\usepackage{listings}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+\usepackage{array}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\newfontfamily\museonoliga{MuseoModerno}[Scale=MatchLowercase,RawFeature=-liga]
+\newfontfamily\museodlig{MuseoModerno}[Scale=MatchLowercase,RawFeature=+dlig]
+\newfontfamily\museossa{MuseoModerno}[Scale=MatchLowercase,RawFeature=+ss01]
+\newfontfamily\museossb{MuseoModerno}[Scale=MatchLowercase,RawFeature=+ss02]
+\newfontfamily\museossc{MuseoModerno}[Scale=MatchLowercase,RawFeature=+ss03]
+\newfontfamily\museozero{MuseoModerno}[Scale=MatchLowercase,RawFeature=+zero]
+\newfontfamily\museoonum{MuseoModerno}[Scale=MatchLowercase,RawFeature=+onum]
+\newfontfamily\museotnum{MuseoModerno}[Scale=MatchLowercase,RawFeature=+tnum]
+\newfontfamily\museofrac{MuseoModerno}[Scale=MatchLowercase,RawFeature=+frac]
+
+%---------- design
+\definecolor{mmmain}{HTML}{4A5568}   % slate grey
+\definecolor{mmdark}{HTML}{2B2D3A}
+\definecolor{mmsoft}{HTML}{EEF0F3}
+\definecolor{mmaccent}{HTML}{C3CAD6}
+\definecolor{mmgrey}{HTML}{6B7280}
+\arrayrulecolor{mmmain!60}
+\renewcommand\arraystretch{1.25}
+\rowcolors{2}{mmsoft}{white}
+\setlist[itemize]{label=\textcolor{mmmain}{\textbullet},itemsep=1pt,topsep=3pt}
+\titleformat{\section}{\Large\bfseries\color{mmdark}}{\color{mmmain}\thesection}{0.6em}{}[\vspace{-0.5ex}{\color{mmmain}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{mmdark}}{\color{mmmain}\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{mmmain}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.2ex}{1.4ex}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{mmgrey}\ttfamily museomoderno}
+\fancyfoot[R]{\small\color{mmgrey}\ttfamily\thepage}
+\renewcommand{\footrulewidth}{0.4pt}\renewcommand{\footrule}{{\color{mmmain!60}\hrule width\headwidth height\footrulewidth\vskip-\footrulewidth}}
+\newtcolorbox{tipbox}[1][]{enhanced,breakable,colback=mmsoft,colframe=mmmain,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries\color{mmmain},coltitle=mmmain,attach boxed title to top left={yshift=-1mm,xshift=2mm},
+  boxed title style={colback=white,colframe=white,boxrule=0pt,left=2pt,right=2pt,top=0pt,bottom=0pt},#1}
+\newcommand\hd[1]{\textcolor{white}{\bfseries #1}}
+
+\newcommand\demotext{For \textsterling 45, almost anything can be found floating in fields.\\
+	!`THE DAZED BROWN FOX QUICKLY GAVE 12345--67890 JUMPS!\\
+	--- ?`But aren't Kafka's Schlo\ss{} and \AE sop's \OE uvres often na\"\i ve vis-\`a-vis the d\ae monic ph\oe nix's official r\^ole in fluffy souffl\'es?
+}
+\newcommand\samplesans{Hamburgefonstiv 01234567 \'El\`eve}
+%one row of samples : label, font family command (normal, slanted, bold)
+\newcommand\vrow[2]{#1 & {#2\samplesans} & {#2\itshape\samplesans} & {#2\bfseries\samplesans} \\}
+
+\lstdefinestyle{doc}{language={[latex]TeX},basicstyle=\footnotesize\ttfamily,commentstyle=\itshape\color{gray},keywordstyle=\color{mmmain},tabsize=4,frame=none,backgroundcolor=\color{mmsoft},xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt,framexleftmargin=4pt}
+\NewDocumentCommand\code{v}{\texttt{#1}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=mmdark,colframe=mmdark,arc=3mm,boxrule=0pt,left=8mm,right=8mm,top=6mm,bottom=5mm]
+{\color{white}\museoextrabold\fontsize{30}{34}\selectfont museomoderno}\hfill{\color{mmaccent}\ttfamily\large v1.003}\par\medskip
+{\color{mmaccent}\museolight\itshape\large MuseoModerno for XeLaTeX \& LuaLaTeX\par}\medskip
+{\color{white!85!mmdark}\museothin\LARGE 9 weights, true italics, ligatures \& stylistic sets\par}
+\end{tcolorbox}
+
+\bigskip
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=mmmain,arc=2mm,boxrule=1pt,title={\museobold Quick start},fonttitle=\large,coltitle=white,colbacktitle=mmmain,left=6pt,right=6pt]
+\begin{lstlisting}[style=doc,backgroundcolor=\color{white},xleftmargin=0pt,xrightmargin=0pt]
+\usepackage{museomoderno}                        %default sans font
+\usepackage[main]{museomoderno}                  %also the main font
+\usepackage[weight=Light,ss01,zero]{museomoderno}
+\usepackage[nosf]{museomoderno}                  %only fontspec files and families
+\end{lstlisting}
+\vspace{-2pt}
+\begin{itemize}
+	\item 9 weights (Thin to Black), each with a \textit{true italic} (18 \texttt{.ttf} files) ;
+	\item standard ligatures (\texttt{fi}, \texttt{fl}, \texttt{ff}, \dots), discretionary ligatures (\texttt{dlig}), 3 stylistic sets, slashed zero ;
+	\item the fonts stay in TrueType format : see the notes in section~\ref{sec:notes}.
+\end{itemize}
+\end{tcolorbox}
+
+\section{Usages}
+
+With \code{\usepackage{fontspec}} (so with \texttt{XeTeX} or \texttt{LuaLaTeX} compilation), you can use the \texttt{MuseoModerno} fonts, version 1.003 (TrueType \texttt{.ttf}), under the SIL Open Font License. Sources : \href{https://github.com/Omnibus-Type/MuseoModerno}{\texttt{github.com/\allowbreak Omnibus-Type/\allowbreak MuseoModerno}}. The version of the package follows the version of the fonts.
+
+\begin{lstlisting}[style=doc]
+MuseoModerno-<Weight>.ttf         MuseoModerno-<Weight>Italic.ttf
+(Regular italic : MuseoModerno-Italic.ttf)
+\end{lstlisting}
+
+with \texttt{<Weight>} $\in$ \texttt{Thin}, \texttt{ExtraLight}, \texttt{Light}, \texttt{Regular}, \texttt{Medium}, \texttt{SemiBold}, \texttt{Bold}, \texttt{ExtraBold}, \texttt{Black}. That makes 18 files.
+
+\section{The default settings}
+
+The package comes with 9 \texttt{fontspec} config files, named after the font (the weight is added with a dash, \texttt{Regular} is omitted) : \texttt{MuseoModerno}, \texttt{MuseoModerno-Thin}, \texttt{MuseoModerno-Light}, \dots, \texttt{MuseoModerno-Black}.
+
+\medskip
+
+For example, the config for the Regular font (bold = Bold) and for the Thin font (bold = Medium) :
+
+\begin{lstlisting}[style=doc]
+\defaultfontfeatures[MuseoModerno]
+    {Extension=.ttf,
+    UprightFont=MuseoModerno-Regular,
+    ItalicFont=MuseoModerno-Italic,
+    BoldFont=MuseoModerno-Bold,
+    BoldItalicFont=MuseoModerno-BoldItalic}
+
+\defaultfontfeatures[MuseoModerno-Thin]
+    {Extension=.ttf,
+    UprightFont=MuseoModerno-Thin,
+    ItalicFont=MuseoModerno-ThinItalic,
+    BoldFont=MuseoModerno-Medium,
+    BoldItalicFont=MuseoModerno-MediumItalic}
+\end{lstlisting}
+
+\needspace{9\baselineskip}
+The bold of each weight is the following one :
+
+\medskip
+
+\begin{tabular}{R{6cm}R{4cm}}
+	\rowcolor{mmmain}\hd{Weight} & \hd{Bold} \\
+	Thin, ExtraLight & Medium \\
+	Light & SemiBold \\
+	Regular, Medium & Bold \\
+	SemiBold, Bold & ExtraBold \\
+	ExtraBold, Black & Black \\
+\end{tabular}
+
+\subsection{With config files}
+
+\begin{lstlisting}[style=doc]
+\usepackage{fontspec}
+\setsansfont{MuseoModerno}[Scale=MatchLowercase]
+\setmainfont{MuseoModerno-Light}[RawFeature=+ss01]      %other weight and feature
+\newfontfamily\titre{MuseoModerno-Black}
+\end{lstlisting}
+
+\subsection{With the package loading}
+
+{\raggedright With \code{\usepackage[options]{museomoderno}}, \texttt{fontspec} is loaded and the \textit{default sans font} is set with \code{\setsansfont} (so \code{\sffamily} and \code{\textsf} use it), with \code{Scale=MatchLowercase}.\par}
+
+\medskip
+
+\begin{tabular}{R{4.2cm}R{11.6cm}}
+	\rowcolor{mmmain}\hd{Option} & \hd{Effect} \\
+	\code{weight=...}    & weight of the default font : \texttt{Thin}, \texttt{ExtraLight}, \texttt{Light}, \texttt{Regular} (default), \texttt{Medium}, \texttt{SemiBold}, \texttt{Bold}, \texttt{ExtraBold}, \texttt{Black} (case-insensitive) \\
+	\code{scale=...}     & scale of the sans font (default \texttt{MatchLowercase}) \\
+	\code{main}          & also sets the font as the \textit{main} font (without scale) \\
+	\code{nosf}          & does \textit{not} set the default sans font \\
+	\code{ss01}, \code{ss02}, \code{ss03} & stylistic sets of the default font \\
+	\code{dlig}          & discretionary ligatures \\
+	\code{zero}          & slashed zero \\
+	\code{onum}, \code{tnum} & old-style figures, tabular figures \\
+\end{tabular}
+
+\medskip
+
+The feature options apply to the default font only (not to the families). With \code{nosf}, only the \texttt{fontspec} files and the font families are loaded. These families are always defined, whatever the options :
+
+\begin{lstlisting}[style=doc]
+\museo  \museothin  \museoextralight  \museolight  \museomedium
+\museosemibold  \museobold  \museoextrabold  \museoblack
+\end{lstlisting}
+
+\begin{lstlisting}[style=doc]
+\usepackage{museomoderno}                          %sans = Regular
+\usepackage[weight=Light,ss01,dlig]{museomoderno}  %Light, alternate letters, ligatures
+\usepackage[main,onum]{museomoderno}               %main and sans
+{\museoblack\Huge A title}                         %family, any option
+\end{lstlisting}
+
+\subsection{OpenType features}
+
+Through the options of the package, or with \code{RawFeature=+ss01} in \code{\newfontfamily} / \code{\addfontfeatures} :
+
+\medskip
+
+{\footnotesize\begin{tabular}{R{3.4cm}R{5.6cm}R{5.6cm}}
+	\rowcolor{mmmain}\hd{Feature} & \hd{Without} & \hd{With} \\
+	\code{liga} (default) & {\museonoliga office affluent affliction fifty} & {\museo office affluent affliction fifty} \\
+	\code{dlig}   & {\museo CT FT LL OT ST TT Th Ti ct ft st sf tt} & {\museodlig CT FT LL OT ST TT Th Ti ct ft st sf tt} \\
+	\code{ss01}   & {\museo AEGJKLMNOQRTWXZ aegiklmnoqrwxyz} & {\museossa AEGJKLMNOQRTWXZ aegiklmnoqrwxyz} \\
+	\code{ss02}   & {\museo KMXlorx} & {\museossb KMXlorx} \\
+	\code{ss03}   & {\museo KRXZ} & {\museossc KRXZ} \\
+	\code{zero}   & {\museo 0 10 2026} & {\museozero 0 10 2026} \\
+	\code{onum}   & {\museo 0123456789 2026} & {\museoonum 0123456789 2026} \\
+	\code{tnum}   & {\museo 1 111 7 777 0 000} & {\museotnum 1 111 7 777 0 000} \\
+	\code{frac}   & {\museo 1/2 3/4 7/8 12/25} & {\museofrac 1/2 3/4 7/8 12/25} \\
+\end{tabular}}
+
+\needspace{12\baselineskip}
+\section{Font Samples}
+
+\subsection{Weights}
+
+{\footnotesize\begin{tabular}{llll}
+	\rowcolor{mmmain}\hd{Weight} & \hd{Normal} & \hd{Italic} & \hd{Bold} \\
+	\vrow{Thin}{\museothin}
+	\vrow{ExtraLight}{\museoextralight}
+	\vrow{Light}{\museolight}
+	\vrow{Regular}{\museo}
+	\vrow{Medium}{\museomedium}
+	\vrow{SemiBold}{\museosemibold}
+	\vrow{Bold}{\museobold}
+	\vrow{ExtraBold}{\museoextrabold}
+	\vrow{Black}{\museoblack}
+\end{tabular}}
+
+\medskip
+
+{\museo\footnotesize\raggedright\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par}
+
+\medskip
+
+\subsection{Sample paragraph}
+
+{\museoblack\LARGE Typography, at every size}\par\smallskip
+{\museo\raggedright Typography is the craft of making written language easy and pleasant to read. A good sans serif keeps its rhythm from a small footnote to a large title, in \textit{italic} and in \textbf{bold}. An affluent office offers fifty shifts, with the standard ligatures. Figures matter too : 1\,234,56 euros, the year 2026, three pages out of four (3/4), and a few accents~: \'el\`eve, na\"ive, \oe uvre, fa\c{c}on.\par}
+
+\section{Notes}\label{sec:notes}
+
+\begin{tipbox}[title={Thin and ExtraLight}]
+\texttt{Thin} and \texttt{ExtraLight} are two different weights (the stems are about 25 and 47 units wide, for 92 in Regular), but both fonts declare the same weight class (250) : that is why the package always loads the fonts by file name. If you build your own config files, use the file names (as the \texttt{.fontspec} files of the package do) and not a weight.
+\end{tipbox}
+
+\medskip
+
+\begin{tipbox}[title={Glyph coverage}]
+About 616 characters per font : French typography is covered (accents, \texttt{\oe}, \texttt{\ae}, guillemets, \texttt{\texteuro}, \texttt{fi} / \texttt{fl} ligatures) and also \texttt{$\pm$ $\leq$ $\geq$ $\neq$ $\infty$ $\surd$ $\pi$}, but there are no arrows like \texttt{$\Leftrightarrow$ $\Rightarrow$} : for these characters, another font is needed.
+\end{tipbox}
+
+\medskip
+
+\begin{tipbox}[title={Which engine ?}]
+The package needs \texttt{LuaLaTeX} or \texttt{XeLaTeX} (it loads \texttt{fontspec}). The fonts stay in TrueType format and must be installed in the \texttt{TEXMF} tree (for example \texttt{fonts/truetype/public/museomoderno/}), with the \texttt{.fontspec} files and the \texttt{.sty} in \texttt{tex/latex/museomoderno/}.
+\end{tipbox}
+
+\end{document}
