@@ -1,0 +1,129 @@
+% bricolagegrotesque-otf.sty
+% C. Pierquet 2026
+% Bricolage Grotesque typeface (https://github.com/ateliertriay/bricolage)
+% is available under the SIL Open Font License 1.1 license.
+% Modelled on vibe42-otf.sty
+% This file is distributed under the terms of the LaTeX Project Public
+% License from CTAN archives in directory  macros/latex/base/lppl.txt.
+% Either version 1.3 or, at your option, any later version.
+
+\ProvidesPackage{bricolagegrotesque-otf}[2026/12/26 v1.001 Supports the Bricolage Grotesque font for lualatex and xelatex]
+
+\RequirePackage{iftex}
+\RequireTUTeX
+\RequirePackage{fontspec}
+
+\makeatletter
+\def\Brico@weight{Regular}
+\def\Brico@optical{}% '' (default, ~14pt), 12pt or 96pt
+\def\Brico@width{}%   '' or Condensed
+\def\Brico@scale{MatchLowercase}
+\newif\ifBrico@main
+\newif\ifBrico@nosf
+
+% weight=... (case-insensitive)
+\ExplSyntaxOn
+\cs_new_protected:Npn \Brico@set@weight #1
+  {
+    \str_case_e:nnF { \str_foldcase:n {#1} }
+      {
+        { extralight } { \def\Brico@weight{ExtraLight} }
+        { light }      { \def\Brico@weight{Light} }
+        { regular }    { \def\Brico@weight{Regular} }
+        { medium }     { \def\Brico@weight{Medium} }
+        { semibold }   { \def\Brico@weight{SemiBold} }
+        { bold }       { \def\Brico@weight{Bold} }
+        { extrabold }  { \def\Brico@weight{ExtraBold} }
+      }
+      {
+        \PackageError{bricolagegrotesque-otf}
+          { Unknown~weight~`#1' }
+          { Use~ExtraLight,~Light,~Regular,~Medium,~SemiBold,~Bold~or~ExtraBold. }
+      }
+  }
+% optical=... : default, text (12pt) or display (96pt)
+\cs_new_protected:Npn \Brico@set@optical #1
+  {
+    \str_case_e:nnF { \str_foldcase:n {#1} }
+      {
+        { default } { \def\Brico@optical{} }
+        { text }    { \def\Brico@optical{12pt} }
+        { display } { \def\Brico@optical{96pt} }
+      }
+      {
+        \PackageError{bricolagegrotesque-otf}
+          { Unknown~optical~size~`#1' }
+          { Use~default,~text~(12pt)~or~display~(96pt). }
+      }
+  }
+\ExplSyntaxOff
+
+\DeclareKeys
+{
+  weight.code  = \Brico@set@weight{#1}  ,% ExtraLight ... ExtraBold
+  optical.code = \Brico@set@optical{#1} ,% default, text (12pt), display (96pt)
+  condensed.code = \def\Brico@width{Condensed} ,% condensed width (no 'default' optical size)
+  scale.code   = \def\Brico@scale{#1}   ,%
+  main.if      = Brico@main             ,% also use it as main font
+  nosf.if      = Brico@nosf             ,% only fontspec + fontfamilies
+}
+\ProcessKeyOptions
+
+% there is no condensed file for the default optical size: use the 12pt one
+\ifx\Brico@width\@empty\else
+  \ifx\Brico@optical\@empty
+    \def\Brico@optical{12pt}%
+  \fi
+\fi
+
+% no italic in the family: synthetic slant (FakeSlant) for \itshape
+\edef\Brico@sfopts{Scale=\Brico@scale,ItalicFeatures={FakeSlant=0.2},BoldItalicFeatures={FakeSlant=0.2}}
+
+% \Brico@newfam{<cmd>}{<fontspec name>}
+\newcommand*{\Brico@newfam}[2]{%
+  \begingroup
+  \edef\Brico@tmp{\endgroup\noexpand\newfontfamily\noexpand#1{#2}[\Brico@sfopts]}%
+  \Brico@tmp}
+
+%====default font (weight=Regular uses BricolageGrotesque[12pt|96pt][Condensed].fontspec)
+\ifBrico@nosf
+\else
+  \edef\Brico@fam{BricolageGrotesque\Brico@optical\Brico@width}%
+  \def\Brico@regular{Regular}%
+  \ifx\Brico@weight\Brico@regular
+    \edef\Brico@name{\Brico@fam}%
+  \else
+    \edef\Brico@name{\Brico@fam-\Brico@weight}%
+  \fi
+  \edef\Brico@file{\Brico@fam-\Brico@weight.otf}%
+  \expandafter\IfFontExistsTF\expandafter{\Brico@file}{%
+    \ifBrico@main
+      \begingroup
+      \edef\Brico@tmp{\endgroup\noexpand\setmainfont{\Brico@name}}%
+      \Brico@tmp
+    \fi
+    \begingroup
+    \edef\Brico@tmp{\endgroup\noexpand\setsansfont{\Brico@name}[\Brico@sfopts]}%
+    \Brico@tmp
+  }{%
+    \PackageWarning{bricolagegrotesque-otf}{Font file '\Brico@file' not found}%
+  }%
+\fi
+
+%====fontfamilies (independent of the options)
+% default optical size (~14pt), weights
+\Brico@newfam\bricolage{BricolageGrotesque}
+\Brico@newfam\bricolageextralight{BricolageGrotesque-ExtraLight}
+\Brico@newfam\bricolagelight{BricolageGrotesque-Light}
+\Brico@newfam\bricolagemedium{BricolageGrotesque-Medium}
+\Brico@newfam\bricolagesemibold{BricolageGrotesque-SemiBold}
+\Brico@newfam\bricolagebold{BricolageGrotesque-Bold}
+\Brico@newfam\bricolageextrabold{BricolageGrotesque-ExtraBold}
+% optical sizes and condensed widths
+\Brico@newfam\bricolagetext{BricolageGrotesque12pt}
+\Brico@newfam\bricolagetextcondensed{BricolageGrotesque12ptCondensed}
+\Brico@newfam\bricolagedisplay{BricolageGrotesque96pt}
+\Brico@newfam\bricolagedisplaycondensed{BricolageGrotesque96ptCondensed}
+\makeatother
+
+\endinput

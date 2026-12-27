@@ -1,0 +1,7 @@
+\defaultfontfeatures[BricolageGrotesque96ptCondensed-ExtraBold]
+   {Extension=.otf,
+    UprightFont=BricolageGrotesque96ptCondensed-ExtraBold,
+    BoldFont=BricolageGrotesque96ptCondensed-ExtraBold,
+    ItalicFont=BricolageGrotesque96ptCondensed-ExtraBold,
+    BoldItalicFont=BricolageGrotesque96ptCondensed-ExtraBold
+}

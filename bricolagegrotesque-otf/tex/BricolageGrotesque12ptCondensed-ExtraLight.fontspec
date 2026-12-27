@@ -1,0 +1,7 @@
+\defaultfontfeatures[BricolageGrotesque12ptCondensed-ExtraLight]
+   {Extension=.otf,
+    UprightFont=BricolageGrotesque12ptCondensed-ExtraLight,
+    BoldFont=BricolageGrotesque12ptCondensed-SemiBold,
+    ItalicFont=BricolageGrotesque12ptCondensed-ExtraLight,
+    BoldItalicFont=BricolageGrotesque12ptCondensed-SemiBold
+}

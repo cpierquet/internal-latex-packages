@@ -1,0 +1,283 @@
+% !TeX TXS-program:compile = txs:///retex
+
+\documentclass{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[nosf]{kpfonts-otf}
+\usepackage{bricolagegrotesque-otf}
+\usepackage{listings}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+\usepackage{array}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\newfontfamily\bricolagenumtab{BricolageGrotesque}[Scale=MatchLowercase,Numbers=Monospaced,ItalicFeatures={FakeSlant=0.2}]
+\newfontfamily\bricolagenumprop{BricolageGrotesque}[Scale=MatchLowercase,Numbers=Proportional,ItalicFeatures={FakeSlant=0.2}]
+\newfontfamily\bricolagenumold{BricolageGrotesque}[Scale=MatchLowercase,Numbers=OldStyle,ItalicFeatures={FakeSlant=0.2}]
+\newfontfamily\bricolagenumlin{BricolageGrotesque}[Scale=MatchLowercase,Numbers=Lining,ItalicFeatures={FakeSlant=0.2}]
+\newfontfamily\bricolagefrac{BricolageGrotesque}[Scale=MatchLowercase,Fractions=On,ItalicFeatures={FakeSlant=0.2}]
+
+%---------- design
+\definecolor{mmmain}{HTML}{4A5568}   % slate grey
+\definecolor{mmdark}{HTML}{2B2D3A}
+\definecolor{mmsoft}{HTML}{EEF0F3}
+\definecolor{mmaccent}{HTML}{C3CAD6}
+\definecolor{mmgrey}{HTML}{6B7280}
+\arrayrulecolor{mmmain!60}
+\renewcommand\arraystretch{1.25}
+\rowcolors{2}{mmsoft}{white}
+\setlist[itemize]{label=\textcolor{mmmain}{\textbullet},itemsep=1pt,topsep=3pt}
+\titleformat{\section}{\Large\bfseries\color{mmdark}}{\color{mmmain}\thesection}{0.6em}{}[\vspace{-0.5ex}{\color{mmmain}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{mmdark}}{\color{mmmain}\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{mmmain}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.2ex}{1.4ex}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{mmgrey}\ttfamily bricolagegrotesque-otf}
+\fancyfoot[R]{\small\color{mmgrey}\ttfamily\thepage}
+\renewcommand{\footrulewidth}{0.4pt}\renewcommand{\footrule}{{\color{mmmain!60}\hrule width\headwidth height\footrulewidth\vskip-\footrulewidth}}
+\newtcolorbox{tipbox}[1][]{enhanced,breakable,colback=mmsoft,colframe=mmmain,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries\color{mmmain},coltitle=mmmain,attach boxed title to top left={yshift=-1mm,xshift=2mm},
+  boxed title style={colback=white,colframe=white,boxrule=0pt,left=2pt,right=2pt,top=0pt,bottom=0pt},#1}
+\newcommand\hd[1]{\textcolor{white}{\bfseries #1}}
+
+\newcommand\demotext{For \textsterling 45, almost anything can be found floating in fields.\\
+	!`THE DAZED BROWN FOX QUICKLY GAVE 12345--67890 JUMPS!\\
+	--- ?`But aren't Kafka's Schlo\ss{} and \AE sop's \OE uvres often na\"\i ve vis-\`a-vis the d\ae monic ph\oe nix's official r\^ole in fluffy souffl\'es?
+}
+\newcommand\samplesans{Hamburgefonstiv 01234567 \'El\`eve}
+%one row of samples : label, font family command (normal, slanted, bold)
+\newcommand\vrow[2]{#1 & {#2\samplesans} & {#2\itshape\samplesans} & {#2\bfseries\samplesans} \\}
+
+\lstdefinestyle{doc}{language={[latex]TeX},basicstyle=\footnotesize\ttfamily,commentstyle=\itshape\color{gray},keywordstyle=\color{mmmain},tabsize=4,frame=none,backgroundcolor=\color{mmsoft},xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt,framexleftmargin=4pt}
+\NewDocumentCommand\code{v}{\texttt{#1}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=mmdark,colframe=mmdark,arc=3mm,boxrule=0pt,left=8mm,right=8mm,top=6mm,bottom=5mm]
+{\color{white}\bricolagedisplay\bfseries\fontsize{30}{34}\selectfont bricolagegrotesque-otf}\hfill{\color{mmaccent}\ttfamily\large v1.001}\par\medskip
+{\color{mmaccent}\bricolagetext\itshape\large Bricolage Grotesque for XeLaTeX \& LuaLaTeX\par}\medskip
+{\color{white!85!mmdark}\bricolagedisplaycondensed\LARGE Optical sizes, widths and weights\par}
+\end{tcolorbox}
+
+\bigskip
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=mmmain,arc=2mm,boxrule=1pt,title={\bricolagebold Quick start},fonttitle=\large,coltitle=white,colbacktitle=mmmain,left=6pt,right=6pt]
+\begin{lstlisting}[style=doc,backgroundcolor=\color{white},xleftmargin=0pt,xrightmargin=0pt]
+\usepackage{bricolagegrotesque-otf}                   %default sans font
+\usepackage[main]{bricolagegrotesque-otf}             %also the main font
+\usepackage[weight=Medium,optical=text]{bricolagegrotesque-otf}
+\usepackage[nosf]{bricolagegrotesque-otf}             %only fontspec files and families
+\end{lstlisting}
+\vspace{-2pt}
+\begin{itemize}
+	\item 7 weights (ExtraLight to ExtraBold), 3 optical sizes (default, 12pt, 96pt), 2 widths (normal, Condensed) ;
+	\item \textit{no italic} in the family : \code{\itshape} is a synthetic slant ;
+	\item no ligature in the fonts (see the notes in section~\ref{sec:notes}).
+\end{itemize}
+\end{tcolorbox}
+
+\section{Usages}
+
+With \code{\usepackage{fontspec}} (so with \texttt{XeTeX} or \texttt{LuaLaTeX} compilation), you can use the \texttt{Bricolage Grotesque} fonts, version 1.001 (OpenType \texttt{.otf}), under the SIL Open Font License. Sources : \href{https://github.com/ateliertriay/bricolage}{\texttt{github.com/\allowbreak ateliertriay/\allowbreak bricolage}}. The version of the package follows the version of the fonts.
+
+\begin{lstlisting}[style=doc]
+BricolageGrotesque-<Weight>.otf                     (default optical size)
+BricolageGrotesque12pt-<Weight>.otf                 BricolageGrotesque12ptCondensed-<Weight>.otf
+BricolageGrotesque96pt-<Weight>.otf                 BricolageGrotesque96ptCondensed-<Weight>.otf
+\end{lstlisting}
+
+with \texttt{<Weight>} $\in$ \texttt{ExtraLight}, \texttt{Light}, \texttt{Regular}, \texttt{Medium}, \texttt{SemiBold}, \texttt{Bold}, \texttt{ExtraBold}. That makes 35 files. There is no Condensed file for the default optical size.
+
+\subsection{Optical sizes}
+
+The fonts are static instances of the variable font and its optical size axis~: the drawing is adapted to the size at which the text is read.
+
+\medskip
+
+\begin{tabular}{R{3.6cm}R{12.2cm}}
+	\rowcolor{mmmain}\hd{Optical size} & \hd{Use} \\
+	default (no prefix) & intermediate design (about 14\,pt), nearly the same as \texttt{12pt} : the default choice \\
+	\texttt{12pt}       & text sizes : sturdier shapes and looser spacing \\
+	\texttt{96pt}       & display sizes (titles, posters) : tighter spacing and narrower letters (for example the \texttt{n} is 525 units wide, against 596 for the default size) \\
+\end{tabular}
+
+\medskip
+
+The package does \textit{not} switch automatically with the font size : \code{\bricolagetext} is for the text,
+\code{\bricolagedisplay} for the large titles.
+
+\section{The default settings}
+
+The package comes with 35 \texttt{fontspec} config files, named after the font (the weight is added with a dash, \texttt{Regular} is omitted) :
+
+\medskip
+
+\begin{tabular}{R{3.2cm}R{12.6cm}}
+	\rowcolor{mmmain}\hd{Set} & \hd{Config files (and fontspec names)} \\
+	Default     & \texttt{BricolageGrotesque} \\
+	Text        & \texttt{BricolageGrotesque12pt}, \texttt{BricolageGrotesque12ptCondensed} \\
+	Display     & \texttt{BricolageGrotesque96pt}, \texttt{BricolageGrotesque96ptCondensed} \\
+	Weights     & add \texttt{-ExtraLight}, \texttt{-Light}, \texttt{-Medium}, \texttt{-SemiBold}, \texttt{-Bold} or \texttt{-ExtraBold} to the name : \texttt{BricolageGrotesque12pt-Light}, \texttt{BricolageGrotesque96ptCondensed-ExtraBold}, \dots \\
+\end{tabular}
+
+\medskip
+
+For example, the config for the Regular default font (bold = Bold) and for the Light 96pt font (bold = SemiBold) :
+
+\begin{lstlisting}[style=doc]
+\defaultfontfeatures[BricolageGrotesque]
+    {Extension=.otf,
+    UprightFont=BricolageGrotesque-Regular,
+    BoldFont=BricolageGrotesque-Bold,
+    ItalicFont=BricolageGrotesque-Regular,
+    BoldItalicFont=BricolageGrotesque-Bold}
+
+\defaultfontfeatures[BricolageGrotesque96pt-Light]
+    {Extension=.otf,
+    UprightFont=BricolageGrotesque96pt-Light,
+    BoldFont=BricolageGrotesque96pt-SemiBold,
+    ItalicFont=BricolageGrotesque96pt-Light,
+    BoldItalicFont=BricolageGrotesque96pt-SemiBold}
+\end{lstlisting}
+
+The bold of each weight is the following one :
+
+\medskip
+
+\begin{tabular}{R{6cm}R{4cm}}
+	\rowcolor{mmmain}\hd{Weight} & \hd{Bold} \\
+	ExtraLight, Light & SemiBold \\
+	Regular, Medium & Bold \\
+	SemiBold, Bold, ExtraBold & ExtraBold \\
+\end{tabular}
+
+\subsection{With config files}
+
+The italic is \textit{not} in the config files (the font has none) : add the synthetic slant by hand if you need it.
+
+\begin{lstlisting}[style=doc]
+\usepackage{fontspec}
+\setsansfont{BricolageGrotesque}[Scale=MatchLowercase,
+    ItalicFeatures={FakeSlant=0.2},BoldItalicFeatures={FakeSlant=0.2}]
+\newfontfamily\titrefont{BricolageGrotesque96ptCondensed-Light}
+\end{lstlisting}
+
+\subsection{With the package loading}
+
+With \code{\usepackage[options]{bricolagegrotesque-otf}}, \texttt{fontspec} is loaded and the \textit{default sans font} is set with \code{\setsansfont} (so \code{\sffamily} and \code{\textsf} use it), with \code{Scale=MatchLowercase} and the synthetic slant.
+
+\medskip
+
+\begin{tabular}{R{4.2cm}R{11.6cm}}
+	\rowcolor{mmmain}\hd{Option} & \hd{Effect} \\
+	\code{weight=...}    & weight of the default font : \texttt{ExtraLight}, \texttt{Light}, \texttt{Regular} (default), \texttt{Medium}, \texttt{SemiBold}, \texttt{Bold}, \texttt{ExtraBold} (case-insensitive) \\
+	\code{optical=...}   & optical size : \texttt{default}, \texttt{text} (12pt) or \texttt{display} (96pt) \\
+	\code{condensed}     & Condensed width (with \texttt{optical=default}, the \texttt{12pt} one is used) \\
+	\code{scale=...}     & scale of the sans font (default \texttt{MatchLowercase}) \\
+	\code{main}          & also sets the font as the \textit{main} font (without scale) \\
+	\code{nosf}          & does \textit{not} set the default sans font \\
+\end{tabular}
+
+\medskip
+
+With \code{nosf}, only the \texttt{fontspec} files and the font families are loaded. These families are always defined, whatever the options :
+
+\begin{lstlisting}[style=doc]
+\bricolage  \bricolageextralight  \bricolagelight  \bricolagemedium
+\bricolagesemibold  \bricolagebold  \bricolageextrabold
+\bricolagetext  \bricolagetextcondensed
+\bricolagedisplay  \bricolagedisplaycondensed
+\end{lstlisting}
+
+\begin{lstlisting}[style=doc]
+\usepackage{bricolagegrotesque-otf}                      %sans = Regular
+\usepackage[optical=display,weight=Light]{bricolagegrotesque-otf}  %titles
+\usepackage[main,optical=text]{bricolagegrotesque-otf}   %main and sans, 12pt
+{\bricolagedisplaycondensed\Huge A title}                %family, any option
+\end{lstlisting}
+
+\subsection{OpenType features}
+
+The fonts have the \texttt{lnum}, \texttt{onum}, \texttt{pnum}, \texttt{tnum} and \texttt{frac} features (and \texttt{case}, \texttt{sups}, \texttt{subs}, \dots), but no ligature :
+
+\medskip
+
+{\footnotesize\begin{tabular}{lll}
+	\rowcolor{mmmain}\hd{Option} & \hd{Default} & \hd{Feature} \\
+	\code{Numbers=Lining}       & {\bricolage 1 111 7 777 0 000 --- 1\,234,56} & {\bricolagenumlin 1 111 7 777 0 000 --- 1\,234,56} \\
+	\code{Numbers=OldStyle}     & {\bricolage 1 111 7 777 0 000 --- 1\,234,56} & {\bricolagenumold 1 111 7 777 0 000 --- 1\,234,56} \\
+	\code{Numbers=Proportional} & {\bricolage 1 111 7 777 0 000 --- 1\,234,56} & {\bricolagenumprop 1 111 7 777 0 000 --- 1\,234,56} \\
+	\code{Numbers=Monospaced}   & {\bricolage 1 111 7 777 0 000 --- 1\,234,56} & {\bricolagenumtab 1 111 7 777 0 000 --- 1\,234,56} \\
+	\code{Fractions=On}         & {\bricolage 1/2 3/4 7/8 --- 12/25} & {\bricolagefrac 1/2 3/4 7/8 --- 12/25} \\
+\end{tabular}}
+
+\needspace{12\baselineskip}
+\section{Font Samples}
+
+\subsection{Weights (default optical size)}
+
+{\footnotesize\begin{tabular}{llll}
+	\rowcolor{mmmain}\hd{Weight} & \hd{Normal} & \hd{Slanted} & \hd{Bold} \\
+	\vrow{ExtraLight}{\bricolageextralight}
+	\vrow{Light}{\bricolagelight}
+	\vrow{Regular}{\bricolage}
+	\vrow{Medium}{\bricolagemedium}
+	\vrow{SemiBold}{\bricolagesemibold}
+	\vrow{Bold}{\bricolagebold}
+	\vrow{ExtraBold}{\bricolageextrabold}
+\end{tabular}}
+
+\medskip
+
+{\bricolage\footnotesize\raggedright\demotext\par\smallskip
+\textit{\demotext}\par\smallskip
+\textbf{\demotext}\par}
+
+\needspace{12\baselineskip}
+\subsection{Optical sizes and widths}
+
+{\footnotesize\begin{tabular}{llll}
+	\rowcolor{mmmain}\hd{Set} & \hd{Normal} & \hd{Slanted} & \hd{Bold} \\
+	\vrow{Default}{\bricolage}
+	\vrow{Text (12pt)}{\bricolagetext}
+	\vrow{Text Condensed}{\bricolagetextcondensed}
+	\vrow{Display (96pt)}{\bricolagedisplay}
+	\vrow{Display Condensed}{\bricolagedisplaycondensed}
+\end{tabular}}
+
+\medskip
+
+The same title in the text and the display versions :
+
+\medskip
+
+{\bricolagetext\LARGE Hamburgefonstiv 2026}\par
+{\bricolagedisplay\LARGE Hamburgefonstiv 2026}\par
+{\bricolagedisplaycondensed\LARGE Hamburgefonstiv 2026}\par
+
+\medskip
+
+\subsection{Sample paragraph}
+
+{\bricolagedisplaycondensed\LARGE Typography, at every size}\par\smallskip
+{\bricolagetext\raggedright Typography is the craft of making written language easy and pleasant to read. A good sans serif keeps its rhythm from a small footnote to a large title, in \textit{slanted} and in \textbf{bold}. Figures matter too : 1\,234,56 euros, the year 2026, three pages out of four (3/4), and a few accents~: \'el\`eve, na\"ive, \oe uvre, fa\c{c}on.\par}
+
+\section{Notes}\label{sec:notes}
+
+\begin{tipbox}[title={Italic and glyph coverage}]
+The family has \textit{no italic} : the \code{\itshape} text is the upright font slanted by 0.2 (\texttt{FakeSlant}), so check the result on your own documents. There are about 530 characters per font : French typography is covered (accents, \texttt{\oe}, \texttt{\ae}, guillemets, \texttt{\texteuro}) and also \texttt{$\pm$ $\leq$ $\geq$ $\neq$ $\infty$ $\surd$ $\pi$}, but there are no \texttt{fi} / \texttt{fl} ligatures and no arrows like \texttt{$\Leftrightarrow$ $\Rightarrow$} : for these characters, another font is needed.
+\end{tipbox}
+
+\medskip
+
+\begin{tipbox}[title={Which engine ?}]
+The package needs \texttt{LuaLaTeX} or \texttt{XeLaTeX} (it loads \texttt{fontspec}) and the OpenType fonts must be installed in the \texttt{TEXMF} tree (for example \texttt{fonts/opentype/public/bricolagegrotesque/}), with the \texttt{.fontspec} files and the \texttt{.sty} in \texttt{tex/latex/bricolagegrotesque-otf/}.
+\end{tipbox}
+
+\end{document}
