@@ -1,0 +1,10 @@
+% !TeX TS-program = lualatex
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{allo-otf}   % essayer : [weight=Light], [main], [ss01,ss02,zero], [noarrows], [nosf]...
+\setlength{\parindent}{0pt}
+\begin{document}
+{\sffamily\Large\bfseries Allo : sans par défaut}\par\smallskip
+{\sffamily Thalès : « Élève à l’école, œuvre naïve ». \textbf{gras}, \textit{oblique}, \textbf{\textit{gras oblique}}. 0123456789 a -> b => c}\par\medskip
+{\allothin Thin} \quad {\allolight Light} \quad {\allo Regular \textbf{bold}} \quad {\allomedium Medium} \quad {\allosemibold SemiBold} \quad {\allobold Bold} \quad {\alloextrabold ExtraBold} \quad {\alloblack Black}\par
+\end{document}
