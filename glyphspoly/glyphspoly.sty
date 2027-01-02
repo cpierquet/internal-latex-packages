@@ -1,0 +1,190 @@
+% Author        : C. Pierquet
+% licence       : Released under the LaTeX Project Public License v1.3c or later, see http://www.latex-project.org/lppl.txt
+% licence icons : MIT License (Goran Spasojevic), see https://github.com/gorango/glyphs
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{glyphspoly}[2026/12/31 v0.1.0 LaTeX glyphspoly]
+
+%====history
+% 0.1.0: initial version (Glyphs icons by Goran Spasojevic, Poly = color style, core set v0.8.12), key trim, option [nolist]
+
+%====packages
+%only graphicx is loaded (expl3 is part of the LaTeX kernel)
+\RequirePackage{graphicx}
+
+%====lengths (names kept for compatibility)
+\newlength{\glyphspolyDefaultTotalHeight}
+\newlength{\glyphspolyDefaultHeight}
+\newlength{\glyphspolyiconsNormalHeight}
+\newlength{\glyphspolyDefaultDepth}
+\AtBeginDocument{%
+  \setlength{\glyphspolyDefaultHeight}{\fontcharht\font`X}%
+  \setlength{\glyphspolyiconsNormalHeight}{\fontcharht\font`X}%
+  }
+
+%====suppress warnings
+\begingroup\expandafter\expandafter\expandafter\endgroup
+\expandafter\ifx\csname pdfsuppresswarningpagegroup\endcsname\relax
+\else
+  \pdfsuppresswarningpagegroup=1\relax
+\fi
+
+\ExplSyntaxOn
+
+%====variables
+\tl_new:N   \l__glyphspoly_name_tl
+\tl_new:N   \l__glyphspoly_page_tl
+\tl_new:N   \l__glyphspoly_height_tl
+\tl_new:N   \l__glyphspoly_strut_tl
+\tl_new:N   \l__glyphspoly_dstrut_tl
+\dim_new:N  \l__glyphspoly_height_dim
+\dim_new:N  \l__glyphspoly_depth_dim
+\box_new:N  \l__glyphspoly_box
+\seq_new:N  \l__glyphspoly_seq
+\bool_new:N \l__glyphspoly_nolist_bool
+\fp_new:N   \l__glyphspoly_trim_fp
+\fp_new:N   \g__glyphspoly_trimdefault_fp
+\dim_new:N  \g__glyphspoly_pagesize_dim
+\dim_new:N  \l__glyphspoly_trimdim_dim
+\tl_new:N   \l__glyphspoly_trimtl
+\box_new:N  \l__glyphspoly_tmpbox
+
+%====keys
+\keys_define:nn { glyphspolyicon }
+  {
+    height .tl_set:N  = \l__glyphspoly_height_tl ,
+    height .initial:n = dauto ,
+    strut  .tl_set:N  = \l__glyphspoly_strut_tl ,
+    strut  .initial:n = X ,
+    dstrut .tl_set:N  = \l__glyphspoly_dstrut_tl ,
+    dstrut .initial:n = qX ,
+      trim   .fp_set:N  = \l__glyphspoly_trim_fp ,
+  }
+
+%====package option : [nolist]
+\DeclareOption { nolist } { \bool_set_true:N \l__glyphspoly_nolist_bool }
+\ProcessOptions\relax
+
+%====message
+\msg_new:nnn { glyphspoly } { unknown-icon }
+  { Unknown~icon~'#1'. }
+
+%====registration of the icons : \defineGlyphsPoly{page}{name}
+%    the page is stored in a macro named after the icon
+\NewDocumentCommand \defineGlyphsPoly { m m }
+  { \cs_gset_nopar:cpn { __glyphspoly_page_ #2 } {#1} }
+
+%====inclusion of an icon (#1 = pdf file, #2 = includegraphics keys)
+%size of a page of the pdf (measured once, all the pages of the pdf have the same size)
+\cs_new_protected:Npn \__glyphspoly_measure_page:n #1
+  {
+    \dim_compare:nNnT { \g__glyphspoly_pagesize_dim } = { \c_zero_dim }
+      {
+        \hbox_set:Nn \l__glyphspoly_tmpbox { \includegraphics [ page = 1 ] {#1} }
+        \dim_gset:Nn \g__glyphspoly_pagesize_dim { \box_wd:N \l__glyphspoly_tmpbox }
+      }
+  }
+
+%trim (in units of the 80 grid, same on the 4 sides) : the size is given by the trimmed box
+\cs_new_protected:Npn \__glyphspoly_include:nn #1#2
+  {
+    \cs_if_exist:cTF { __glyphspoly_page_ \l__glyphspoly_name_tl }
+      {
+        \tl_set_eq:Nc \l__glyphspoly_page_tl { __glyphspoly_page_ \l__glyphspoly_name_tl }
+        \fp_compare:nTF { \l__glyphspoly_trim_fp > 0 }
+          {
+            \__glyphspoly_measure_page:n {#1}
+            \dim_set:Nn \l__glyphspoly_trimdim_dim
+              { \fp_to_dim:n { \dim_to_fp:n { \g__glyphspoly_pagesize_dim } * \l__glyphspoly_trim_fp / 80 } }
+            \tl_set:Nx \l__glyphspoly_trimtl
+              { \dim_to_decimal_in_bp:n { \l__glyphspoly_trimdim_dim } bp }
+            \use:x
+              {
+                \exp_not:N \includegraphics
+                  [ page = \l__glyphspoly_page_tl ,
+                    trim = { \l__glyphspoly_trimtl \c_space_tl \l__glyphspoly_trimtl \c_space_tl
+                             \l__glyphspoly_trimtl \c_space_tl \l__glyphspoly_trimtl } ,
+                    \exp_not:n {#2} ]
+                  {#1}
+              }
+          }
+          { \includegraphics [ page = \l__glyphspoly_page_tl , #2 ] {#1} }
+      }
+      { \msg_error:nnV { glyphspoly } { unknown-icon } \l__glyphspoly_name_tl }
+  }
+
+%====inclusion with the pdf of the icons (#1 = includegraphics keys)
+\cs_new_protected:Npn \__glyphspoly_variants:n #1
+  { \__glyphspoly_include:nn { glyphspoly-all.pdf } {#1} }
+
+\cs_new_protected:Npn \__glyphspoly_sized:nn #1#2
+  { \__glyphspoly_variants:n { height = #1 , #2 } }
+
+%====height / depth (#1 = extra includegraphics keys)
+\cs_new_protected:Npn \__glyphspoly_typeset:n #1
+  {
+    \str_if_eq:VnTF \l__glyphspoly_height_tl { auto }
+      {
+        % height of the strut
+        \hbox_set:Nn \l__glyphspoly_box { \l__glyphspoly_strut_tl }
+        \dim_set:Nn \l__glyphspoly_height_dim { \box_ht:N \l__glyphspoly_box }
+        \__glyphspoly_sized:nn { \l__glyphspoly_height_dim } {#1}
+      }
+      {
+        \str_if_eq:VnTF \l__glyphspoly_height_tl { dauto }
+          {
+            % total height and depth of the dstrut
+            \hbox_set:Nn \l__glyphspoly_box { \l__glyphspoly_dstrut_tl }
+            \dim_set:Nn \l__glyphspoly_depth_dim { \box_dp:N \l__glyphspoly_box }
+            \dim_set:Nn \l__glyphspoly_height_dim { \box_ht:N \l__glyphspoly_box + \box_dp:N \l__glyphspoly_box }
+            \raisebox { - \l__glyphspoly_depth_dim }
+              { \__glyphspoly_sized:nn { \l__glyphspoly_height_dim } {#1} }
+          }
+          {
+            \seq_set_split:NnV \l__glyphspoly_seq { / } \l__glyphspoly_height_tl
+            \int_compare:nNnTF { \seq_count:N \l__glyphspoly_seq } > { 1 }
+              {
+                % height/depth given manually
+                \dim_set:Nn \l__glyphspoly_height_dim { \seq_item:Nn \l__glyphspoly_seq { 1 } }
+                \dim_set:Nn \l__glyphspoly_depth_dim  { \seq_item:Nn \l__glyphspoly_seq { 2 } }
+                \raisebox { \l__glyphspoly_depth_dim }
+                  { \__glyphspoly_sized:nn { \l__glyphspoly_height_dim } {#1} }
+              }
+              {
+                \dim_set:Nn \l__glyphspoly_height_dim { \l__glyphspoly_height_tl }
+                \__glyphspoly_sized:nn { \l__glyphspoly_height_dim } {#1}
+              }
+          }
+      }
+  }
+
+%====main macro
+%default trim (global), ex : \glyphspolydefaulttrim{1.5}
+\NewDocumentCommand \glyphspolydefaulttrim { m }
+  { \fp_gset:Nn \g__glyphspoly_trimdefault_fp {#1} }
+
+\NewDocumentCommand \glyphspolyicon { O{} D<>{} m }
+  {
+    \group_begin:
+      \fp_set_eq:NN \l__glyphspoly_trim_fp \g__glyphspoly_trimdefault_fp
+      \keys_set:nn { glyphspolyicon } {#1}
+      \tl_set:Nn \l__glyphspoly_name_tl {#3}
+      \__glyphspoly_typeset:n {#2}
+    \group_end:
+  }
+
+%====loading of the list of the icons
+\cs_new_protected:Npn \__glyphspoly_load_list:
+  {
+    \bool_if:NF \l__glyphspoly_nolist_bool
+      {
+        \ExplSyntaxOff
+        \input { glyphspoly-list.def }
+        \ExplSyntaxOn
+      }
+  }
+\__glyphspoly_load_list:
+
+\ExplSyntaxOff
+
+\endinput

@@ -1,0 +1,75 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sanspromath}[2027/01/01 v1.1 Sans-serif math matching Source Sans Pro]
+% Options
+%   weight = extralight | light | regular | semibold | bold | black   (default regular)
+%   text   = true | false   also set the text fonts to Source Sans Pro (default true)
+% Any other option is passed on to unicode-math, e.g. math-style=ISO.
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{sanspromath}{LuaLaTeX or XeLaTeX is required}{This is an OpenType math font.}
+  \expandafter\endinput
+\fi
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=sanspromath,prefix=sanspromath@}
+\DeclareStringOption[regular]{weight}
+\DeclareBoolOption[true]{text}
+\DeclareDefaultOption{\PassOptionsToPackage{\CurrentOption}{unicode-math}}
+\ProcessKeyvalOptions*
+\RequirePackage{unicode-math}
+% Source Sans is packaged as SourceSansPro-*.otf (sourcesanspro, up to TeX Live 2025)
+% or SourceSans3-*.otf (sourcesans, later). Use whichever is installed.
+\newif\ifsanspromath@found
+\newcommand\sanspromath@iffile[1]{%
+  \sanspromath@foundfalse
+  \ifLuaTeX
+    \ifnum\directlua{tex.sprint(kpse.find_file("#1","opentype fonts") and 1 or 0)}=1 \sanspromath@foundtrue\fi
+  \else
+    \IfFontExistsTF{#1}{\sanspromath@foundtrue}{}%
+  \fi
+  \ifsanspromath@found\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi}
+\newcommand\sanspromath@stem{SourceSansPro}
+\sanspromath@iffile{SourceSansPro-Regular.otf}{}{%
+  \sanspromath@iffile{SourceSans3-Regular.otf}{\renewcommand\sanspromath@stem{SourceSans3}}{%
+    \ifsanspromath@text
+      \PackageWarningNoLine{sanspromath}{Source Sans not found; text fonts left unchanged.\MessageBreak
+        Install the sourcesans (or sourcesanspro) package}%
+      \sanspromath@textfalse
+    \fi}}
+% \sanspromath@def{option}{math}{bold math}{text stem}{italic stem}{bold text stem}{bold italic stem}
+\newcommand\sanspromath@def[7]{\@namedef{sanspromath@w@#1}{\sanspromath@load{#2}{#3}{#4}{#5}{#6}{#7}}}
+\sanspromath@def{extralight}{ExtraLight}{Semibold}{ExtraLight}{ExtraLightIt}{Semibold}{SemiboldIt}
+\sanspromath@def{light}{Light}{Semibold}{Light}{LightIt}{Semibold}{SemiboldIt}
+\sanspromath@def{regular}{Regular}{Bold}{Regular}{RegularIt}{Bold}{BoldIt}
+\sanspromath@def{semibold}{Semibold}{Black}{Semibold}{SemiboldIt}{Black}{BlackIt}
+\sanspromath@def{bold}{Bold}{Black}{Bold}{BoldIt}{Black}{BlackIt}
+\sanspromath@def{black}{Black}{Black}{Black}{BlackIt}{Black}{BlackIt}
+\newcommand\sanspromath@load[6]{%
+  \ifsanspromath@text
+    \setmainfont{\sanspromath@stem}[Extension=.otf,UprightFont=*-#3,ItalicFont=*-#4,BoldFont=*-#5,BoldItalicFont=*-#6]%
+    \setsansfont{\sanspromath@stem}[Extension=.otf,UprightFont=*-#3,ItalicFont=*-#4,BoldFont=*-#5,BoldItalicFont=*-#6]%
+  \fi
+  \setmathfont{SansProMath-#1.otf}%
+  \setmathfont{SansProMath-#2.otf}[version=bold]}
+\@ifundefined{sanspromath@w@\sanspromath@weight}%
+  {\PackageError{sanspromath}{Unknown weight `\sanspromath@weight'}{Use extralight, light, regular, semibold, bold or black.}%
+   \@nameuse{sanspromath@w@regular}}%
+  {\@nameuse{sanspromath@w@\sanspromath@weight}}
+% unicode-math makes \mathrm, \mathbf, \mathit and \mathsf use the *text* fonts; with a
+% serif main font that puts serif letters in the middle of sans-serif math. Use the
+% math alphabets of the font instead.
+% The font has no Fraktur, so \Re and \Im are set as upright operator names.
+% \mapstochar, \lhook and \rhook are the pieces amsmath and mathtools use to build
+% \mapsto, \hookrightarrow, \xmapsto, \xhookrightarrow and \xhookleftarrow. They are old
+% cmsy characters that print wrong glyphs with unicode-math; the font has its own.
+\AtBeginDocument{%
+  \let\mathrm\symup
+  \let\mathbf\symbf
+  \let\mathit\symit
+  \let\mathsf\symsfup
+  \protected\def\Re{\mathop{\symup{Re}}\nolimits}%
+  \protected\def\Im{\mathop{\symup{Im}}\nolimits}%
+  \ifLuaTeX \count@=\Umathcharfam"30 \else \count@=\symoperators \fi
+  \Umathchardef\mapstochar=3 \count@ "E08D\relax
+  \Umathchardef\lhook=3 \count@ "E08E\relax
+  \Umathchardef\rhook=3 \count@ "E08F\relax}
+\endinput

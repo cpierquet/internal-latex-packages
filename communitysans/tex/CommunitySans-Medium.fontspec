@@ -1,0 +1,7 @@
+\defaultfontfeatures[CommunitySans-Medium]
+   {Extension=.otf,
+    UprightFont=CommunitySans-Medium,
+    ItalicFont=CommunitySans-MediumItalic,
+    BoldFont=CommunitySans-Bold,
+    BoldItalicFont=CommunitySans-BoldItalic
+}

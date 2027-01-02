@@ -1,0 +1,216 @@
+% Author        : C. Pierquet
+% licence       : Released under the LaTeX Project Public License v1.3c or later, see http://www.latex-project.org/lppl.txt
+% licence icons : Apache-2.0 License, see https://github.com/mingcute-design/mingcute-icons
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mingcute-icons}[2026/12/29 v0.1.0 LaTeX mingcute-icons]
+
+%====history
+% 0.1.0: initial version (icons MingCute, core-regular and core-filled), keys filled and trim, option [nolist]
+
+%====packages
+%only graphicx is loaded (expl3 is part of the LaTeX kernel)
+\RequirePackage{graphicx}
+
+%====lengths (names kept for compatibility)
+\newlength{\mingcuteiconsDefaultTotalHeight}
+\newlength{\mingcuteiconsDefaultHeight}
+\newlength{\mingcuteiconsNormalHeight}
+\newlength{\mingcuteiconsDefaultDepth}
+\AtBeginDocument{%
+  \setlength{\mingcuteiconsDefaultHeight}{\fontcharht\font`X}%
+  \setlength{\mingcuteiconsNormalHeight}{\fontcharht\font`X}%
+  }
+
+%====suppress warnings
+\begingroup\expandafter\expandafter\expandafter\endgroup
+\expandafter\ifx\csname pdfsuppresswarningpagegroup\endcsname\relax
+\else
+  \pdfsuppresswarningpagegroup=1\relax
+\fi
+
+\ExplSyntaxOn
+
+%====variables
+\tl_new:N   \l__mingcute_name_tl
+\tl_new:N   \l__mingcute_page_tl
+\tl_new:N   \l__mingcute_height_tl
+\tl_new:N   \l__mingcute_strut_tl
+\tl_new:N   \l__mingcute_dstrut_tl
+\dim_new:N  \l__mingcute_height_dim
+\dim_new:N  \l__mingcute_depth_dim
+\box_new:N  \l__mingcute_box
+\seq_new:N  \l__mingcute_seq
+\bool_new:N \l__mingcute_filled_bool
+\bool_new:N \l__mingcute_nolist_bool
+\fp_new:N   \l__mingcute_trim_fp
+\fp_new:N   \g__mingcute_trimdefault_fp
+\dim_new:N  \g__mingcute_pagesize_dim
+\dim_new:N  \l__mingcute_trimdim_dim
+\tl_new:N   \l__mingcute_trimtl
+\box_new:N  \l__mingcute_tmpbox
+
+%====keys
+\keys_define:nn { mingcuteicon }
+  {
+    height .tl_set:N  = \l__mingcute_height_tl ,
+    height .initial:n = dauto ,
+    strut  .tl_set:N  = \l__mingcute_strut_tl ,
+    strut  .initial:n = X ,
+    dstrut .tl_set:N  = \l__mingcute_dstrut_tl ,
+    dstrut .initial:n = qX ,
+    filled .bool_set:N = \l__mingcute_filled_bool ,
+    filled .initial:n = false ,
+      trim   .fp_set:N  = \l__mingcute_trim_fp ,
+  }
+
+%====package option : [nolist]
+\DeclareOption { nolist } { \bool_set_true:N \l__mingcute_nolist_bool }
+\ProcessOptions\relax
+
+%====message
+\msg_new:nnn { mingcute-icons } { unknown-icon }
+  { Unknown~icon~'#1'. }
+
+%====registration of the icons : \defineMingcuteIconRegular{page}{name} / \defineMingcuteIconFilled{page}{name}
+%    the page is stored in a macro named after the icon
+\NewDocumentCommand \defineMingcuteIconFilled { m m }
+  { \cs_gset_nopar:cpn { __mingcute_page_filled_ #2 } {#1} }
+\NewDocumentCommand \defineMingcuteIconRegular { m m }
+  { \cs_gset_nopar:cpn { __mingcute_page_regular_ #2 } {#1} }
+
+%====inclusion of an icon (#1 = variant, #2 = pdf file, #3 = includegraphics keys)
+%size of a page of the pdf (measured once, all the pages of the pdf have the same size)
+\cs_new_protected:Npn \__mingcute_measure_page:n #1
+  {
+    \dim_compare:nNnT { \g__mingcute_pagesize_dim } = { \c_zero_dim }
+      {
+        \hbox_set:Nn \l__mingcute_tmpbox { \includegraphics [ page = 1 ] {#1} }
+        \dim_gset:Nn \g__mingcute_pagesize_dim { \box_wd:N \l__mingcute_tmpbox }
+      }
+  }
+
+%trim (in units of the 24 grid, same on the 4 sides) : the size is given by the trimmed box
+\cs_new_protected:Npn \__mingcute_include:nnn #1#2#3
+  {
+    \cs_if_exist:cTF { __mingcute_page_ #1 _ \l__mingcute_name_tl }
+      {
+        \tl_set_eq:Nc \l__mingcute_page_tl { __mingcute_page_ #1 _ \l__mingcute_name_tl }
+        \fp_compare:nTF { \l__mingcute_trim_fp > 0 }
+          {
+            \__mingcute_measure_page:n {#2}
+            \dim_set:Nn \l__mingcute_trimdim_dim
+              { \fp_to_dim:n { \dim_to_fp:n { \g__mingcute_pagesize_dim } * \l__mingcute_trim_fp / 24 } }
+            \tl_set:Nx \l__mingcute_trimtl
+              { \dim_to_decimal_in_bp:n { \l__mingcute_trimdim_dim } bp }
+            \use:x
+              {
+                \exp_not:N \includegraphics
+                  [ page = \l__mingcute_page_tl ,
+                    trim = { \l__mingcute_trimtl \c_space_tl \l__mingcute_trimtl \c_space_tl
+                             \l__mingcute_trimtl \c_space_tl \l__mingcute_trimtl } ,
+                    \exp_not:n {#3} ]
+                  {#2}
+              }
+          }
+          { \includegraphics [ page = \l__mingcute_page_tl , #3 ] {#2} }
+      }
+      { \msg_error:nnV { mingcute-icons } { unknown-icon } \l__mingcute_name_tl }
+  }
+
+%====choice of the version (#1 = includegraphics keys)
+\cs_new_protected:Npn \__mingcute_variants:n #1
+  {
+    \bool_if:NTF \l__mingcute_filled_bool
+      { \__mingcute_include:nnn { filled } { mingcute-icons-filled-all.pdf } {#1} }
+      { \__mingcute_include:nnn { regular } { mingcute-icons-regular-all.pdf } {#1} }
+  }
+
+\cs_new_protected:Npn \__mingcute_include:nn #1#2
+  { \__mingcute_variants:n { height = #1 , #2 } }
+
+%====height / depth (#1 = extra includegraphics keys)
+\cs_new_protected:Npn \__mingcute_typeset:n #1
+  {
+    \str_if_eq:VnTF \l__mingcute_height_tl { auto }
+      {
+        % height of the strut
+        \hbox_set:Nn \l__mingcute_box { \l__mingcute_strut_tl }
+        \dim_set:Nn \l__mingcute_height_dim { \box_ht:N \l__mingcute_box }
+        \__mingcute_include:nn { \l__mingcute_height_dim } {#1}
+      }
+      {
+        \str_if_eq:VnTF \l__mingcute_height_tl { dauto }
+          {
+            % total height and depth of the dstrut
+            \hbox_set:Nn \l__mingcute_box { \l__mingcute_dstrut_tl }
+            \dim_set:Nn \l__mingcute_depth_dim { \box_dp:N \l__mingcute_box }
+            \dim_set:Nn \l__mingcute_height_dim { \box_ht:N \l__mingcute_box + \box_dp:N \l__mingcute_box }
+            \raisebox { - \l__mingcute_depth_dim }
+              { \__mingcute_include:nn { \l__mingcute_height_dim } {#1} }
+          }
+          {
+            \seq_set_split:NnV \l__mingcute_seq { / } \l__mingcute_height_tl
+            \int_compare:nNnTF { \seq_count:N \l__mingcute_seq } > { 1 }
+              {
+                % height/depth given manually
+                \dim_set:Nn \l__mingcute_height_dim { \seq_item:Nn \l__mingcute_seq { 1 } }
+                \dim_set:Nn \l__mingcute_depth_dim  { \seq_item:Nn \l__mingcute_seq { 2 } }
+                \raisebox { \l__mingcute_depth_dim }
+                  { \__mingcute_include:nn { \l__mingcute_height_dim } {#1} }
+              }
+              {
+                \dim_set:Nn \l__mingcute_height_dim { \l__mingcute_height_tl }
+                \__mingcute_include:nn { \l__mingcute_height_dim } {#1}
+              }
+          }
+      }
+  }
+
+%====direct macros (\macro[includegraphics keys]{name})
+\NewDocumentCommand \mingcuteiconfilled { O{height=\mingcuteiconsDefaultHeight} m }
+  {
+    \group_begin:
+      \tl_set:Nn \l__mingcute_name_tl {#2}
+      \__mingcute_include:nnn { filled } { mingcute-icons-filled-all.pdf } {#1}
+    \group_end:
+  }
+
+\NewDocumentCommand \mingcuteiconregular { O{height=\mingcuteiconsDefaultHeight} m }
+  {
+    \group_begin:
+      \tl_set:Nn \l__mingcute_name_tl {#2}
+      \__mingcute_include:nnn { regular } { mingcute-icons-regular-all.pdf } {#1}
+    \group_end:
+  }
+
+%====main macro
+%default trim (global), ex : \mingcuteiconsdefaulttrim{1.5}
+\NewDocumentCommand \mingcuteiconsdefaulttrim { m }
+  { \fp_gset:Nn \g__mingcute_trimdefault_fp {#1} }
+
+\NewDocumentCommand \mingcuteicon { O{} D<>{} m }
+  {
+    \group_begin:
+      \fp_set_eq:NN \l__mingcute_trim_fp \g__mingcute_trimdefault_fp
+      \keys_set:nn { mingcuteicon } {#1}
+      \tl_set:Nn \l__mingcute_name_tl {#3}
+      \__mingcute_typeset:n {#2}
+    \group_end:
+  }
+
+%====loading of the list of the icons
+\cs_new_protected:Npn \__mingcute_load_list:
+  {
+    \bool_if:NF \l__mingcute_nolist_bool
+      {
+        \ExplSyntaxOff
+        \input { mingcute-icons-list.def }
+        \ExplSyntaxOn
+      }
+  }
+\__mingcute_load_list:
+
+\ExplSyntaxOff
+
+\endinput

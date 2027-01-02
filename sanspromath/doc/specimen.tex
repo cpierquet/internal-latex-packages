@@ -1,0 +1,18 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.6cm]{geometry}\usepackage{multicol,amsmath}\usepackage{sanspromath}
+\setlength\parindent{0pt}\setlength\columnseprule{.2pt}
+\begin{document}
+{\LARGE\bfseries Sans Pro Math}\par\medskip
+An OpenType math companion to Source Sans Pro in six weights.\par\bigskip
+\makeatletter\let\sourcestem\sanspromath@stem\makeatother
+\def\sample#1{\setmathfont{SansProMath-#1.otf}\setmainfont{\sourcestem-#1.otf}%
+#1\par\vspace{-4pt}\[ \mathcal{L}\{f\}(s)=\int_0^\infty\! f(t)e^{-st}\,dt,\quad \sum_{k=0}^{n}\binom nk x^k=(1+x)^n,\quad \left\Vert\frac{\partial u}{\partial t}\right\Vert\leq\sqrt{\alpha^2+\beta^2},\quad \forall x\in\mathbb{R}\]\par}
+{\sample{ExtraLight}}{\sample{Light}}{\sample{Regular}}{\sample{Semibold}}{\sample{Bold}}{\sample{Black}}
+\clearpage
+\newfontface\M{SansProMath-Regular.otf}
+{\Large\bfseries Symbols}\par\medskip
+\begin{multicols}{5}\raggedright
+\def\UnicodeMathSymbol#1#2#3#4{{\M\iffontchar\font#1 \makebox[2.6em][l]{\char#1}{\normalfont\tiny\string#2}\par\fi}}
+\input{unicode-math-table.tex}
+\end{multicols}
+\end{document}

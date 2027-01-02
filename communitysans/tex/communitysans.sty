@@ -1,0 +1,81 @@
+% communitysans.sty
+% C. Pierquet 2027
+% Community Sans typeface (https://github.com/clementrog/community-sans)
+% is available under the SIL Open Font License 1.1 license.
+% This file is distributed under the terms of the LaTeX Project Public
+% License from CTAN archives in directory  macros/latex/base/lppl.txt.
+% Either version 1.3 or, at your option, any later version.
+
+\ProvidesPackage{communitysans}[2027/01/01 v1.000 Supports Community Sans fonts for lualatex and xelatex (v1.000)]
+
+\RequirePackage{iftex}
+\RequireTUTeX
+\RequirePackage{fontspec}
+
+\makeatletter
+\def\CommSans@weight{Regular}
+\def\CommSans@scale{1}
+\newif\ifCommSans@nosf
+\newif\ifCommSans@main
+\newif\ifCommSans@default
+
+\DeclareKeys
+{
+  weight.code           = \def\CommSans@weight{#1}  ,% Regular, Medium, SemiBold
+  scale.code            = \def\CommSans@scale{#1}   ,%
+  nosf.if               = CommSans@nosf             ,% only fontspec files + font families, no \setsansfont
+  main.if               = CommSans@main             ,% also set as main (roman) font
+  default.if            = CommSans@default          ,% sans serif as the default family of the document
+  sfdefault.if          = CommSans@default          ,% alias of default
+  rmfont.if             = CommSans@main              % alias of main
+}
+\ProcessKeyOptions
+
+%====check of the weight
+\def\CommSans@wa{Regular}\def\CommSans@wb{Medium}\def\CommSans@wc{SemiBold}
+\ifx\CommSans@weight\CommSans@wa\else
+  \ifx\CommSans@weight\CommSans@wb\else
+    \ifx\CommSans@weight\CommSans@wc\else
+      \PackageError{communitysans}{Unknown weight '\CommSans@weight'}{The option weight must be Regular, Medium or SemiBold.}%
+      \def\CommSans@weight{Regular}%
+    \fi
+  \fi
+\fi
+
+\edef\CommSans@all{Scale=\CommSans@scale}
+\expandafter\defaultfontfeatures\expandafter{\CommSans@all}
+
+%====default fonts (weight = Regular uses CommunitySans.fontspec)
+\ifx\CommSans@weight\CommSans@wa
+  \def\CommSans@name{CommunitySans}%
+\else
+  \edef\CommSans@name{CommunitySans-\CommSans@weight}%
+\fi
+\edef\CommSans@file{CommunitySans-\CommSans@weight.otf}
+\IfFontExistsTF{\CommSans@file}{%
+  \ifCommSans@nosf\else
+    \expandafter\setsansfont\expandafter{\CommSans@name}%
+  \fi
+  \ifCommSans@main
+    \expandafter\setmainfont\expandafter{\CommSans@name}%
+  \fi
+  \ifCommSans@default
+    \ifCommSans@nosf\else
+      \renewcommand*{\familydefault}{\sfdefault}%
+    \fi
+    \ifCommSans@main
+      \renewcommand*{\familydefault}{\rmdefault}%
+    \fi
+  \fi
+}{%
+  \PackageWarning{communitysans}{Font file '\CommSans@file' not found (check the weight and the installation)}%
+}
+
+%====font families (always defined)
+\newfontfamily\communitysans{CommunitySans}
+\newfontfamily\communitysansmedium{CommunitySans-Medium}
+\newfontfamily\communitysanssemibold{CommunitySans-SemiBold}
+\defaultfontfeatures{}
+\makeatother
+
+\endinput

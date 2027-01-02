@@ -1,0 +1,243 @@
+% !TeX TXS-program:compile = txs:///arara
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+
+\documentclass{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[nott,nosf]{kpfonts}
+\usepackage{inconsolata}
+\usepackage[T1]{fontenc}
+\usepackage[scale=0.875]{cabin}
+\usepackage{glyphspoly}
+\usepackage{listings}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+\usepackage{multicol}
+\usepackage{etoolbox}
+\setlength{\parindent}{0pt}
+
+%---------- design
+\definecolor{gpmain}{HTML}{2F80ED}   % Glyphs blue
+\definecolor{gpdark}{HTML}{14213D}
+\definecolor{gpsoft}{HTML}{EDF4FF}
+\definecolor{gpaccent}{HTML}{BFD7FB}
+\definecolor{gpgrey}{HTML}{5B6B85}
+\arrayrulecolor{gpmain!60}
+\renewcommand\arraystretch{1.25}
+\setlist[itemize]{label=\textcolor{gpmain}{\textbullet},itemsep=1pt,topsep=3pt}
+\titleformat{\section}{\Large\bfseries\color{gpdark}}{\color{gpmain}\thesection}{0.6em}{}[\vspace{-0.5ex}{\color{gpmain}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{gpdark}}{\color{gpmain}\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.2ex}{1.4ex}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{gpgrey}\ttfamily glyphspoly}
+\fancyfoot[R]{\small\color{gpgrey}\ttfamily\thepage}
+\renewcommand{\footrulewidth}{0.4pt}\renewcommand{\footrule}{{\color{gpmain!60}\hrule width\headwidth height\footrulewidth\vskip-\footrulewidth}}
+\newtcolorbox{tipbox}[1][]{enhanced,breakable,colback=gpsoft,colframe=gpmain,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries\color{gpmain},coltitle=gpmain,attach boxed title to top left={yshift=-1mm,xshift=2mm},
+  boxed title style={colback=white,colframe=white,boxrule=0pt,left=2pt,right=2pt,top=0pt,bottom=0pt},#1}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand\hd[1]{\textcolor{white}{\bfseries #1}}
+\NewDocumentCommand\code{v}{\texttt{#1}}
+
+%tables with alternating rows
+\newenvironment{mmtab}[1]{\rowcolors{2}{gpsoft}{white}\begin{tabular}{#1}}{\end{tabular}}
+
+%example: code (verbatim) | result ; usage: \exrow{caption}+code+{live}
+\NewDocumentCommand\exrow{mvm}{{\raggedright\footnotesize\itshape\textcolor{gpgrey}{#1}\par\ttfamily #2} & {\huge #3} \\}
+
+%list of the icons, by category
+\NewDocumentCommand\gpgroup{mm}{\Needspace{8\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=gpmain,colframe=gpmain,arc=2mm,boxrule=0pt,top=2pt,bottom=2pt,left=6pt,right=6pt]
+  \color{white}\bfseries #1\hfill{\ttfamily\small #2 icons}
+  \end{tcolorbox}\vspace{-2pt}}
+\newenvironment{gpcase}
+{\footnotesize\setlength{\columnsep}{1.5em}\setlength{\columnseprule}{0.2pt}\begin{multicols}{2}\raggedright}
+{\end{multicols}}
+\NewDocumentCommand\showcasegp{mmm}{%name + page + max trim
+  \noindent\hangindent=3.4em\relax
+  \makebox[2.4em][l]{\glyphspolyicon[height=1.6em]{#1}}%
+  \itshape #1\upshape\hfill{\ttfamily #2}\ {\color{gpmain}\ttfamily(trim=#3)}\par
+}
+
+\lstdefinestyle{doc}{language={[latex]TeX},literate={É}{{\'E}}1,basicstyle=\footnotesize\ttfamily,commentstyle=\itshape\color{gray},keywordstyle=\color{gpmain},tabsize=4,frame=none,backgroundcolor=\color{gpsoft},xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt,framexleftmargin=4pt,columns=flexible,keepspaces=true}
+
+\begin{document}
+
+%---------- banner
+\begin{tcolorbox}[enhanced,colback=gpdark,colframe=gpdark,arc=3mm,boxrule=0pt,left=8mm,right=8mm,top=6mm,bottom=5mm]
+{\color{white}\sffamily\fontsize{28}{32}\selectfont\bfseries glyphspoly}\hfill{\color{gpaccent}\ttfamily\large v0.1.0}\par\medskip
+{\color{gpaccent}\sffamily\itshape\large The Glyphs Poly color icons for \LaTeX{} --- 860 icons\par}\medskip
+\begin{center}
+\glyphspolyicon[height=2.6em]{rocket}\hspace{0.9em}\glyphspolyicon[height=2.6em]{heart}\hspace{0.9em}\glyphspolyicon[height=2.6em]{lightbulb1}\hspace{0.9em}\glyphspolyicon[height=2.6em]{cloud}\hspace{0.9em}\glyphspolyicon[height=2.6em]{star}\hspace{0.9em}\glyphspolyicon[height=2.6em]{graduationCap}\hspace{0.9em}\glyphspolyicon[height=2.6em]{book}\hspace{0.9em}\glyphspolyicon[height=2.6em]{moon}
+\end{center}
+\end{tcolorbox}
+
+\bigskip
+
+%---------- quick start
+\begin{tcolorbox}[enhanced,colback=white,colframe=gpmain,arc=2mm,boxrule=1pt,title={\ttfamily\bfseries Quick start},fonttitle=\large,coltitle=white,colbacktitle=gpmain,left=6pt,right=6pt]
+\begin{lstlisting}[style=doc,backgroundcolor=\color{white},xleftmargin=0pt,xrightmargin=0pt]
+\usepackage{glyphspoly}
+...
+Inline \glyphspolyicon{rocket} version, and \glyphspolyicon[height=2em]{rocket} a bigger one.
+\end{lstlisting}
+
+\begin{itemize}
+  \item an icon is called by its \textit{name} (case sensitive, for example \texttt{graduationCap}), found in the list at the end of this document;
+  \item by default, the icon has the size of the text and is aligned on the line;
+  \item the icons are colored (fixed colors): they do not follow the text color;
+  \item only \texttt{graphicx} is loaded, and the list can be skipped with the option \code{nolist} (section~\ref{sec:nolist}).
+\end{itemize}
+Result: Inline \glyphspolyicon{rocket} version, and \glyphspolyicon[height=2em]{rocket} a bigger one.
+\end{tcolorbox}
+
+\bigskip
+
+\tableofcontents
+
+\pagebreak
+
+\section{Usage}
+
+This package provides \LaTeX{} support for the \textit{Poly} style (color) of the \href{https://github.com/gorango/glyphs}{Glyphs} icons by Goran Spasojevic (set \texttt{core}, version 0.8.12): 860 icons, MIT licensed.
+
+\medskip
+
+The icons are provided as the pages of a single \textsf{PDF} file, and they are inserted with the \code{\includegraphics} command of the \texttt{graphicx} package. The page of each icon is given in the list at the end.
+
+\begin{lstlisting}[style=doc]
+glyphspoly-all.pdf     (860 pages)
+\end{lstlisting}
+
+\subsection{Generic macro}
+
+\begin{lstlisting}[style=doc]
+\glyphspolyicon[height=...,strut=...,dstrut=...,trim=...]<includegraphics options>{name}
+\end{lstlisting}
+
+\begin{mmtab}{p{3.2cm}p{12.6cm}}
+\rowcolor{gpmain}\hd{Key} & \hd{Effect} \\
+  \code{height} & height of the icon, see below (default: \texttt{dauto}) \\
+  \code{strut}  & reference characters for the height of \code{height=auto} (default: \texttt{X}) \\
+  \code{dstrut} & reference characters for the height and depth of \code{height=dauto} (default: \texttt{qX}) \\
+  \code{trim}   & number of units of the $80$ grid cropped on the 4 sides (default: \texttt{0}), see below \\
+\end{mmtab}
+
+\medskip
+
+The optional argument between \code{<...>} is given to \code{\includegraphics}. The name of the icon is case sensitive (for example \texttt{alignCenter}).
+
+\subsection{The key \texttt{height}}
+
+\begin{mmtab}{p{3.8cm}p{12cm}}
+\rowcolor{gpmain}\hd{Value} & \hd{Insertion} \\
+  \code{dauto} (default) & inline, with the height \textit{and} the depth of the reference characters (\code{dstrut}) \\
+  \code{auto}            & inline, with the height of the reference characters (\code{strut}), without depth \\
+  \code{a length}        & normal insertion, with a fixed height (\code{height=2em}, \code{height=1.5in}) \\
+  \code{height/depth}    & normal insertion with a fixed height and depth (\code{height={0.8em/-0.4em}}) \\
+\end{mmtab}
+
+\subsection{Cropping the border: \texttt{trim}}
+
+The icons have a border (about $12$ units on the $80$ grid for the median icon, but it varies a lot from one icon to another: from $1$ to $26$ units). In the list at the end of this document, the blue value \texttt{(trim=<n>)} after the page number is the largest value of \texttt{trim} that crops nothing for this icon; \texttt{trim=6} is safe for $88\,\%$ of the icons. The key \texttt{[trim=<n>]} crops \texttt{<n>} units on the 4~sides before the scaling: the box keeps the height given by \texttt{height}/\texttt{(d)strut}, but the icon itself is larger. The default value is \texttt{0}.
+
+\begin{lstlisting}[style=doc]
+\glyphspolyicon[dstrut={qÉ},trim=10]{cloud}
+\glyphspolydefaulttrim{10} %global default value
+\end{lstlisting}
+
+\smallskip
+
+{\Huge\setlength\fboxsep{0pt} q\fbox{\glyphspolyicon[dstrut={qÉ},trim=0]{cloud}}É\ \ q\fbox{\glyphspolyicon[dstrut={qÉ},trim=10]{cloud}}É}
+
+\pagebreak
+
+\section{Examples}
+
+\begin{mmtab}{p{8.6cm}p{7.2cm}}
+\rowcolor{gpmain}\hd{Code} & \hd{Result} \\
+\exrow{normal version: inline, automatic height/depth (qX)}+\glyphspolyicon{heart}+{q\glyphspolyicon{heart}X}
+\exrow{reference characters given (dstrut)}+(q\glyphspolyicon[dstrut=(qB)]{heart}B)+{(q\glyphspolyicon[dstrut=(qB)]{heart}B)}
+\exrow{automatic height (X), without depth}+\glyphspolyicon[height=auto]{heart}+{X\glyphspolyicon[height=auto]{heart}X}
+\exrow{manual height/depth}+\glyphspolyicon[height={0.8em/-0.4em}]{heart}+{qb\glyphspolyicon[height={0.8em/-0.4em}]{heart}Xz}
+\exrow{cropped border}+\glyphspolyicon[dstrut={qÉ},trim=10]{cloud}+{q\glyphspolyicon[dstrut={qÉ},trim=10]{cloud}É}
+\exrow{fixed height}+\glyphspolyicon[height=0.75in]{rocket}+{\glyphspolyicon[height=0.75in]{rocket}}
+\end{mmtab}
+
+\section{Option \texttt{nolist} and manual use}\label{sec:nolist}
+
+By default, the package loads the list of all the icons (file \texttt{glyphspoly-list.def}), so that an icon is accessed by its name. With the option \code{nolist}, this list is \textbf{not} loaded: only the icons declared by the user are available. An icon is declared with its \textit{page} in the \textsf{PDF} file (see the list at the end):
+
+\begin{lstlisting}[style=doc]
+\usepackage[nolist]{glyphspoly}
+...
+\defineGlyphsPoly{<page>}{<name>}
+\end{lstlisting}
+
+\begin{lstlisting}[style=doc]
+\usepackage[nolist]{glyphspoly}
+...
+\defineGlyphsPoly{12}{heart}
+\defineGlyphsPoly{12}{my-heart}
+...
+\glyphspolyicon{heart} \glyphspolyicon[height=2em]{my-heart}
+\end{lstlisting}
+
+\defineGlyphsPoly{12}{myheart}%
+Result (with the name \texttt{myheart} declared by hand): \glyphspolyicon{myheart} \glyphspolyicon[height=2em]{myheart}
+
+\smallskip
+
+\begin{tipbox}[title={Good to know}]
+\begin{itemize}
+  \item the name can be freely chosen, and the same page can be declared under several names (aliases);
+  \item the page numbers of the list can change when the icons are updated: with \code{nolist}, check them after updating the package;
+  \item an unknown name gives the error \texttt{Unknown icon '<name>'}.
+\end{itemize}
+\end{tipbox}
+
+\pagebreak
+
+\section{Package information}
+
+\subsection{Used packages}
+
+\texttt{graphicx} is loaded and used by the package (the key handling relies on \texttt{expl3}, which is part of the \LaTeX{} kernel since October 2020). Works with pdf\LaTeX{}, Lua\LaTeX{} and Xe\LaTeX{}.
+
+\subsection{License and attribution}
+
+The package is released under the \LaTeX{} Project Public License v1.3c or later. The icons are the \textit{Poly} style of \href{https://github.com/gorango/glyphs}{Glyphs} by Goran Spasojevic, under the \textsf{MIT} license; the license text is provided with the package (\texttt{LICENSE-glyphs.txt}). The colors are part of the icons: \texttt{\textbackslash textcolor} has no effect on them.
+
+\subsection{Bugs}
+
+For bug reports and feature requests, report on the GitHub repository:
+
+\medskip
+
+\url{https://github.com/cpierquet/latex-packages/issues}
+
+\subsection{History}
+
+\begin{lstlisting}[style=doc,language={}]
+0.1.0  initial version (860 icons, Glyphs core 0.8.12, option [nolist], key trim)
+\end{lstlisting}
+
+\pagebreak
+
+\section{List of icons}
+
+\begin{tipbox}[title={How to read the list}]
+The icons are grouped by \textit{category} (the first category of each icon). Each line gives the icon, its \textit{name} (the argument of \code{\glyphspolyicon}) and its \textit{page} in the \textsf{PDF} file. The command is: \code{\glyphspolyicon{<name>}}.
+\end{tipbox}
+
+\input{glyphspolybindings}
+
+\end{document}

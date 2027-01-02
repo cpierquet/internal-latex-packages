@@ -1,0 +1,394 @@
+% !TeX TXS-program:compile = txs:///retex
+
+\documentclass[a4paper,12pt]{scrartcl}
+\def\extrasenglish{}
+\usepackage{mathtools, array, varioref}
+\usepackage[british]{babel}
+\usepackage{sanspromath}% text = Source Sans, maths = Sans Pro Math
+\usepackage{realscripts}
+\setmonofont{lmmono10-regular}[Extension=.otf,UprightFont=*,ItalicFont=lmmono10-italic,
+  BoldFont=lmmonolt10-bold,Scale=MatchLowercase]
+\usepackage{subfig}
+\captionsetup[subtable]{position=top}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.10}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Sans Pro Math User’s Guide},
+            pdfauthor={Documentation of the sanspromath package},
+            bookmarksopen,
+            colorlinks,urlcolor=blue
+            }
+\newcommand*{\hlabel}[1]{\phantomsection\label{#1}}
+
+\newcommand*{\SPM}{Sans~Pro~Math}
+\newcommand*{\pkg}[1]{\texttt{#1}}
+\newcommand*{\file}[1]{\texttt{#1}}
+\newcommand*{\ttbold}[1]{\texttt{\textbf{#1}}}
+\newcommand*{\opt}[1]{\texttt{#1}}
+\newcommand*{\cmd}[1]{\texttt{\textbackslash #1}}
+\newcommand*{\scmd}[1]{\texttt{\small\textbackslash #1}}
+
+\title{\SPM}
+\author{Documentation of the \pkg{sanspromath} package\\
+        \url{https://github.com/jkulesza/sans-pro-math}}
+
+\newcommand*{\version}{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{12pt plus 3pt minus 3pt}
+
+\begin{document}
+\maketitle
+
+\section{What is \SPM{}?}
+
+\SPM{} is an OpenType maths font meant to be used with the Source Sans
+fonts (Source Sans~Pro, now Source Sans~3), or other sans-serif text fonts.
+Letters, digits and Greek characters come from Source Sans Pro~3.006; the
+font is available in six upright weights (\texttt{ExtraLight}, \texttt{Light},
+\texttt{Regular}, \texttt{Semibold}, \texttt{Bold} and \texttt{Black}).
+
+The following documentation is meant for LuaLaTeX or XeLaTeX together with
+the \pkg{unicode-math} package%
+\footnote{Please read the documentation \file{unicode-math.pdf}.}.
+Pdf\LaTeX{} cannot be used: the \pkg{sanspromath} package stops with an
+error message in that case.
+
+Some examples%
+\footnote{The second one is borrowed from the \LaTeX{} Companion,
+  3\textsuperscript{rd} edition.}:
+\[
+    \int_0^1 \frac{1}{x^x} \, \symup{d} x =
+    \sum_{n=1}^{\infty} \frac{1}{n^n}
+\]
+
+\begin{equation*} \begin{split}
+  \iiiint\limits_{\symbf{Q}}  f(w,x,y,z)\,\symup{d}w\,\symup{d}x\,\symup{d}y
+                                       \,\symup{d}z
+  &\leq \oint_{\symbf{\partial Q}} f'
+          \left( \max \left\lbrace
+            \frac{\lVert w \rVert}{\lvert w^{2} + x^{2} \rvert} ;
+            \frac{\lVert z \rVert}{\lvert y^{2} + z^{2} \rvert} ;
+            \frac{\lVert w \oplus z \rVert}{\lvert x \oplus y \rvert}
+           \right\rbrace \right)                                    \\
+  &\precapprox \biguplus_{\mathbb{Q} \Subset \bar{\symbf{Q}}}
+    \left[ f^{\ast}
+      \left(
+        \frac{\left\lmoustache\mathbb{Q}(t)\right\rmoustache}{\sqrt{1 - t^{2}}}
+      \right)
+    \right]_{t=\alpha}^{t=\vartheta} - ( \Delta + \nu -v )^{3}
+\end{split} \end{equation*}
+
+\section{Usage}
+
+\subsection{Calling \cmd{setmathfont}}
+
+A basic call for \SPM{} would be:
+\begin{verbatim}
+\usepackage{unicode-math}
+\setmathfont{SansProMath-Regular.otf}  % Call by file name
+\end{verbatim}
+%
+this loads \SPM{} as maths font%
+\footnote{With XeTeX a call by font name fails unless the font is declared
+  as a \emph{system font}; calling by file name works with both engines.}
+with the default options of \pkg{unicode-math}, see
+subsection~\vref{ssection-um} for customisation.
+
+Please note that the text fonts have to be chosen separately, f.i.:
+\label{sec:setfont}
+\begin{verbatim}
+\setmainfont{SourceSans3}[Extension = .otf,
+    UprightFont =     *-Regular,
+    BoldFont =        *-Bold,
+    ItalicFont =      *-RegularIt,
+    BoldItalicFont =  *-BoldIt]
+\end{verbatim}
+otherwise you would get Latin Modern for text fonts.
+
+\subsection{Calling \pkg{sanspromath.sty} (recommended)}
+
+As an alternative to load \SPM{} you can type:\\[.5\baselineskip]
+\verb+\usepackage[ +\textit{options}\verb+ ]{sanspromath}+\\[.5\baselineskip]
+it loads \pkg{unicode-math}, sets \SPM{} as maths font and does a bit more:
+\begin{enumerate}
+\item it sets the \emph{text} fonts (main and sans families) to Source Sans in
+  the same weight, unless option \opt{text=false} is used;
+\item it makes \cmd{mathrm}, \cmd{mathbf}, \cmd{mathit} and \cmd{mathsf} use
+  the maths alphabets of the font (\cmd{symup}, \cmd{symbf}, \cmd{symit} and
+  \cmd{symsfup}) instead of the text fonts, see
+  section~\vref{ssec-math-alphabets};
+\item it redefines \cmd{Re} and \cmd{Im} as upright operator names, because the
+  font has no Fraktur alphabet;
+\item it selects the bold maths version in a heavier weight than the maths
+  weight (table~\vref{tab:weights});
+\item it points \cmd{mapstochar}, \cmd{lhook} and \cmd{rhook} at three glyphs of
+  the font (private use area, U+E08D, U+E08E and U+E08F). \pkg{amsmath} and
+  \pkg{mathtools} build \cmd{xmapsto}, \cmd{xhookrightarrow} and
+  \cmd{xhookleftarrow} from these three pieces, which are old \texttt{cmsy}
+  characters and print wrong glyphs (a ``7'' for \cmd{mapstochar}) with
+  \pkg{unicode-math}.
+\end{enumerate}
+
+Possible \textit{options} are:
+\begin{itemize}
+\item \opt{weight=extralight|light|regular|semibold|bold|black}: weight of the
+  maths font (default \opt{regular}) and, if \opt{text} is true, of the text
+  fonts;
+\item \opt{text=true|false}: also set the text fonts (default \opt{true});
+  use \opt{text=false} when the text fonts are loaded by another package,
+  f.i.\ \pkg{sourcesans};
+\item any other option is passed to \pkg{unicode-math}: \opt{math-style=},
+  \opt{bold-style=}, \opt{nabla=}, \opt{partial=}, \dots\ (see
+  subsection~\vref{ssection-um}).
+\end{itemize}
+
+\begin{table}[ht]
+  \centering
+  \caption{Weights used by \pkg{sanspromath}.}
+  \hlabel{tab:weights}
+  \begin{tabular}{@{}>{\ttfamily}lll@{}}
+    \hline
+      \rmfamily Option \texttt{weight=} & Maths & Bold maths \\
+    \hline
+      extralight & ExtraLight & Semibold \\
+      light      & Light      & Semibold \\
+      regular    & Regular    & Bold \\
+      semibold   & Semibold   & Black \\
+      bold       & Bold       & Black \\
+      black      & Black      & Black \\
+    \hline
+  \end{tabular}
+\end{table}
+
+For instance, to keep the text fonts of the \pkg{sourcesans} package (oldstyle
+figures, \cmd{sourcesansmedium}, \dots):
+
+\verb+\usepackage[default,lining,tabular]{sourcesans}+\\
+\verb+\usepackage[text=false]{sanspromath}+
+
+Please note that the \pkg{sanspromath} package needs one of the Source Sans
+packages (\pkg{sourcesanspro}, or \pkg{sourcesans}) to find the text fonts
+\file{SourceSansPro-*.otf} or \file{SourceSans3-*.otf}; if none is found,
+the text fonts are left unchanged and a warning is issued.
+
+\section{What is provided?}
+
+\SPM{} provides most \pkg{unicode-math} glyphs (about 2\,600 characters in
+each weight) including the Greek and Latin alphabets in all styles, the
+\pkg{amssymb} and \pkg{latexsym} symbols, big operators and extensible
+delimiters. The file \file{unimath-sanspromath.pdf} shows the available
+glyphs compared to Latin Modern Math and to Lete Sans Math.
+
+\subsection{Upright or slanted?}
+\label{ssection-um}
+
+Package \pkg{unicode-math} follows \TeX{} conventions for Latin and Greek
+letters: in maths mode, the default option (\opt{math-style=TeX}) prints
+Latin letters $a$…$z$ $A$…$Z$ and lowercase Greek letters $\alpha$…$\omega$
+slanted (italic) while uppercase Greek letters $\Alpha \Beta \Gamma$…$\Omega$
+are printed upright.
+This can be changed by option \opt{math-style} as shown in
+table~\vref{math-style}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Effects of the \opt{math-style} package option.}
+  \hlabel{math-style}
+  \begin{tabular}{@{}>{\ttfamily}lcc@{}}
+    \hline
+      \rmfamily Package option & Latin & Greek \\
+    \hline
+      math-style=ISO & $(a,z,B,X)$ & $\symit{(\alpha,\beta,\Gamma,\Xi)}$ \\
+      math-style=TeX & $(a,z,B,X)$ & $(\symit\alpha,\symit\beta,\symup\Gamma,\symup\Xi)$ \\
+      math-style=french & $(a,z,\symup B,\symup X)$ & $(\symup\alpha,\symup\beta,\symup\Gamma,\symup\Xi)$ \\
+      math-style=upright & $(\symup a,\symup z,\symup B,\symup X)$ & $(\symup\alpha,\symup\beta,\symup\Gamma,\symup\Xi)$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Bold letters are printed upright except lowercase Greek letters
+which are slanted (the default option is \opt{bold-style=TeX}). This can be
+changed by option \opt{bold-style} as shown in table~\vref{bold-style}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Effects of the \opt{bold-style} package option.}
+  \hlabel{bold-style}
+  \begin{tabular}{@{}>{\ttfamily}lcc@{}}
+    \hline
+      \rmfamily Package option & Latin & Greek \\
+    \hline
+      bold-style=ISO & $(\symbfit a, \symbfit z, \symbfit B, \symbfit X)$ & $(\symbfit\alpha, \symbfit\beta, \symbfit\Gamma, \symbfit\Xi)$ \\
+      bold-style=TeX & $(\symbfup a,\symbfup z,\symbfup B,\symbfup X)$ & $(\symbfit\alpha, \symbfit\beta,\symbfup \Gamma,\symbfup \Xi)$ \\
+      bold-style=upright & $(\symbfup a,\symbfup z,\symbfup B,\symbfup X)$ & $(\symbfup \alpha,\symbfup \beta,\symbfup \Gamma,\symbfup \Xi)$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Other possible customisation: $\nabla$ is printed upright and $\partial$ is
+printed slanted by default, but \opt{nabla=italic} and
+\opt{partial=upright} can change this.
+
+All these options are offered by the \pkg{unicode-math} package, they can
+be given to \pkg{sanspromath} or added to the \cmd{setmathfont} call:
+
+\verb+\usepackage[math-style=french,partial=upright]{sanspromath}+
+
+Both shapes remain available anytime: \verb+$\uppi,\itpi$+
+prints $\uppi, \itpi$.
+
+\subsection{Font features}
+
+Contrary to some other maths fonts, \SPM{} has \emph{no} OpenType character
+variants (\texttt{cv}) and no stylistic sets (\texttt{ss}): its only GSUB
+features are \texttt{ssty} (script and scriptscript variants, used by
+\pkg{unicode-math} automatically) and \texttt{dtls} (dotless forms for
+accents over $\symit{i}$ and $\symit{j}$). The font has no GPOS table,
+hence no kerning pairs. The variant Greek letters are available as
+separate commands:
+$\epsilon\ \varepsilon$, $\theta\ \vartheta$, $\phi\ \varphi$,
+$\rho\ \varrho$, $\kappa\ \varkappa$, $\pi\ \varpi$, $\sigma\ \varsigma$.
+
+\subsection{Standard \LaTeX{} maths commands}
+\label{ssec-math-commands}
+
+All standard \LaTeX{} maths commands, all \pkg{amssymb} commands and all
+\pkg{latexsym} commands are supported when the glyph exists in the font.
+
+Various wide accents and extensible arrows are also supported:
+\begin{itemize}
+\item \cmd{widehat} and \cmd{widetilde}
+\[\widehat{x}\; \widehat{xx} \;\widehat{xxx} \;\widehat{xxxx}\;
+  \widehat{xxxxx} \;\widehat{xxxxxx} \;\widetilde{x}\; \widetilde{xx}\;
+  \widetilde{xxx} \;\widetilde{xxxx} \;\widetilde{xxxxx}\;
+  \widetilde{xxxxxx}\]
+
+\item \cmd{overbrace} and \cmd{underbrace}
+  \[\overbrace{a}\quad \overbrace{ab}\quad \overbrace{abc}\quad
+  \overbrace{abcd}\quad \overbrace{abcde}\quad
+  \overbrace{a+b+c}^{3}\quad \overbrace{ a+b+. . . +z }^{26}\]
+\[\underbrace{a}\quad\underbrace{ab}\quad\underbrace{abc}\quad
+  \underbrace{abcd}\quad \underbrace{abcde}\quad
+  \underbrace{a+b+c}_{3}  \quad \underbrace{ a+b+...+z }_{26}\]
+
+\item \cmd{overrightarrow} and \cmd{overleftarrow}
+  \[\overrightarrow{v}\quad \overrightarrow{M}\quad \overrightarrow{vv}
+  \quad \overrightarrow{AB}\quad \overrightarrow{ABC}
+  \quad \overrightarrow{ABCD} \quad \overrightarrow{ABCDEFGH}.
+\]
+\[\overleftarrow{v}\quad \overleftarrow{M}\quad \overleftarrow{vv}
+  \quad \overleftarrow{AB}\quad \overleftarrow{ABC}
+  \quad \overleftarrow{ABCD} \quad \overleftarrow{ABCDEFGH}\]
+\end{itemize}
+
+All extensible arrows provided by the \pkg{mathtools} package are available,
+f.i.:
+\[X \xLeftrightarrow{\text{above}} Y \xhookrightarrow[\text{under}]{}
+  Z\xmapsto{\text{above}} W \xhookleftarrow{\text{above}} V\]
+The shafts of the double arrows (\cmd{xLeftarrow}, \cmd{xRightarrow},
+\cmd{xLeftrightarrow}) are filled with the ``='' glyph by \pkg{amsmath}; in
+version~1.1 of the font the two strokes of the double arrows sit exactly where
+the bars of ``='' sit, so that the shafts join the arrowheads cleanly.
+
+Extensible vertical delimiters:
+\[\left/
+  \begin{pmatrix}  a_{1} \\ a_{2} \\  a_{3}  \end{pmatrix}
+  \begin{bmatrix}  a_{1} \\ a_{2} \\  a_{3}  \end{bmatrix}
+  \begin{Bmatrix}  a_{1} \\ a_{2} \\  a_{3}  \end{Bmatrix}
+  \begin{vmatrix}  a_{1} \\ a_{2} \\  a_{3}  \end{vmatrix}
+  \begin{Vmatrix}  a_{1} \\ a_{2} \\  a_{3}  \end{Vmatrix}
+  \left\lceil \begin{array}{c} a_{1} \\ a_{2} \\  a_{3} \end{array}\right\rceil
+  \left\lfloor\begin{array}{c} a_{1} \\ a_{2} \\  a_{3} \end{array}\right\rfloor
+  \left\langle\begin{array}{c} a_{1} \\ a_{2} \\  a_{3} \end{array}\right\rangle
+  \right\backslash \]
+
+\subsection{Mathematical alphabets}
+\label{ssec-math-alphabets}
+
+\begin{itemize}
+\item  All Latin and Greek characters are available in italic, upright, bold
+  and bold italic via the \verb+\symit{}+, \verb+\symup{}+, \verb+\symbf{}+
+  and \verb+\symbfit{}+ commands. The commands \cmd{mathrm}, \cmd{mathbf},
+  \cmd{mathit} and \cmd{mathsf} are aliases of \cmd{symup}, \cmd{symbf},
+  \cmd{symit} and \cmd{symsfup} when \pkg{sanspromath.sty} is used (with
+  plain \pkg{unicode-math} they would use the \emph{text} fonts, which gives
+  serif letters next to sans-serif maths if the main text font is a serif
+  one):\\
+  $\symup{ABCxyz\alpha\beta\gamma}$\quad $\symit{ABCxyz\alpha\beta\gamma}$\quad
+  $\symbfup{ABCxyz\alpha\beta\gamma}$\quad
+  $\symbfit{ABCxyz\alpha\beta\gamma}$
+
+\item Sans-serif alphabet (\cmd{symsfup}, \cmd{symsfit}, \cmd{symbfsfup},
+  \cmd{symbfsfit}):\\
+  $\symsfup{ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789}$\\
+  $\symbfsfup{ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789}$
+
+\item Calligraphic alphabet (\cmd{symscr} or \cmd{symcal} command):\\
+  $\symscr{ABCDEFGHIJKLMNOPQRSTUVWXYZ}$\\
+  $\symcal{ABCDEFGHIJKLMNOPQRSTUVWXYZ}$\\
+  also in boldface (\cmd{symbfscr}, or \cmd{symbfcal} command):\\
+  $\symbfscr{ABCDEFGHIJKLMNOPQRSTUVWXYZ}$
+
+\item Blackboard-bold alphabet (\cmd{symbb} command):\\
+  $\symbb{ABCDEFGHIJKLMNOPQRSTUVWXYZ}$\\
+  $\symbb{abcdefghijklmnopqrstuvwxyz\quad 0123456789}$
+
+\item Typewriter alphabet (\cmd{symtt}):\\
+  $\symtt{0123456789}$\\
+  $\symtt{ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz}$
+
+\item There is \emph{no Fraktur alphabet} in \SPM{}, see
+  section~\vref{ssec-missing}.
+\end{itemize}
+
+\subsection{Weights and bold variant}
+
+The six weights of the font are selected with option \opt{weight=}
+(table~\vref{tab:weights}), the \emph{bold maths version} (\cmd{boldmath},
+\cmd{mathversion\{bold\}}) uses a heavier weight, see the same table. Example:
+\newcommand\wsample[1]{\par\noindent\setmathfont{SansProMath-#1.otf}%
+  \texttt{#1}\quad
+  $\displaystyle \mathcal{L}\{f\}(s)=\int_0^\infty f(t)\,e^{-st}\,\symup{d}t,\
+  \sum_{k=0}^{n}\binom nk x^k=(1+x)^n$\par}
+\wsample{ExtraLight}\wsample{Light}\wsample{Regular}\wsample{Semibold}\wsample{Bold}\wsample{Black}
+% back to the default weight (Regular, with Bold for \boldmath)
+\setmathfont{SansProMath-Regular.otf}
+\setmathfont{SansProMath-Bold.otf}[version=bold]
+
+\verb+\usepackage[weight=light]{sanspromath}+
+
+\textbf{\boldmath Einstein’s equation $E=mc^2$}
+
+\subsection{Missing symbols}
+\label{ssec-missing}
+
+\SPM{} has no Fraktur alphabet: the commands \cmd{symfrak} and
+\cmd{symbffrak} would print nothing. Commands \cmd{Re} and \cmd{Im} (normally
+Fraktur letters) are therefore redefined by
+\pkg{sanspromath} as $\Re z$ and $\Im z$. If you need a Fraktur alphabet, borrow
+it from another maths font, f.i.\ Latin Modern Math:
+
+\verb+\setmathfont{latinmodern-math.otf}[range=frak,Scale=MatchUppercase]+
+
+\setmathfont{latinmodern-math.otf}[range=frak,Scale=MatchUppercase]
+which prints
+$\symfrak{ABCDEFGHIJKLM\; abcdefghijklm}$.
+
+In the same way, any other missing glyph can be borrowed from a more complete
+font, say \file{New Computer Modern}: for instance Italic Blackboard Bold
+(U+2145 to U+2149):
+
+\verb+\setmathfont{NewCMMath-Book.otf}[range={"2145-"2149},Scale=1.05]+
+
+The \pkg{albatross} tool helps to find which fonts provide a given glyph:
+type \texttt{albatross -t U+2145} in a terminal.
+
+\section{Acknowledgements}
+
+\SPM{} was created by Joel A.~Kulesza; it is built on Source Sans Pro
+(Paul D.~Hunt, Adobe). The font is distributed under the SIL Open Font
+License. This documentation follows the model of the \emph{Lete Sans Math}
+User’s Guide by Chenjing Bu and Daniel Flipo.
+
+\end{document}

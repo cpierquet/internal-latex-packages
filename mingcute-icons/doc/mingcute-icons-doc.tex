@@ -1,0 +1,334 @@
+% !TeX TXS-program:compile = txs:///arara
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+% arara: pdflatex: {shell: no, synctex: no, interaction: batchmode}
+
+\documentclass{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{bera}
+\usepackage{inconsolata}
+\usepackage[T1]{fontenc}
+\usepackage[scale=0.875]{cabin}
+\usepackage{mingcute-icons}
+\usepackage{listings}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+\usepackage{longtable}
+\usepackage{multicol}
+\usepackage{etoolbox}
+\setlength{\parindent}{0pt}
+
+%---------- design : warm palette (orange of MingCute)
+\definecolor{mcorange}{HTML}{FE7D37}
+\definecolor{mcdeep}{HTML}{2B1B14}
+\definecolor{mcdeeper}{HTML}{4A2A1B}
+\definecolor{mcsoft}{HTML}{FFF3EA}
+\definecolor{mcpeach}{HTML}{FFD3B8}
+\definecolor{mcgrey}{HTML}{7A6F6A}
+\arrayrulecolor{mcpeach}
+\renewcommand\arraystretch{1.3}
+\setlist[itemize]{label=\textcolor{mcorange}{\mingcuteicon[filled,trim=2]{round}},itemsep=2pt,topsep=3pt,leftmargin=*}
+
+%icon in a title: \isection{icon}{title}
+\newcommand\mcico[1]{\textcolor{mcorange}{\mingcuteicon[filled,trim=2,dstrut={qÉ}]{#1}}}
+\newcommand\isection[2]{\section[#2]{\mcico{#1}\hspace{0.35em}#2}}
+\newcommand\isubsection[2]{\subsection[#2]{\mcico{#1}\hspace{0.3em}#2}}
+
+\titleformat{\section}{\Large\bfseries\color{mcdeep}}{\color{mcorange}\thesection}{0.6em}{}[\vspace{-0.6ex}{\color{mcpeach}\titlerule[1.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{mcdeep}}{\color{mcorange}\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{mcorange}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.4ex}{1.6ex}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{mcgrey}\ttfamily\mingcuteicon[filled]{rocket}\ mingcute-icons}
+\fancyhead[R]{\small\color{mcgrey}\ttfamily v0.1.0}
+\fancyfoot[C]{\small\color{mcorange}\ttfamily\thepage}
+\renewcommand{\footrulewidth}{0pt}
+
+%tip box with an icon
+\newtcolorbox{tipbox}[1][]{enhanced,breakable,colback=mcsoft,colframe=mcorange,boxrule=0pt,leftrule=3.5pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,fonttitle=\bfseries\color{mcorange},coltitle=mcorange,
+  attach boxed title to top left={yshift=-1.6mm,xshift=3mm},
+  boxed title style={colback=white,colframe=white,boxrule=0pt,left=3pt,right=3pt,top=0pt,bottom=0pt},
+  before title={\mingcuteicon[filled,trim=2]{bulb}\ },#1}
+
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand\hd[1]{\textcolor{white}{\bfseries #1}}
+\NewDocumentCommand\code{v}{\texttt{\textcolor{mcdeeper}{#1}}}
+\newcommand\pill[1]{\tcbox[on line,colback=mcpeach,colframe=mcpeach,boxrule=0pt,arc=6pt,left=4pt,right=4pt,top=1pt,bottom=1pt,boxsep=0pt,valign=center]{\small\ttfamily\color{mcdeep}#1}}
+
+%tables with alternating rows
+\newenvironment{mmtab}[1]{\rowcolors{2}{mcsoft}{white}\begin{tabular}{#1}}{\end{tabular}}
+\newenvironment{mmhead}{\rowcolor{mcorange}}{}
+
+%example: caption + code (verbatim) | result ; usage: \exrow{caption}+code+{live}
+\NewDocumentCommand\exrow{mvm}{{\raggedright\footnotesize\itshape\textcolor{mcgrey}{#1}\par\ttfamily #2} & {\huge\textcolor{mcdeeper}{#3}} \\}
+
+%---------- list of the icons
+%category band
+\NewDocumentCommand\mccategory{mmmm}{%id, title, count, representative icon
+  \Needspace{8\baselineskip}\bigskip
+  \hypertarget{cat:#1}{}%
+  \begin{tcolorbox}[enhanced,colback=mcorange,colframe=mcorange,arc=4pt,boxrule=0pt,top=3pt,bottom=3pt,left=8pt,right=8pt]
+    \color{white}\large\bfseries\mingcuteicon[filled,trim=2,dstrut={qÉ}]{#4}\hspace{0.5em}#2\hfill{\normalsize\ttfamily #3 icons}
+  \end{tcolorbox}\vspace{-2pt}%
+}
+%cards of the categories (overview)
+\newenvironment{mccards}
+{\begin{tcbitemize}[raster equal height,raster columns=6,raster column skip=5pt,raster row skip=5pt,enhanced,colframe=mcpeach,colback=mcsoft,boxrule=0.8pt,arc=4pt,halign=center,valign=center]}
+{\end{tcbitemize}}
+\NewDocumentCommand\mccard{mmmm}{%id, title, count, icon
+  \tcbitem\hyperlink{cat:#1}{\begin{tabular}{@{}c@{}}\textcolor{mcorange}{\mingcuteicon[filled,trim=2,height=2.2em]{#4}}\\[3pt]\textcolor{mcdeep}{\bfseries\scriptsize #2}\\{\ttfamily\scriptsize\textcolor{mcgrey}{#3 icons}}\end{tabular}}%
+}
+\newenvironment{mingcutecase}
+{%
+  \footnotesize
+  \setlength{\columnsep}{1.5em}%
+  \setlength{\columnseprule}{0.2pt}%
+  \begin{multicols}{2}%
+  \raggedright
+}%
+{%
+  \end{multicols}%
+}
+\NewDocumentCommand\showcasemingcute{mm}{%name + page
+  \noindent\hangindent=4.4em\relax
+  \makebox[2.2em][l]{\textcolor{mcdeeper}{\Large\mingcuteicon{#1}}}%
+  \makebox[2.2em][l]{\textcolor{mcorange}{\Large\mingcuteicon[filled]{#1}}}%
+  \itshape #1\upshape\hfill{\ttfamily\textcolor{mcgrey}{#2}}\par
+}
+
+\lstdefinestyle{doc}{language={[latex]TeX},literate={É}{{\'E}}1,basicstyle=\footnotesize\ttfamily,commentstyle=\itshape\color{mcgrey},keywordstyle=\color{mcorange},tabsize=4,frame=none,backgroundcolor=\color{mcsoft},xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt,framexleftmargin=4pt,columns=flexible,keepspaces=true}
+
+\begin{document}
+
+%---------- banner
+\begin{tcolorbox}[enhanced,colframe=mcdeep,colback=mcdeep,interior style={left color=mcdeep,right color=mcdeeper},arc=4mm,boxrule=0pt,left=9mm,right=9mm,top=7mm,bottom=6mm,
+  overlay={\node[anchor=north east,inner sep=0pt,xshift=-4mm,yshift=-3mm] at (frame.north east) {\color{mcorange}\mingcuteicon[filled,height=5.2em,trim=2]{rocket}};}]
+{\color{white}\sffamily\fontsize{30}{34}\selectfont\bfseries mingcute-icons}\par\smallskip
+{\color{mcpeach}\sffamily\itshape\large The MingCute icons for \LaTeX\par}\medskip
+\tcbox[on line,colback=mcorange,colframe=mcorange,boxrule=0pt,arc=7pt,left=6pt,right=6pt,top=2pt,bottom=2pt]{\color{white}\ttfamily\bfseries v0.1.0}\quad{\color{mcpeach}\ttfamily\small 2263 icons\ $\cdot$\ regular + filled\ $\cdot$\ Apache-2.0}\par\bigskip
+\begin{center}\color{white}
+\mingcuteicon[height=2.4em,trim=2]{school}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2,filled]{bulb}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2]{book-2}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2,filled]{heart}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2]{brain}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2,filled]{trophy}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2]{palette}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2,filled]{code}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2]{cube-3d}\hspace{0.8em}\mingcuteicon[height=2.4em,trim=2,filled]{star}
+\end{center}
+\end{tcolorbox}
+
+\bigskip
+
+%---------- feature cards
+\begin{tcbitemize}[raster equal height,raster columns=4,raster column skip=6pt,enhanced,colframe=mcpeach,colback=mcsoft,boxrule=0.8pt,arc=4pt,halign=center,valign=center]
+\tcbitem \textcolor{mcorange}{\mingcuteicon[filled,trim=2,height=2em]{grid}}\par\smallskip{\bfseries\small 2263 icons}\par{\scriptsize\color{mcgrey}in 26 categories}
+\tcbitem \textcolor{mcorange}{\mingcuteicon[filled,trim=2,height=2em]{palette}}\par\smallskip{\bfseries\small Any color}\par{\scriptsize\color{mcgrey}follows the text color}
+\tcbitem \textcolor{mcorange}{\mingcuteicon[filled,trim=2,height=2em]{align-center}}\par\smallskip{\bfseries\small Inline}\par{\scriptsize\color{mcgrey}size and baseline handled}
+\tcbitem \textcolor{mcorange}{\mingcuteicon[filled,trim=2,height=2em]{lightning}}\par\smallskip{\bfseries\small \texttt{nolist}}\par{\scriptsize\color{mcgrey}load only what you need}
+\end{tcbitemize}
+
+\bigskip
+
+%---------- quick start
+\begin{tcolorbox}[enhanced,sidebyside,lefthand width=0.62\linewidth,sidebyside gap=6mm,colback=white,colframe=mcorange,arc=3pt,boxrule=1pt,
+  title={\mingcuteicon[filled,trim=2]{rocket}\ \ttfamily\bfseries Quick start},fonttitle=\large,coltitle=white,colbacktitle=mcorange,left=6pt,right=6pt]
+\begin{lstlisting}[style=doc,backgroundcolor=\color{white},xleftmargin=0pt,xrightmargin=0pt,aboveskip=0pt]
+\usepackage{mingcute-icons}
+...
+Inline \mingcuteicon{alarm-1} regular,
+\mingcuteicon[filled]{star} filled,
+\textcolor{red}{\mingcuteicon[height=2em]{alarm-1}}
+a bigger red one.
+\end{lstlisting}
+\tcblower
+\raggedright
+Inline \mingcuteicon{alarm-1} regular, \mingcuteicon[filled]{star} filled, \textcolor{red}{\mingcuteicon[height=2em]{alarm-1}} a bigger red one.
+\end{tcolorbox}
+
+\medskip
+
+\begin{itemize}
+  \item an icon is called by its \textit{name}, found in the list at the end of this document;
+  \item by default, the icon has the size of the text and is aligned on the line;
+  \item the icons take the \textit{current text color} (no color is set in the \textsf{PDF} files);
+  \item each icon exists in two styles: \pill{regular} (default) and \pill{filled}, with the key \pill{filled};
+  \item only \texttt{graphicx} is loaded, and the list can be skipped with the option \pill{nolist} (section~\ref{sec:nolist}).
+\end{itemize}
+
+\bigskip
+
+\tableofcontents
+
+\pagebreak
+
+\isection{book-2}{Usage}
+
+This package provides \LaTeX{} support for the \href{https://www.mingcute.com}{MingCute} icons (\url{https://github.com/mingcute-design/mingcute-icons}): a set of 2263 icons in two styles (\textit{core-regular} and \textit{core-filled}), free and Apache-2.0 licensed, drawn on a $24\times24$ grid.
+
+\medskip
+
+The icons of the two styles are provided as the pages of two \textsf{PDF} files, and they are inserted with the \code{\includegraphics} command of the \texttt{graphicx} package. The two files have the \textbf{same numbering}: a given icon is on the same page in the two files (the page is given in the list at the end).
+
+\begin{lstlisting}[style=doc]
+mingcute-icons-regular-all.pdf (2263 icons)     mingcute-icons-filled-all.pdf (2263 icons)
+\end{lstlisting}
+
+\isubsection{code}{Generic macro}
+
+\begin{lstlisting}[style=doc]
+\mingcuteicon[filled=TF,height=...,strut=...,dstrut=...,trim=...]<includegraphics options>{name}
+\end{lstlisting}
+
+\begin{mmtab}{p{3.2cm}p{12.6cm}}
+\rowcolor{mcorange}\hd{Key} & \hd{Effect} \\
+  \code{filled} & boolean, \texttt{false} by default: the \textit{filled} style of the icon is used (\code{filled} alone means \code{filled=true}) \\
+  \code{height} & height of the icon, see below (default: \texttt{dauto}) \\
+  \code{strut}  & reference characters for the height of \code{height=auto} (default: \texttt{X}) \\
+  \code{dstrut} & reference characters for the height and depth of \code{height=dauto} (default: \texttt{qX}) \\
+  \code{trim}   & number of units of the $24$ grid cropped on the 4 sides (default: \texttt{0}), see below \\
+\end{mmtab}
+
+\medskip
+
+The optional argument between \code{<...>} is given to \code{\includegraphics}. The name of the icon is case sensitive (all the names are in lowercase). All the icons exist in the two styles.
+
+\isubsection{ruler}{The key \texttt{height}}
+
+\begin{mmtab}{p{3.8cm}p{12cm}}
+\rowcolor{mcorange}\hd{Value} & \hd{Insertion} \\
+  \code{dauto} (default) & inline, with the height \textit{and} the depth of the reference characters (\code{dstrut}) \\
+  \code{auto}            & inline, with the height of the reference characters (\code{strut}), without depth \\
+  \code{a length}        & normal insertion, with a fixed height (\code{height=2em}, \code{height=1.5in}) \\
+  \code{height/depth}    & normal insertion with a fixed height and depth (\code{height={0.8em/-0.4em}}) \\
+\end{mmtab}
+
+\medskip
+
+\begin{tipbox}[title={The border of the icons}]
+By default, the icons are given with a small border (about $2$ units on the $24$ grid): the given height is the height of the \textit{full} box, not the height of the drawing. Example: inline{\setlength\fboxsep{0pt}\fbox{\mingcuteicon{alarm-1}}}version, or inline {\setlength\fboxsep{0pt}\fbox{\mingcuteicon{alarm-1}}} version. The key \code{trim} crops this border.
+\end{tipbox}
+
+\isubsection{scissors}{Cropping the border: \texttt{trim}}
+
+The key \texttt{[trim=<n>]} crops \texttt{<n>} units of the grid on the 4~sides before the scaling: the box keeps the height given by \texttt{height}/\texttt{(d)strut}, but the icon itself is larger (about $+20\,\%$ with \texttt{trim=2}). The default value is \texttt{0} (no crop).
+
+\begin{lstlisting}[style=doc]
+\mingcuteicon[dstrut={qÉ},trim=2]{cube-3d}
+\mingcuteiconsdefaulttrim{2} %global default value
+\end{lstlisting}
+
+\smallskip
+
+{\Huge\setlength\fboxsep{0pt} q\fbox{\mingcuteicon[dstrut={qÉ},trim=0]{cube-3d}}É\ \ q\fbox{\mingcuteicon[dstrut={qÉ},trim=2]{cube-3d}}É}
+
+\isubsection{link-2}{Direct macros}
+
+Two macros give directly access to one style of the icons (the keys are not used, the argument is given to \code{\includegraphics}):
+
+\begin{lstlisting}[style=doc]
+\mingcuteiconregular[includegraphics options]{name}    %regular style
+\mingcuteiconfilled[includegraphics options]{name}     %filled style
+\end{lstlisting}
+
+\noindent The default height is the height of the \texttt{X} character at the beginning of the document:
+
+\mingcuteiconregular{star} \mingcuteiconfilled{star}\qquad(length \code{\mingcuteiconsDefaultHeight}).
+
+\isection{bulb}{Examples}
+
+\begin{mmtab}{p{8.6cm}p{7.2cm}}
+\rowcolor{mcorange}\hd{Code} & \hd{Result} \\
+\exrow{normal version: inline, automatic height/depth (qX)}+\mingcuteicon{alarm-1}+{q\mingcuteicon{alarm-1}X}
+\exrow{reference characters given (dstrut)}+(q\mingcuteicon[dstrut=(qB)]{alarm-1}B)+{(q\mingcuteicon[dstrut=(qB)]{alarm-1}B)}
+\exrow{automatic height (X), without depth}+\mingcuteicon[height=auto]{alarm-1}+{X\mingcuteicon[height=auto]{alarm-1}X}
+\exrow{manual height/depth}+\mingcuteicon[height={0.8em/-0.4em}]{alarm-1}+{qb\mingcuteicon[height={0.8em/-0.4em}]{alarm-1}Xz}
+\exrow{filled version}+\mingcuteicon[filled]{star}+{q\mingcuteicon[filled]{star}X}
+\exrow{colored icon}+\textcolor{red}{\mingcuteicon{alarm-1}}+{q\textcolor{red}{\mingcuteicon{alarm-1}}X}
+\exrow{cropped border}+\mingcuteicon[dstrut={qÉ},trim=2]{cube-3d}+{q\mingcuteicon[dstrut={qÉ},trim=2]{cube-3d}É}
+\exrow{fixed height (regular and filled)}+\mingcuteicon[height=0.75in]{star}+{\mingcuteicon[height=0.75in]{star}\mingcuteicon[filled,height=0.75in]{star}}
+\end{mmtab}
+
+\bigskip
+
+\begin{tipbox}[title={Regular or filled ?}]
+Both styles exist for all the icons: the list at the end shows the two icons on the same line. Both follow the color of the text: \textcolor{red}{q\mingcuteicon[dstrut={qÉ},trim=2]{cube-3d}É} \textcolor{blue}{q\mingcuteicon[dstrut={qÉ},trim=2,filled]{dice-1}É}
+\end{tipbox}
+
+\isection{lightning}{Option \texttt{nolist} and manual use}\label{sec:nolist}
+
+By default, the package loads the list of all the icons (file \texttt{mingcute-icons-list.def}), so that an icon is accessed by its name. With the option \code{nolist}, this list is \textbf{not} loaded: only the icons declared by the user are available. An icon is declared with its \textit{page} in the \textsf{PDF} file (see the list at the end), one command for each style:
+
+\begin{lstlisting}[style=doc]
+\usepackage[nolist]{mingcute-icons}
+...
+\defineMingcuteIconRegular{<page>}{<name>}  %page in mingcute-icons-regular-all.pdf
+\defineMingcuteIconFilled{<page>}{<name>}   %page in mingcute-icons-filled-all.pdf
+\end{lstlisting}
+
+\begin{lstlisting}[style=doc]
+\usepackage[nolist]{mingcute-icons}
+...
+\defineMingcuteIconRegular{267}{book-2}
+\defineMingcuteIconFilled{267}{book-2}
+\defineMingcuteIconRegular{267}{my-book}
+...
+\mingcuteicon{book-2} \mingcuteicon[height=2em]{my-book}
+\end{lstlisting}
+
+\defineMingcuteIconRegular{267}{mybook}\defineMingcuteIconFilled{267}{mybook}%
+Result (with the name \texttt{mybook} declared by hand): \mingcuteicon{mybook} \mingcuteicon[height=2em]{mybook} \mingcuteicon[filled,height=2em]{mybook}
+
+\smallskip
+
+\begin{tipbox}[title={Good to know}]
+\begin{itemize}
+  \item the name can be freely chosen, and the same page can be declared under several names (aliases);
+  \item an icon declared only in the regular style is not available with the key \code{filled}, and conversely (the two files have the same numbering, so the same page can be used for both);
+  \item the page numbers of the list can change when the icons are updated: with \code{nolist}, check them after updating the package;
+  \item an unknown name gives the error \texttt{Unknown icon '<name>'}.
+\end{itemize}
+\end{tipbox}
+
+\isection{information}{Package information}
+
+\isubsection{box}{Used packages}
+
+\texttt{graphicx} is loaded and used by the package (the key handling relies on \texttt{expl3}, which is part of the \LaTeX{} kernel since October 2020). Works with pdf\LaTeX{}, Lua\LaTeX{} and Xe\LaTeX{}.
+
+\isubsection{shield}{License and attribution}
+
+The package is released under the \LaTeX{} Project Public License v1.3c or later. The icons are provided by the \href{https://www.mingcute.com}{MingCute} project (\textsf{MingCute Design}) under the \textsf{Apache-2.0} license (\url{https://github.com/mingcute-design/mingcute-icons}). The attribution is appreciated but not required.
+
+\medskip
+
+The only icon with a gradient, \texttt{loading}, is black in the \textsf{PDF} files and does not follow the text color.
+
+\isubsection{bug}{Bugs}
+
+For bug reports and feature requests, report on the GitHub repository:
+
+\medskip
+
+\url{https://github.com/cpierquet/latex-packages/issues}
+
+\isubsection{history}{History}
+
+\begin{lstlisting}[style=doc,language={}]
+0.1.0  initial version (list of the icons in mingcute-icons-list.def, option [nolist], keys filled and trim)
+\end{lstlisting}
+
+\pagebreak
+
+\isection{grid}{List of icons}
+
+\begin{tipbox}[title={How to read the list}]
+The icons are grouped by \textit{category}: click on a card to jump to the category. Each line gives the \textit{regular} icon, the \textit{filled} icon, the \textit{name} (the argument of \code{\mingcuteicon}) and the \textit{page}, which is the same in the two \textsf{PDF} files. The command is: \code{\mingcuteicon{<name>}} (regular) or \code{\mingcuteicon[filled]{<name>}} (filled).
+\end{tipbox}
+
+\bigskip
+
+\input{mingcuteiconsbindings}
+
+\end{document}
