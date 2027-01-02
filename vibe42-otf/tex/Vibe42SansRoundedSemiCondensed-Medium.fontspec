@@ -1,7 +1,0 @@
-\defaultfontfeatures[Vibe42SansRoundedSemiCondensed-Medium]
-   {Extension=.otf,
-    UprightFont=Vibe42SansRounded-SemiCondensedMedium,
-    ItalicFont=Vibe42SansRounded-SemiCondensedMediumItalic,
-    BoldFont=Vibe42SansRounded-SemiCondensedBold,
-    BoldItalicFont=Vibe42SansRounded-SemiCondensedBoldItalic
-}
