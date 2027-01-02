@@ -1,7 +1,0 @@
-\defaultfontfeatures[Allo]
-   {Extension=.otf,
-    UprightFont=Allo-Regular,
-    ItalicFont=Allo-Oblique,
-    BoldFont=Allo-Bold,
-    BoldItalicFont=Allo-BoldOblique
-}

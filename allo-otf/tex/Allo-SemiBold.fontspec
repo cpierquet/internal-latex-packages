@@ -1,7 +1,0 @@
-\defaultfontfeatures[Allo-SemiBold]
-   {Extension=.otf,
-    UprightFont=Allo-SemiBold,
-    ItalicFont=Allo-SemiBoldOblique,
-    BoldFont=Allo-ExtraBold,
-    BoldItalicFont=Allo-ExtraBoldOblique
-}
